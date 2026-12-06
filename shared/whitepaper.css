@@ -6,7 +6,7 @@
  *   제목은 PDF대로 Noto Serif KR 굵게, 굵은 글 · 물음 목록 · 장 개요는 PDF대로 Noto Sans KR.
  * 색: 제목 · 번호는 사이트의 신호색(--signal) — Paper 바탕에서 PDF의 초록과 같은 자리. 바탕 · 크기는 우측의 ◐ · A+를 따른다. */
 
-.wp { --wp-serif: "Noto Serif KR", "AppleMyungjo", "Batang", serif; --wp-sans: "Noto Sans KR", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; --wp-measure: 36em; }
+.wp { --wp-serif: "Noto Serif KR", "AppleMyungjo", "Batang", serif; --wp-sans: "Noto Sans KR", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; --wp-measure: none; }   /* 글 기둥을 묶지 않는다 — 창 너비를 따라 줄이 늘고 준다(On 2026-12-07 03:40 「페이지가 반응형으로 글자가 늘어져야 한다. pc환경 브라우저에서는 화면창 사이즈에 따라... 모바일도 마찬가지다.」) */
 
 /* 표지: PDF 1쪽 — 위의 굵은 줄 · 큰 제목 · 부제 · 아래 줄 위의 쓴 이와 주소 */
 .wp-cover { border-top: 2px solid var(--signal); padding-top: var(--sp-6); margin-bottom: var(--sp-8); }
@@ -16,9 +16,9 @@
 .wp-by-name { font-weight: 700; color: var(--ink-strong); }
 .wp-by-site { color: var(--signal); }
 
-/* 본문: PDF의 글 기둥 · 문단 간격 */
-.wp-body { max-width: var(--wp-measure); }
-.wp-body p, .wp-body ol, .wp-body dl { max-width: var(--wp-measure); }
+/* 본문: 문단 간격은 PDF대로 · 줄 길이는 본문 칸(표지의 줄과 같은 너비)을 다 쓴다 — 사이트의 글 기둥(--measure 34em)을 이 쪽에서만 푼다 */
+.wp-body { max-width: none; }
+.wp-body p, .wp-body ol, .wp-body dl, .wp-body li, .wp-body dd { max-width: none; }
 .wp-body p { margin: 0 0 0.8em; }
 .wp-body strong { font-family: var(--wp-sans); font-weight: 700; color: var(--ink-strong); }
 
