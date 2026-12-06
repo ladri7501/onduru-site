@@ -17,6 +17,8 @@
   function measure() {
     fit();
     var h = headNow(), hh = h ? h.offsetHeight : 0, nav = d.querySelector('nav.index');
+    var sn = h && h.querySelector('.site-nav'), on = sn && sn.querySelector('[aria-current]');      /* 휴대폰에서 메뉴 줄을 옆으로 밀게 된 때(메뉴 여섯 — 2026-12-07): 지금 페이지의 칸이 보이게 */
+    if (on && sn.scrollWidth > sn.clientWidth + 1) { var ra = on.getBoundingClientRect(), rb = sn.getBoundingClientRect(); if (ra.right > rb.right) sn.scrollLeft += ra.right - rb.right + 4; else if (ra.left < rb.left) sn.scrollLeft -= rb.left - ra.left + 4; }
     root.style.setProperty('--head-h', hh + 'px');
     if (nav) { nav.style.top = ''; var base = parseFloat(getComputedStyle(nav).top) || 0; nav.style.top = (base + hh) + 'px'; }
     var key = hh + (root.classList.contains('h3-two') ? 'm' : '') + (root.classList.contains('h3-ftwo') ? 'f' : '');      /* 머리 높이나 바닥 줄 수가 바뀌면 줄 맞춤을 다시 잰다 */

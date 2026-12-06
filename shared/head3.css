@@ -103,3 +103,18 @@ html:root body .ax-wrap .tier-block:last-of-type { margin-bottom: 0; }
 @media (max-width: 359.98px) {
   html:root body .site-foot.label .foot-menu { letter-spacing: -0.02em; }
 }
+/* 메뉴가 여섯(WHITEPAPER를 맨 앞에 더함 — On 2026-12-07 03:11 「탑메뉴에 WHITEPAPER 메뉴를 신규로 추가」 · 03:16 「상단 메뉴 우측영역과 호환성은 유지해라」).
+   휴대폰에서 위 메뉴 · 바닥 메뉴는 그대로 한 줄 · 글자도 그대로 둔다. 한 줄에 다 들어가지 않는 폭에서는 그 줄만 옆으로 민다(목록 띠와 같은 꼴 · 막대는 숨김).
+   지금 페이지의 칸이 밀려 가려지면 head3.js 가 보이는 자리로 당긴다. 600px 위(태블릿 · PC)는 앞의 규칙(한 줄에 들어가면 한 줄, 아니면 두 줄) 그대로 */
+@media (max-width: 599.98px) {
+  /* 휴대폰은 늘 두 줄(로고 · 단추 / 메뉴) — 메뉴 줄을 밀 수 있게 되면서 재는 값만으로는 한 줄로 오인할 수 있어 틀을 못 박는다 */
+  html:root body .site-head { grid-template-columns: 1fr auto; column-gap: var(--sp-3, 12px); }
+  html:root body .site-head .mark { grid-column: 1; grid-row: 1; }
+  html:root body .site-head .ctl3 { grid-column: 2; grid-row: 1; }
+  html:root body .site-head .site-nav { grid-column: 1 / -1; grid-row: 2; margin-left: -3px; }
+  html:root body .site-head .site-nav { flex-wrap: nowrap; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  html:root body .site-head .site-nav::-webkit-scrollbar { display: none; }
+  html:root body .site-head .site-nav a { flex: none; padding-left: 3px; padding-right: 3px; min-width: 0; }
+  html:root body .site-foot .foot-menu { min-width: 0; white-space: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  html:root body .site-foot .foot-menu::-webkit-scrollbar { display: none; }
+}
