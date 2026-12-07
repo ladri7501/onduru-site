@@ -26,7 +26,10 @@ html[data-type="myeongjo"] .wp { font-family: var(--wp-serif); }
 .wp-rights { border-top: 1px solid var(--line); margin-top: var(--sp-6); padding-top: var(--sp-4); font-family: var(--wp-sans); font-size: var(--fs-label); line-height: 1.65; color: var(--ink-dim); }
 .wp-rights p { margin: 0 0 0.5em; }
 .wp-rights-h { font-weight: 700; color: var(--ink-strong); }
-.wp-note { font-family: var(--wp-sans); font-size: var(--fs-label); line-height: 1.65; color: var(--ink-dim); max-width: none; margin: 0 0 var(--sp-8); }      /* 목차 쪽의 판 알림 */
+.wp-note { font-family: var(--wp-sans); font-size: var(--fs-label); line-height: 1.65; color: var(--ink-dim); max-width: none; margin: 0 0 var(--sp-2); }      /* 목차 쪽의 판 알림 */
+/* 판 알림 아래: 그 언어의 PDF 파일 이름 = 내려받기 링크(On 12-07 11:21) */
+.wp-dl { margin: 0 0 var(--sp-8); max-width: none; font-family: var(--wp-sans); font-size: var(--fs-small); line-height: 1.4; }
+.wp-dl a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--signal); text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
 
 /* 본문: 줄 길이는 본문 칸을 다 쓴다(창 너비를 따라 늘고 줆) */
 .wp-body { max-width: none; }
@@ -82,6 +85,6 @@ html[data-type="myeongjo"] .wp { font-family: var(--wp-serif); }
 
 @media print {
   .wp-cover { border-top-color: #000; }
-  .wp-brand, .wp-kicker, .wp-ch > h3, .wp-m, .wp-toref a, .wp-src-go a { color: #000; }
+  .wp-brand, .wp-kicker, .wp-ch > h3, .wp-m, .wp-toref a, .wp-src-go a, .wp-dl a { color: #000; }
   .wp-part > h2 { border-bottom-color: #000; }
 }
