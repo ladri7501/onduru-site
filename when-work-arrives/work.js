@@ -92,7 +92,7 @@
     $('.lng3').setAttribute('aria-label', copy.language);
     $('.works-name').textContent = copy.works;
     stage.setAttribute('aria-label', copy.list[index]);
-    for (const a of d.querySelectorAll('a[data-to]')) a.setAttribute('href', '/' + locale + '/' + a.dataset.to + '/');
+    { const NAVW = { ko: {"whitepaper": "백서", "footsteps": "발자취", "method": "방법론", "simulation": "시뮬레이션", "about": "소개"}, en: {"whitepaper": "WhitePaper", "footsteps": "Footsteps", "method": "Method", "simulation": "Simulation", "about": "About"}, es: {"whitepaper": "WhitePaper", "footsteps": "Footsteps", "method": "Method", "simulation": "Simulation", "about": "About"} }; for (const a of d.querySelectorAll('a[data-to]')) { a.setAttribute('href', '/' + locale + '/' + a.dataset.to + '/'); const sp = a.querySelector('span'), t = (NAVW[locale] || {})[a.dataset.to]; if (sp && t) { sp.textContent = t; if (locale === 'ko') sp.removeAttribute('lang'); else sp.setAttribute('lang', 'en'); } } }
     for (const b of d.querySelectorAll('.lng3 button')) b.setAttribute('aria-pressed', String(b.dataset.lang === locale));
     workLinks.forEach((a, i) => { a.textContent = copy.list[i]; });
     if (frame) frame.title = copy.list[index];
