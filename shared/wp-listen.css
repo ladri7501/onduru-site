@@ -1,14 +1,17 @@
-/* ONDURU — 백서 「듣기」(wp-listen.js) · 2026-12-10
+/* ONDURU — 「듣기」(wp-listen.js) · 2026-12-10 · 백서 · 발자취 · 방법론 · 시뮬레이션
  * On 12-10 19:40 「음성으로 읽을수 있는 기능을 추가해줄래」 — 기기(휴대폰 · 컴퓨터)에 들어 있는 목소리로 단락마다 읽는다.
  * 표지의 단추 · 오른쪽 아래의 작은 단추 · 읽는 동안의 막대. 바탕 · 크기는 우측의 ◐ · A+를 따른다(사이트의 색 이름만 씀).
  * 스크립트가 없거나 기기가 소리 읽기를 못 하면 아무것도 그리지 않는다(표지의 알림 한 줄만). */
 
 /* 표지: PDF 링크 아래 한 줄 */
-.wpl-cover { margin: calc(-1 * var(--sp-6, 2rem)) 0 var(--sp-8, 4rem); max-width: none; font-family: var(--wp-sans, inherit); font-size: var(--fs-small); line-height: 1.45; }
+.wpl-cover { margin: calc(-1 * var(--sp-6, 2rem)) 0 var(--sp-8, 4rem); max-width: none; font-family: var(--wp-sans, var(--font-label)); font-size: var(--fs-small); line-height: 1.45; }
 .wpl-cover button { display: inline-flex; align-items: center; gap: 0.5em; min-height: var(--tap, 44px); padding: 0 1em 0 0.85em; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--signal); font: inherit; font-weight: 700; cursor: pointer; }
 .wpl-cover button:hover, .wpl-cover button:focus-visible { border-color: var(--signal); }
 .wpl-cover button svg { width: 1em; height: 1em; flex: none; }
 .wpl-cover .wpl-hint { display: block; margin-top: 0.45em; font-size: var(--fs-label); color: var(--ink-dim); }
+
+/* 발자취 · 방법론 · 시뮬레이션: 머리글(page-head)의 끝에 */
+.page-head > .wpl-cover { margin: var(--sp-5, 1.5rem) 0 0; }
 
 /* 오른쪽 아래: 바닥 두 줄 바로 위에 뜬다(바닥 높이는 스크립트가 --wpl-foot 으로 잼) */
 .wpl-dock { position: fixed; z-index: 29; right: max(var(--gutter, 20px), env(safe-area-inset-right, 0px)); bottom: calc(var(--wpl-foot, 96px) + 10px); left: auto; display: flex; justify-content: flex-end; pointer-events: none; }

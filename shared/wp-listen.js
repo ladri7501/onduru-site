@@ -1,15 +1,17 @@
-/* ONDURU — 백서 「듣기」 · 2026-12-10
- * On 12-10 19:40 「음성으로 읽을수 있는 기능을 추가해줄래」.
+/* ONDURU — 「듣기」 · 2026-12-10 (백서 → 발자취 · 방법론 · 시뮬레이션)
+ * On 12-10 19:40 「음성으로 읽을수 있는 기능을 추가해줄래」 · 20:18 「발자취 방법론 시뮬레이션도 음성을 동일하게 반영해줄수 있어」.
  * 브라우저의 소리 읽기(Web Speech API · speechSynthesis)로 기기에 들어 있는 목소리를 쓴다 — 바깥 서버로 글을 보내지 않는다.
  * 표지 · 본문을 단락(제목 · 문단 · 항)마다 차례로 읽고, 읽는 단락을 신호색으로 짚으며 화면을 따라 내린다.
  * 표지의 단추는 처음부터, 오른쪽 아래의 작은 단추는 지금 보는 곳부터. 읽는 동안 단락을 누르면 거기서부터.
- * 멈춤은 읽던 문장의 처음으로 돌아가 다시 읽는 방식(일부 브라우저의 pause가 믿을 만하지 않아서). */
+ * 멈춤은 읽던 문장의 처음으로 돌아가 다시 읽는 방식(일부 브라우저의 pause가 믿을 만하지 않아서).
+ * 발자취처럼 칸을 하나씩 보이는 쪽에서는, 읽기가 다음 칸에 닿으면 그 칸을 연다(목록의 그 칸을 누른 것과 같게).
+ * 그림(svg) · 단추 · 움직이는 장치의 글 · 「→」 링크 줄은 읽지 않는다. 한국어 쪽의 영어 칸 이름(Why 등)은 영어 목소리로. */
 (function () {
   'use strict';
-  var d = document, root = d.documentElement, main = d.querySelector('main.wp');
+  var d = document, root = d.documentElement, main = d.querySelector('main.wp') || d.querySelector('main#main') || d.querySelector('main');
   if (!main) return;
   var L = (root.getAttribute('lang') || 'ko').slice(0, 2).toLowerCase();
-  var TAG = { ko: 'ko-KR', en: 'en-US', es: 'es-ES' }[L] || 'ko-KR';
+  var TAGS = { ko: 'ko-KR', en: 'en-US', es: 'es-ES' };
   var T = {
     ko: { listen: '듣기', start: '소리 내어 듣기', hint: '이 기기에 들어 있는 목소리로 처음부터 읽습니다. 읽는 동안 단락을 누르면 거기서부터 읽습니다.', fab: '지금 보는 곳부터 듣기',
           pause: '일시정지', resume: '이어 듣기', prev: '앞 단락', next: '다음 단락', rate: '읽는 빠르기', close: '듣기 닫기',
@@ -33,17 +35,23 @@
     close: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>'
   };
 
-  /* 표지의 한 줄: PDF 링크 바로 아래 */
+  /* 표지의 한 줄: 백서는 PDF 링크 바로 아래, 다른 쪽은 머리글(page-head)의 끝 */
   var cover = d.createElement('p'); cover.className = 'wpl-cover';
-  var dl = main.querySelector('.wp-dl');
-  if (dl && dl.parentNode) dl.parentNode.insertBefore(cover, dl.nextSibling); else main.insertBefore(cover, main.firstChild);
+  var dl = main.querySelector('.wp-dl'), ph = main.querySelector('.page-head');
+  if (dl && dl.parentNode) dl.parentNode.insertBefore(cover, dl.nextSibling);
+  else if (ph) ph.appendChild(cover);
+  else main.insertBefore(cover, main.firstChild);
   if (!synth || !Utter) { cover.innerHTML = '<span class="wpl-hint"></span>'; cover.firstChild.textContent = T.none; return; }
   cover.innerHTML = '<button type="button" class="wpl-go">' + ICON.spk + '<span></span></button><span class="wpl-hint"></span>';
   cover.querySelector('.wpl-go span').textContent = T.start;
   var hint = cover.querySelector('.wpl-hint'); hint.textContent = T.hint;
 
-  /* 읽을 단락: 표지의 제목 · 권 줄, 그리고 본문의 제목 · 문단 · 항. 판 알림 · 권리 · 링크 줄은 읽지 않는다 */
-  var SKIP = '.wp-brand,.wp-edition,.wp-tag,.wp-by,.wp-rights,.wp-note,.wp-dl,.wpl-cover,.wp-toref,.wp-src-go,nav';
+  /* 읽을 단락: 제목 · 문단 · 항 · 낱말 칸(dt · dd) · 인용 · 표의 줄, 그리고 그 밖에 글만 담은 칸(div).
+     판 알림 · 권리 · 링크 줄 · 그림 · 단추 · 움직이는 장치는 읽지 않는다 */
+  var SKIP = 'nav,svg,button,script,style,noscript,template,select,textarea,input,.ctl,.capnow,.more,.index-tail,.wpl-cover,[aria-hidden="true"],' +
+             '.wp-brand,.wp-edition,.wp-tag,.wp-by,.wp-rights,.wp-note,.wp-dl,.wp-toref,.wp-src-go';
+  var CAND = 'h1,h2,h3,h4,h5,p,li,dt,dd,figcaption,blockquote,tr,caption', HEAD = /^H[1-5]$/;
+  var PARTS = 'h1,h2,h3,h4,h5,h6,p,div,dt,dd,figcaption,cite,tr,td,th,caption,blockquote';
   var CIRC = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮';
   function mark(s) {
     s = (s || '').trim(); var i = CIRC.indexOf(s);
@@ -51,29 +59,63 @@
     return s ? s + ' ' : '';
   }
   var UPTO = { ko: '$1에서 $2', en: '$1 to $2', es: '$1 a $2' }[L];
-  function speech(s) {      /* 소리로 읽기 좋게: 숫자 사이의 줄표는 「에서 · to · a」, 가운뎃점 · 다른 줄표는 쉼, 꺾쇠 따옴표는 뺀다 */
-    return s.replace(/(\d)\s*[–—~]\s*(\d)/g, UPTO).replace(/\s*[·•]\s*/g, ', ').replace(/\s*[—–]\s*/g, ', ').replace(/[「」『』]/g, '').replace(/\s+/g, ' ').trim();
+  function speech(s) {      /* 소리로 읽기 좋게: 범위의 줄표는 「에서 · to · a」, 가운뎃점 · 화살표 · ×  · 다른 줄표는 쉼, 꺾쇠 따옴표는 뺀다 */
+    s = s.replace(/(\d[년월일]?)\s*[–—~]\s*(\d)/g, UPTO);                                 /* 1–3 · 10월 — 12월 */
+    if (L !== 'ko') s = s.replace(/([A-Za-zÀ-ÿ0-9])–([A-Za-zÀ-ÿ0-9])/g, UPTO);            /* October–December */
+    return s.replace(/\s*[·•]\s*/g, ', ').replace(/\s*[→←⇒↗↘]\s*/g, ', ').replace(/\s+×\s+/g, ', ').replace(/\s*[—–]\s*/g, ', ')
+            .replace(/[「」『』]/g, '').replace(/(,\s*){2,}/g, ', ').replace(/\s+/g, ' ').trim();
+  }
+  var tabNav = d.querySelector('nav.index[data-tabs]');
+  function tabSec(h) { return !!(tabNav && h.id && tabNav.querySelector('a[href="#' + h.id + '"]')); }
+  function usable(el) {
+    if (el.closest(SKIP)) return false;
+    var h = el.closest('[hidden]'); if (h && !tabSec(h)) return false;      /* 닫힌 칸(발자취)은 읽을 때 연다 */
+    var cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden';
   }
   function textOf(el) {
-    var c = el.cloneNode(true), n = c.querySelectorAll('ol,ul'), i, m;
-    for (i = 0; i < n.length; i++) n[i].parentNode.removeChild(n[i]);
+    var all = el.querySelectorAll('*'), marked = [], n, i, m, head = '', ds;
+    for (i = 0; i < all.length; i++) {      /* 눈에 따로 서는 칸(블록 · 칩)은 읽을 때도 쉼을 둔다 — 낱말이 붙어 읽히지 않게 */
+      ds = getComputedStyle(all[i]).display;
+      if (ds && ds !== 'inline' && ds !== 'contents' && ds !== 'none') { all[i].setAttribute('data-wpl-b', ''); marked.push(all[i]); }
+    }
+    var c = el.cloneNode(true);
+    for (i = 0; i < marked.length; i++) marked[i].removeAttribute('data-wpl-b');
+    if (el.tagName === 'LI') { n = c.querySelectorAll('ol,ul'); for (i = 0; i < n.length; i++) n[i].parentNode.removeChild(n[i]); }      /* 안의 목록은 따로 읽는다 */
     m = c.querySelector('.wp-m');
-    var head = '';
     if (m && el.tagName === 'LI') { head = mark(m.textContent); m.parentNode.removeChild(m); }
-    var hide = c.querySelectorAll('.wp-s, [aria-hidden="true"]');
-    for (i = 0; i < hide.length; i++) hide[i].parentNode.removeChild(hide[i]);
-    return { head: head, text: c.textContent };
+    n = c.querySelectorAll(SKIP + ',.wp-s'); for (i = 0; i < n.length; i++) if (n[i].parentNode) n[i].parentNode.removeChild(n[i]);
+    n = c.querySelectorAll(PARTS + ',[data-wpl-b]'); for (i = 0; i < n.length; i++) n[i].appendChild(d.createTextNode('\u0001'));      /* 안의 제목 · 문단 사이에 쉼 */
+    var t = c.textContent.replace(/\s+/g, ' ').replace(/^[\s\u0001]+|[\s\u0001]+$/g, '');
+    t = t.replace(/([.!?。？！:;,…])?\s*\u0001[\s\u0001]*/g, function (x, p) { return p ? p + ' ' : '. '; });
+    return { head: head, text: t.trim() };
   }
+  function langOf(el, text) {      /* 칸 전체가 다른 언어로 적힌 때(예: 한국어 쪽의 「Why」)는 그 언어의 목소리로 */
+    var own = ((el.closest('[lang]') || root).getAttribute('lang') || L).slice(0, 2).toLowerCase(), xs = el.querySelectorAll('[lang]'), i;
+    for (i = 0; i < xs.length; i++) if (xs[i].textContent.replace(/\s+/g, ' ').trim() === text) return xs[i].getAttribute('lang').slice(0, 2).toLowerCase();
+    return TAGS[own] ? own : L;
+  }
+  var picked = [];
+  [].forEach.call(main.querySelectorAll(CAND), function (el) {
+    if (!usable(el)) return;
+    var up = el.parentElement && el.parentElement.closest(CAND);
+    if (up && main.contains(up) && !(el.tagName === 'LI' && up.tagName === 'LI')) return;      /* 바깥 칸이 함께 읽는다(안의 목록 항목만 따로) */
+    picked.push(el);
+  });
+  [].forEach.call(main.querySelectorAll('div'), function (el) {      /* 글만 담은 칸(예: 시뮬레이션의 세 가지 사회) */
+    if (!usable(el) || el.closest(CAND) || el.querySelector(CAND + ',div,figure,svg')) return;
+    if (el.textContent.trim()) picked.push(el);
+  });
+  picked.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
   var blocks = [], at = new Map(), part = '', sub = '';
-  [].forEach.call(main.querySelectorAll('h1,h2,h3,h4,p,li'), function (el) {
-    if (el.closest(SKIP)) return;
-    if (el.tagName === 'P' && el.closest('li')) return;
-    var got = textOf(el), raw = got.text.replace(/\s+/g, ' ').trim();
-    if (!raw) return;
-    if (el.tagName === 'H1' || el.tagName === 'H2') { part = raw; sub = ''; }
-    else if (el.tagName === 'H3' || el.tagName === 'H4') sub = raw;
+  picked.forEach(function (el) {
+    var got = textOf(el), raw = got.text;
+    if (!raw || !/[\p{L}\p{N}]/u.test(raw)) return;
+    var label;
+    if (el.tagName === 'H1' || el.tagName === 'H2') { part = raw; sub = ''; label = raw; }
+    else if (HEAD.test(el.tagName)) { sub = raw; label = raw; }
+    else { var hh = el.querySelector('h3,h4,h5'); label = hh ? hh.textContent.replace(/\s+/g, ' ').trim() : (sub || part); }
     at.set(el, blocks.length);
-    blocks.push({ el: el, head: got.head, say: speech(raw), label: sub || part });
+    blocks.push({ el: el, head: got.head, say: speech(raw), label: label, lang: langOf(el, raw) });
   });
   if (!blocks.length) return;
 
@@ -98,12 +140,15 @@
     return cache[i];
   }
 
-  /* 목소리: 이 언어의 목소리 가운데 기기의 기본 → 기기 안 → 첫 번째 */
-  var voice = null;
+  /* 목소리: 언어마다, 기기의 기본 → 기기 안 → 첫 번째 */
+  var voices = {};
   function pickVoice() {
-    var vs = synth.getVoices() || [], m = vs.filter(function (v) { return (v.lang || '').toLowerCase().replace('_', '-').indexOf(L) === 0; });
-    voice = m.filter(function (v) { return v.default; })[0] || m.filter(function (v) { return v.localService; })[0] || m[0] || null;
-    if (vs.length) hint.textContent = voice ? T.hint : T.hint + ' ' + T.novoice;
+    var vs = synth.getVoices() || [];
+    Object.keys(TAGS).forEach(function (k) {
+      var m = vs.filter(function (v) { return (v.lang || '').toLowerCase().replace('_', '-').indexOf(k) === 0; });
+      voices[k] = m.filter(function (v) { return v.default; })[0] || m.filter(function (v) { return v.localService; })[0] || m[0] || null;
+    });
+    if (vs.length) hint.textContent = voices[L] ? T.hint : T.hint + ' ' + T.novoice;
   }
   pickVoice();
   if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice;
@@ -143,14 +188,19 @@
   if (window.ResizeObserver) { var f0 = d.querySelector('.site-foot'); if (f0) new ResizeObserver(measure).observe(f0); }
 
   /* 표지의 단추가 보이는 동안은 오른쪽 아래 단추를 숨긴다(같은 일을 두 번 보이지 않게) */
-  var coverSeen = false;
-  if (window.IntersectionObserver) new IntersectionObserver(function (es) { coverSeen = es[0].isIntersecting; showFab(); }).observe(cover);
+  /* 머리 · 목록 띠 밑에 가린 것은 보이지 않는 것으로 친다 */
+  var coverSeen = false, raf = 0;
+  function seeCover() {
+    raf = 0; var r = cover.getBoundingClientRect();
+    coverSeen = r.height > 0 && r.bottom > topLimit() + 8 && r.top < bottomLimit(); showFab();
+  }
   function showFab() { fab.hidden = st.open || coverSeen; }
-  showFab();
+  window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(seeCover); }, { passive: true });
+  window.addEventListener('resize', function () { if (!raf) raf = requestAnimationFrame(seeCover); });
 
   function headH() { return parseFloat(getComputedStyle(root).getPropertyValue('--head-h')) || 0; }
   function topLimit() {      /* 붙은 머리 밑 — 휴대폰에서는 그 밑의 목록 띠까지 */
-    var top = headH() + 8, band = d.querySelector('nav.wp-index'), r;
+    var top = headH() + 8, band = d.querySelector('nav.index'), r;
     if (band) { r = band.getBoundingClientRect(); if (r.top <= top + 2 && r.bottom > top && r.height < innerHeight * 0.3) top = r.bottom + 8; }
     return top;
   }
@@ -161,9 +211,13 @@
     var dy = r.height > B - T ? r.top - T : r.top - T - (B - T - r.height) / 2;
     window.scrollBy({ top: dy, behavior: reduce ? 'auto' : 'smooth' });
   }
+  function reveal(el) {      /* 닫힌 칸 안이면 목록의 그 칸을 눌러 연다(발자취) */
+    var h = el.closest('[hidden]'); if (!h || !tabSec(h)) return;
+    var a = tabNav.querySelector('a[href="#' + h.id + '"]'); if (a) a.click();
+  }
   function mark_(i) {
     var old = main.querySelector('.wpl-on'); if (old) old.classList.remove('wpl-on');
-    var b = blocks[i]; b.el.classList.add('wpl-on'); now.textContent = b.label;
+    var b = blocks[i]; reveal(b.el); b.el.classList.add('wpl-on'); now.textContent = b.label;
     if (st.follow) follow(b.el);
   }
   function go(i) { st.i = Math.max(0, Math.min(blocks.length - 1, i)); st.c = 0; mark_(st.i); }
@@ -173,7 +227,7 @@
     if (synth.speaking || synth.pending) synth.cancel();
     if (!p.length) { advance(tok); return; }
     var u = new Utter(p[st.c]);
-    u.lang = TAG; if (voice) u.voice = voice; u.rate = RATES[st.r];
+    var lg = blocks[st.i].lang || L; u.lang = TAGS[lg] || TAGS[L]; if (voices[lg]) u.voice = voices[lg]; u.rate = RATES[st.r];
     u.onstart = function () { u.started = true; };
     u.onend = function () { if (tok === st.tok && st.playing) advance(tok); };
     u.onerror = function (e) { if (tok !== st.tok || !st.playing) return; if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; fail(); };
@@ -213,6 +267,7 @@
     return 0;
   }
 
+  seeCover(); window.addEventListener('load', seeCover);
   cover.querySelector('.wpl-go').addEventListener('click', function () { play(0); });
   fab.addEventListener('click', function () { play(firstVisible()); });
   bPlay.addEventListener('click', function () { if (st.playing) pause(); else play(); });
@@ -230,9 +285,7 @@
     if (!st.open || e.defaultPrevented || e.button) return;
     if (e.target.closest('a,button,input,label,summary,.wpl-cover')) return;
     try { if (String(window.getSelection && getSelection() || '').trim()) return; } catch (x) {}
-    var el = e.target.closest('li,p,h1,h2,h3,h4');
-    while (el && !at.has(el)) el = el.parentElement && el.parentElement.closest('li,p,h1,h2,h3,h4');
-    if (el) play(at.get(el));
+    for (var el = e.target; el && el !== main; el = el.parentElement) if (at.has(el)) { play(at.get(el)); return; }
   });
   /* 손으로 화면을 움직이면 따라 내리기를 쉰다 — 단추를 누르면 다시 따라간다 */
   var still = function () { if (st.playing) st.follow = false; };
