@@ -5,12 +5,27 @@
  * 표지의 단추는 처음부터, 오른쪽 아래의 작은 단추는 지금 보는 곳부터. 읽는 동안 단락을 누르면 거기서부터.
  * 멈춤은 읽던 문장의 처음으로 돌아가 다시 읽는 방식(일부 브라우저의 pause가 믿을 만하지 않아서).
  * 발자취처럼 칸을 하나씩 보이는 쪽에서는, 읽기가 다음 칸에 닿으면 그 칸을 연다(목록의 그 칸을 누른 것과 같게).
- * 그림(svg) · 단추 · 움직이는 장치의 글 · 「→」 링크 줄은 읽지 않는다. 한국어 쪽의 영어 칸 이름(Why 등)은 영어 목소리로. */
+ * 그림(svg) · 단추 · 움직이는 장치의 글 · 「→」 링크 줄은 읽지 않는다. 한국어 쪽의 영어 칸 이름(Why 등)은 영어 목소리로.
+ * 20:33 「전시를 제외 하고 … 모든 서브패이지도 음성을 반영해줘」 — 글 묶음 · record · Profile · Architecture에도.
+ * record처럼 한 쪽에 세 언어가 있고 단추로 바꾸는 쪽은, 언어가 바뀌면 보이는 본문으로 다시 짓는다. */
 (function () {
   'use strict';
-  var d = document, root = d.documentElement, main = d.querySelector('main.wp') || d.querySelector('main#main') || d.querySelector('main');
-  if (!main) return;
-  var L = (root.getAttribute('lang') || 'ko').slice(0, 2).toLowerCase();
+  var d = document, root = d.documentElement, inst = null;
+  function pickMain() {      /* 보이는 본문(record는 언어마다 본문이 따로 있음) */
+    var ms = d.querySelectorAll('main'), i;
+    for (i = 0; i < ms.length; i++) if (getComputedStyle(ms[i]).display !== 'none') return ms[i];
+    return ms[0] || null;
+  }
+  function start(main) {
+  if (!main) return null;
+  var offs = [];
+  function on(t, ty, fn, o) { if (!t || !t.addEventListener) return; t.addEventListener(ty, fn, o); offs.push(function () { try { if (t.removeEventListener) t.removeEventListener(ty, fn, o); } catch (e) {} }); }
+  var L = (main.getAttribute('lang') || root.getAttribute('lang') || 'ko').slice(0, 2).toLowerCase();
+  /* 읽는 범위: 본문, 그리고 본문 바로 앞의 머리글(사이트 머리가 아닌 것 — 글 목차 쪽) */
+  var scopes = [main], hd = main.previousElementSibling;
+  if (hd && hd.tagName === 'HEADER' && !hd.classList.contains('site-head')) scopes.unshift(hd);
+  function qa(sel) { var out = []; scopes.forEach(function (sc) { [].push.apply(out, sc.querySelectorAll(sel)); }); return out; }
+  function inScope(el) { return scopes.some(function (sc) { return sc.contains(el); }); }
   var TAGS = { ko: 'ko-KR', en: 'en-US', es: 'es-ES' };
   var T = {
     ko: { listen: '듣기', start: '소리 내어 듣기', hint: '이 기기에 들어 있는 목소리로 처음부터 읽습니다. 읽는 동안 단락을 누르면 거기서부터 읽습니다.', fab: '지금 보는 곳부터 듣기',
@@ -23,7 +38,7 @@
           pause: 'Pausa', resume: 'Continuar', prev: 'Párrafo anterior', next: 'Párrafo siguiente', rate: 'Velocidad de lectura', close: 'Cerrar la lectura',
           none: 'Este navegador no puede leer en voz alta.', fail: 'No se pudo reproducir una voz en este dispositivo.', novoice: 'No se encontró una voz en español en este dispositivo; puede usarse otra voz.' }
   }[L] || null;
-  if (!T) return;
+  if (!T) return null;
   var synth = window.speechSynthesis, Utter = window.SpeechSynthesisUtterance;
 
   var ICON = {
@@ -37,11 +52,12 @@
 
   /* 표지의 한 줄: 백서는 PDF 링크 바로 아래, 다른 쪽은 머리글(page-head)의 끝 */
   var cover = d.createElement('p'); cover.className = 'wpl-cover';
-  var dl = main.querySelector('.wp-dl'), ph = main.querySelector('.page-head');
+  var dl = main.querySelector('.wp-dl'), ph = main.querySelector('.page-head') || main.querySelector('header.lead');
   if (dl && dl.parentNode) dl.parentNode.insertBefore(cover, dl.nextSibling);
   else if (ph) ph.appendChild(cover);
+  else if (scopes[0] !== main) scopes[0].appendChild(cover);
   else main.insertBefore(cover, main.firstChild);
-  if (!synth || !Utter) { cover.innerHTML = '<span class="wpl-hint"></span>'; cover.firstChild.textContent = T.none; return; }
+  if (!synth || !Utter) { cover.innerHTML = '<span class="wpl-hint"></span>'; cover.firstChild.textContent = T.none; return { destroy: function () { cover.remove(); } }; }
   cover.innerHTML = '<button type="button" class="wpl-go">' + ICON.spk + '<span></span></button><span class="wpl-hint"></span>';
   cover.querySelector('.wpl-go span').textContent = T.start;
   var hint = cover.querySelector('.wpl-hint'); hint.textContent = T.hint;
@@ -79,6 +95,7 @@
       if (ds && ds !== 'inline' && ds !== 'contents' && ds !== 'none') { all[i].setAttribute('data-wpl-b', ''); marked.push(all[i]); }
     }
     var c = el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('br'), function (b) { b.parentNode.replaceChild(d.createTextNode(' '), b); });      /* 줄바꿈은 띄움으로 */
     for (i = 0; i < marked.length; i++) marked[i].removeAttribute('data-wpl-b');
     if (el.tagName === 'LI') { n = c.querySelectorAll('ol,ul'); for (i = 0; i < n.length; i++) n[i].parentNode.removeChild(n[i]); }      /* 안의 목록은 따로 읽는다 */
     m = c.querySelector('.wp-m');
@@ -95,13 +112,18 @@
     return TAGS[own] ? own : L;
   }
   var picked = [];
-  [].forEach.call(main.querySelectorAll(CAND), function (el) {
+  qa(CAND).forEach(function (el) {
     if (!usable(el)) return;
     var up = el.parentElement && el.parentElement.closest(CAND);
-    if (up && main.contains(up) && !(el.tagName === 'LI' && up.tagName === 'LI')) return;      /* 바깥 칸이 함께 읽는다(안의 목록 항목만 따로) */
+    if (up && inScope(up) && !(el.tagName === 'LI' && up.tagName === 'LI')) return;      /* 바깥 칸이 함께 읽는다(안의 목록 항목만 따로) */
     picked.push(el);
   });
-  [].forEach.call(main.querySelectorAll('div'), function (el) {      /* 글만 담은 칸(예: 시뮬레이션의 세 가지 사회) */
+  qa('button').forEach(function (el) {      /* 단추는 읽지 않되, 글을 담은 단추(Architecture의 「한 바퀴」 걸음)는 읽는다 */
+    if (el.children.length < 2 || el.textContent.replace(/\s+/g, ' ').trim().length < 20 || (el.parentElement && el.parentElement.closest(SKIP))) return;      /* 이름표 하나뿐인 단추(「Point to it in the ledger」)는 빼고 */
+    var h = el.closest('[hidden]'); if (h && !tabSec(h)) return;
+    if (getComputedStyle(el).display !== 'none') picked.push(el);
+  });
+  qa('div, header > span').forEach(function (el) {      /* 글만 담은 칸(예: 시뮬레이션의 세 가지 사회 · record 머리글의 날짜 줄) */
     if (!usable(el) || el.closest(CAND) || el.querySelector(CAND + ',div,figure,svg')) return;
     if (el.textContent.trim()) picked.push(el);
   });
@@ -110,6 +132,8 @@
   picked.forEach(function (el) {
     var got = textOf(el), raw = got.text;
     if (!raw || !/[\p{L}\p{N}]/u.test(raw)) return;
+    var links = el.querySelectorAll('a'), rest = raw;      /* 링크만 늘어선 줄(「한국어 · English · Español」)은 읽지 않는다 */
+    if (links.length >= 2) { [].forEach.call(links, function (a) { rest = rest.split(a.textContent.replace(/\s+/g, ' ').trim()).join(''); }); if (!/[\p{L}\p{N}]/u.test(rest)) return; }
     var label;
     if (el.tagName === 'H1' || el.tagName === 'H2') { part = raw; sub = ''; label = raw; }
     else if (HEAD.test(el.tagName)) { sub = raw; label = raw; }
@@ -117,7 +141,7 @@
     at.set(el, blocks.length);
     blocks.push({ el: el, head: got.head, say: speech(raw), label: label, lang: langOf(el, raw) });
   });
-  if (!blocks.length) return;
+  if (!blocks.length) return { destroy: function () { cover.remove(); } };
 
   /* 긴 단락은 문장마다 나눠 읽는다(한 번에 너무 길면 끊는 브라우저가 있음). 소수점(v0.5)은 자르지 않는다 */
   function chunks(s) {
@@ -151,7 +175,7 @@
     if (vs.length) hint.textContent = voices[L] ? T.hint : T.hint + ' ' + T.novoice;
   }
   pickVoice();
-  if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice;
+  if (synth.addEventListener) on(synth, 'voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice;
 
   /* 오른쪽 아래: 작은 단추(닫혀 있을 때) · 막대(읽는 동안) */
   var dock = d.createElement('div'); dock.className = 'wpl-dock';
@@ -184,8 +208,8 @@
     for (i = 0; i < fs.length; i++) if (fs[i].offsetHeight) { h = fs[i].getBoundingClientRect().height; break; }
     root.style.setProperty('--wpl-foot', Math.round(h) + 'px');
   }
-  measure(); window.addEventListener('resize', measure); window.addEventListener('load', measure); window.addEventListener('onduru:head', measure);
-  if (window.ResizeObserver) { var f0 = d.querySelector('.site-foot'); if (f0) new ResizeObserver(measure).observe(f0); }
+  measure(); on(window, 'resize', measure); on(window, 'load', measure); on(window, 'onduru:head', measure);
+  var ro = null; if (window.ResizeObserver) { var f0 = d.querySelector('.site-foot'); if (f0) { ro = new ResizeObserver(measure); ro.observe(f0); } }
 
   /* 표지의 단추가 보이는 동안은 오른쪽 아래 단추를 숨긴다(같은 일을 두 번 보이지 않게) */
   /* 머리 · 목록 띠 밑에 가린 것은 보이지 않는 것으로 친다 */
@@ -195,8 +219,8 @@
     coverSeen = r.height > 0 && r.bottom > topLimit() + 8 && r.top < bottomLimit(); showFab();
   }
   function showFab() { fab.hidden = st.open || coverSeen; }
-  window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(seeCover); }, { passive: true });
-  window.addEventListener('resize', function () { if (!raf) raf = requestAnimationFrame(seeCover); });
+  on(window, 'scroll', function () { if (!raf) raf = requestAnimationFrame(seeCover); }, { passive: true });
+  on(window, 'resize', function () { if (!raf) raf = requestAnimationFrame(seeCover); });
 
   function headH() { return parseFloat(getComputedStyle(root).getPropertyValue('--head-h')) || 0; }
   function topLimit() {      /* 붙은 머리 밑 — 휴대폰에서는 그 밑의 목록 띠까지 */
@@ -216,7 +240,7 @@
     var a = tabNav.querySelector('a[href="#' + h.id + '"]'); if (a) a.click();
   }
   function mark_(i) {
-    var old = main.querySelector('.wpl-on'); if (old) old.classList.remove('wpl-on');
+    var old = d.querySelector('.wpl-on'); if (old) old.classList.remove('wpl-on');
     var b = blocks[i]; reveal(b.el); b.el.classList.add('wpl-on'); now.textContent = b.label;
     if (st.follow) follow(b.el);
   }
@@ -258,7 +282,7 @@
   function pause() { st.playing = false; ++st.tok; synth.cancel(); paintPlay(); }
   function close() {
     pause(); st.open = false; bar.hidden = true; root.classList.remove('wpl-open');
-    var old = main.querySelector('.wpl-on'); if (old) old.classList.remove('wpl-on');
+    var old = d.querySelector('.wpl-on'); if (old) old.classList.remove('wpl-on');
     showFab(); fab.focus({ preventScroll: true });
   }
   function firstVisible() {
@@ -267,7 +291,7 @@
     return 0;
   }
 
-  seeCover(); window.addEventListener('load', seeCover);
+  seeCover(); on(window, 'load', seeCover);
   cover.querySelector('.wpl-go').addEventListener('click', function () { play(0); });
   fab.addEventListener('click', function () { play(firstVisible()); });
   bPlay.addEventListener('click', function () { if (st.playing) pause(); else play(); });
@@ -281,15 +305,28 @@
   dock.querySelector('.wpl-x').addEventListener('click', close);
 
   /* 읽는 동안 단락을 누르면 거기서부터. 링크 · 단추 · 글 고르기는 그대로 둔다 */
-  main.addEventListener('click', function (e) {
+  function tapJump(e) {
     if (!st.open || e.defaultPrevented || e.button) return;
     if (e.target.closest('a,button,input,label,summary,.wpl-cover')) return;
     try { if (String(window.getSelection && getSelection() || '').trim()) return; } catch (x) {}
-    for (var el = e.target; el && el !== main; el = el.parentElement) if (at.has(el)) { play(at.get(el)); return; }
-  });
+    for (var el = e.target; el && el !== d.body; el = el.parentElement) if (at.has(el)) { play(at.get(el)); return; }
+  }
+  scopes.forEach(function (sc) { on(sc, 'click', tapJump); });
   /* 손으로 화면을 움직이면 따라 내리기를 쉰다 — 단추를 누르면 다시 따라간다 */
   var still = function () { if (st.playing) st.follow = false; };
-  window.addEventListener('wheel', still, { passive: true }); window.addEventListener('touchmove', still, { passive: true });
-  d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.open) close(); });
-  window.addEventListener('pagehide', function () { st.playing = false; ++st.tok; try { synth.cancel(); } catch (e) {} });
+  on(window, 'wheel', still, { passive: true }); on(window, 'touchmove', still, { passive: true });
+  on(d, 'keydown', function (e) { if (e.key === 'Escape' && st.open) close(); });
+  on(window, 'pagehide', function () { st.playing = false; ++st.tok; try { synth.cancel(); } catch (e) {} });
+  return {
+    destroy: function () {      /* 언어를 바꾼 때: 읽기를 멈추고 붙인 것을 모두 거둔다 */
+      st.playing = false; ++st.tok; try { synth.cancel(); } catch (e) {}
+      offs.forEach(function (f) { f(); }); if (ro) ro.disconnect();
+      var o = d.querySelector('.wpl-on'); if (o) o.classList.remove('wpl-on');
+      root.classList.remove('wpl-open'); cover.remove(); dock.remove();
+    }
+  };
+  }
+  function boot() { if (inst) inst.destroy(); inst = start(pickMain()); }
+  boot();
+  if (d.querySelectorAll('main').length > 1 && window.MutationObserver) new MutationObserver(function () { setTimeout(boot, 0); }).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
 })();

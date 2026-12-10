@@ -4,40 +4,41 @@
  * 스크립트가 없거나 기기가 소리 읽기를 못 하면 아무것도 그리지 않는다(표지의 알림 한 줄만). */
 
 /* 표지: PDF 링크 아래 한 줄 */
-.wpl-cover { margin: calc(-1 * var(--sp-6, 2rem)) 0 var(--sp-8, 4rem); max-width: none; font-family: var(--wp-sans, var(--font-label)); font-size: var(--fs-small); line-height: 1.45; }
-.wpl-cover button { display: inline-flex; align-items: center; gap: 0.5em; min-height: var(--tap, 44px); padding: 0 1em 0 0.85em; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--signal); font: inherit; font-weight: 700; cursor: pointer; }
-.wpl-cover button:hover, .wpl-cover button:focus-visible { border-color: var(--signal); }
+.wpl-cover { margin: var(--sp-5, 1.5rem) 0 var(--sp-5, 1.5rem); max-width: none; font-family: var(--wp-sans, var(--font-label, system-ui, sans-serif)); font-size: var(--fs-small, 0.95rem); line-height: 1.45; }
+.wpl-cover button { display: inline-flex; align-items: center; gap: 0.5em; min-height: var(--tap, 44px); padding: 0 1em 0 0.85em; border: 1px solid var(--line, #cbd3c9); border-radius: 999px; background: none; color: var(--signal, #2f7d62); font: inherit; font-weight: 700; cursor: pointer; }
+.wpl-cover button:hover, .wpl-cover button:focus-visible { border-color: var(--signal, #2f7d62); }
 .wpl-cover button svg { width: 1em; height: 1em; flex: none; }
-.wpl-cover .wpl-hint { display: block; margin-top: 0.45em; font-size: var(--fs-label); color: var(--ink-dim); }
+.wpl-cover .wpl-hint { display: block; margin-top: 0.45em; font-size: var(--fs-label, 0.875rem); color: var(--ink-dim, #4a5e54); }
 
-/* 발자취 · 방법론 · 시뮬레이션: 머리글(page-head)의 끝에 */
+/* 백서: PDF 링크 바로 아래(그 줄의 아래 여백을 당겨 씀) · 다른 쪽: 머리글(page-head)의 끝에 */
+.wp-dl + .wpl-cover { margin: calc(-1 * var(--sp-6, 2rem)) 0 var(--sp-8, 4rem); }
 .page-head > .wpl-cover { margin: var(--sp-5, 1.5rem) 0 0; }
 
 /* 오른쪽 아래: 바닥 두 줄 바로 위에 뜬다(바닥 높이는 스크립트가 --wpl-foot 으로 잼) */
 .wpl-dock { position: fixed; z-index: 29; right: max(var(--gutter, 20px), env(safe-area-inset-right, 0px)); bottom: calc(var(--wpl-foot, 96px) + 10px); left: auto; display: flex; justify-content: flex-end; pointer-events: none; }
 .wpl-dock > * { pointer-events: auto; }
-.wpl-fab { display: inline-flex; align-items: center; gap: 0.45em; min-width: var(--tap, 44px); min-height: var(--tap, 44px); padding: 0 0.95em; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-raised, var(--bg)); color: var(--ink-strong); font-size: var(--fs-label); font-weight: 600; cursor: pointer; box-shadow: 0 6px 20px rgb(0 0 0 / 28%); font-family: var(--font-label); }
+.wpl-fab { display: inline-flex; align-items: center; gap: 0.45em; min-width: var(--tap, 44px); min-height: var(--tap, 44px); padding: 0 0.95em; border: 1px solid var(--line, #cbd3c9); border-radius: 999px; background: var(--bg-raised, var(--bg, #fffdf8)); color: var(--ink-strong, #1c1f1e); font-size: var(--fs-label, 0.875rem); font-weight: 600; cursor: pointer; box-shadow: 0 6px 20px rgb(0 0 0 / 28%); font-family: var(--font-label, system-ui, sans-serif); }
 html[data-theme="paper"] .wpl-fab, html[data-theme="paper"] .wpl-bar { box-shadow: 0 6px 18px rgb(43 42 38 / 14%); }
-.wpl-fab:hover, .wpl-fab:focus-visible { border-color: var(--signal); color: var(--signal); }
+.wpl-fab:hover, .wpl-fab:focus-visible { border-color: var(--signal, #2f7d62); color: var(--signal, #2f7d62); }
 .wpl-fab svg, .wpl-bar svg { width: 18px; height: 18px; flex: none; }
 .wpl-fab[hidden], .wpl-bar[hidden] { display: none; }
 @media (max-width: 29.99em) { .wpl-fab { padding: 0; justify-content: center; } .wpl-fab .wpl-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 
 /* 읽는 동안의 막대: 지금 읽는 조 · 장 이름 · 앞 단락 · 멈춤/이어 · 다음 단락 · 빠르기 · 닫기 */
-.wpl-bar { display: flex; align-items: center; gap: 2px; width: min(34rem, calc(100vw - 2 * var(--gutter, 20px))); min-height: 52px; padding: 4px 4px 4px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-raised, var(--bg)); color: var(--ink); box-shadow: 0 8px 28px rgb(0 0 0 / 40%); font-family: var(--font-label); }
-.wpl-now { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--fs-label); color: var(--ink-dim); }
-.wpl-now b { font-weight: 600; color: var(--ink-strong); }
-.wpl-bar button { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 6px; border: 0; border-radius: 10px; background: none; color: var(--ink-strong); font: inherit; font-size: var(--fs-label); font-weight: 600; cursor: pointer; }
-.wpl-bar button:hover, .wpl-bar button:focus-visible { color: var(--signal); }
-.wpl-bar button:focus-visible, .wpl-fab:focus-visible, .wpl-cover button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
-.wpl-bar .wpl-play { color: var(--signal); }
+.wpl-bar { display: flex; align-items: center; gap: 2px; width: min(34rem, calc(100vw - 2 * var(--gutter, 20px))); min-height: 52px; padding: 4px 4px 4px 14px; border: 1px solid var(--line, #cbd3c9); border-radius: 14px; background: var(--bg-raised, var(--bg, #fffdf8)); color: var(--ink, #292d2b); box-shadow: 0 8px 28px rgb(0 0 0 / 40%); font-family: var(--font-label, system-ui, sans-serif); }
+.wpl-now { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--fs-label, 0.875rem); color: var(--ink-dim, #4a5e54); }
+.wpl-now b { font-weight: 600; color: var(--ink-strong, #1c1f1e); }
+.wpl-bar button { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 6px; border: 0; border-radius: 10px; background: none; color: var(--ink-strong, #1c1f1e); font: inherit; font-size: var(--fs-label, 0.875rem); font-weight: 600; cursor: pointer; }
+.wpl-bar button:hover, .wpl-bar button:focus-visible { color: var(--signal, #2f7d62); }
+.wpl-bar button:focus-visible, .wpl-fab:focus-visible, .wpl-cover button:focus-visible { outline: 2px solid var(--signal, #2f7d62); outline-offset: 2px; }
+.wpl-bar .wpl-play { color: var(--signal, #2f7d62); }
 .wpl-bar .wpl-rate { min-width: 52px; font-variant-numeric: tabular-nums; }
 .wpl-bar svg path, .wpl-fab svg path, .wpl-cover svg path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .wpl-bar svg .f, .wpl-fab svg .f, .wpl-cover svg .f { fill: currentColor; stroke: none; }
 @media (max-width: 22.49em) { .wpl-bar { padding-left: 10px; } .wpl-bar .wpl-rate { min-width: 44px; } }
 
 /* 지금 읽는 단락: 신호색의 얇은 왼쪽 줄과 옅은 바탕 */
-.wpl-on { background: color-mix(in srgb, var(--signal) 10%, transparent); box-shadow: -6px 0 0 color-mix(in srgb, var(--signal) 10%, transparent), -8px 0 0 var(--signal); border-radius: 2px; transition: background-color .2s; }
+.wpl-on { background: color-mix(in srgb, var(--signal, #2f7d62) 10%, transparent); box-shadow: -6px 0 0 color-mix(in srgb, var(--signal, #2f7d62) 10%, transparent), -8px 0 0 var(--signal, #2f7d62); border-radius: 2px; transition: background-color .2s; }
 .wp-items > li.wpl-on { border-radius: 2px; }
 /* 읽는 동안 막대에 가리지 않게 아래로 띄움 */
 html.wpl-open { scroll-padding-bottom: calc(var(--wpl-foot, 96px) + 84px); }
