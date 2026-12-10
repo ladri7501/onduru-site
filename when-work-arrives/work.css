@@ -19,6 +19,9 @@ html:root[data-page="home"] body .site-foot { margin-top: 0; }
 
 /* 아래 첫 줄 — 작품 · 재생. 다른 쪽 바닥 메뉴와 같은 자리 · 같은 글자 */
 .foot-works { display: flex; align-items: center; justify-content: space-between; }
+/* 휴대폰(600px 아래)에서 바닥 메뉴 줄을 옆으로 밀게 한 공통 규칙(head3.css, 2026-12-07의 overflow-x: auto)이
+   이 줄에도 걸려, 위로 열리는 작품 목록이 줄 안에 잘려 보이지 않았다. 이 줄에는 밀 메뉴가 없으므로 잘라 내지 않는다(On 2026-12-10). */
+html:root body .site-foot .foot-menu.foot-works { overflow: visible; }
 .workbar { position: relative; display: inline-flex; }
 .works-btn {
   display: inline-flex; align-items: center; gap: .45em; min-height: var(--tap); padding: 0 var(--sp-1);
