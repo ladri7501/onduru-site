@@ -7,7 +7,9 @@
  * 발자취처럼 칸을 하나씩 보이는 쪽에서는, 읽기가 다음 칸에 닿으면 그 칸을 연다(목록의 그 칸을 누른 것과 같게).
  * 그림(svg) · 단추 · 움직이는 장치의 글 · 「→」 링크 줄은 읽지 않는다. 한국어 쪽의 영어 칸 이름(Why 등)은 영어 목소리로.
  * 20:33 「전시를 제외 하고 … 모든 서브패이지도 음성을 반영해줘」 — 글 묶음 · record · Profile · Architecture에도.
- * record처럼 한 쪽에 세 언어가 있고 단추로 바꾸는 쪽은, 언어가 바뀌면 보이는 본문으로 다시 짓는다. */
+ * record처럼 한 쪽에 세 언어가 있고 단추로 바꾸는 쪽은, 언어가 바뀌면 보이는 본문으로 다시 짓는다.
+ * 20:45 「해당 문장이 자동으로 화면이 표시되게 … 본문에 해당 위치가 자동으로 이동되지 않아」 — 읽는 문장을 짚고, 그 문장을 따라 화면을 움직인다.
+ *   손으로 화면을 움직이면 잠깐(4초) 쉬었다가 다음 문장부터 다시 따라간다. */
 (function () {
   'use strict';
   var d = document, root = d.documentElement, inst = null;
@@ -153,7 +155,7 @@
         if (cur) { out.push(cur); cur = ''; }
         out.push(p.slice(0, cut + 1).trim()); p = p.slice(cut + 1).trim();
       }
-      if (cur.length > 24 && (cur + ' ' + p).length > 180) { out.push(cur); cur = p; } else cur = cur ? cur + ' ' + p : p;
+      if (cur.length > 24) { out.push(cur); cur = p; } else cur = cur ? cur + ' ' + p : p;      /* 한 문장씩(아주 짧은 것만 다음 문장과 함께) — 짚는 띠와 화면이 문장을 따라가게 */
     });
     if (cur) out.push(cur);
     return out;
@@ -163,6 +165,40 @@
     if (!cache[i]) { var c = chunks(blocks[i].say); if (c.length && blocks[i].head) c[0] = blocks[i].head + c[0]; cache[i] = c; }
     return cache[i];
   }
+
+  /* 읽는 문장이 본문의 어디인지: 단락의 글자(문자 · 숫자만)를 늘어놓고, 문장의 앞 · 끝 글자로 찾는다.
+     찾은 자리는 화면을 옮기는 데 쓰고, 되는 브라우저에서는 그 문장에 옅은 띠를 칠한다(CSS Custom Highlight). */
+  var raws = {}, WORD = /[\p{L}\p{N}]/u, EXCL = SKIP + ',.wp-m,.wp-s';
+  function rawOf(i) { return raws[i] || (raws[i] = chunks(blocks[i].say)); }
+  function norm(x) { return x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''); }
+  function letters(b) {
+    if (b.K != null) return b;
+    var K = '', map = [], el = b.el;
+    try {
+      var w = d.createTreeWalker(el, 4), n, p, x, k, t, ch;
+      while ((n = w.nextNode())) {
+        p = n.parentElement; if (!p) continue;
+        x = p.closest(EXCL); if (x && x !== el && el.contains(x)) continue;
+        if (el.tagName === 'LI') { x = p.closest('ol,ul'); if (x && el.contains(x)) continue; }
+        t = n.nodeValue;
+        for (k = 0; k < t.length; k++) { ch = t.charAt(k); if (WORD.test(ch)) { K += ch.toLowerCase(); map.push([n, k]); } }
+      }
+    } catch (e) {}
+    b.K = K; b.map = map; b.ends = []; return b;
+  }
+  function rangeOf(i, c) {
+    var b = letters(blocks[i]), K = b.K; if (!K) return null;
+    var n = norm(rawOf(i)[c] || ''); if (!n) return null;
+    var from = c > 0 && b.ends[c - 1] != null ? b.ends[c - 1] : 0;
+    var s0 = K.indexOf(n.slice(0, 8), from); if (s0 < 0) s0 = K.indexOf(n.slice(0, 4), from); if (s0 < 0) return null;
+    var tl = n.slice(-8), e = K.indexOf(tl, Math.max(s0, s0 + n.length - tl.length - 16));
+    e = e < 0 ? Math.min(K.length - 1, s0 + n.length - 1) : e + tl.length - 1;
+    if (e < s0) e = s0;
+    b.ends[c] = e + 1;
+    try { var r = d.createRange(); r.setStart(b.map[s0][0], b.map[s0][1]); r.setEnd(b.map[e][0], b.map[e][1] + 1); return r; } catch (x) { return null; }
+  }
+  var HL = window.CSS && CSS.highlights && window.Highlight ? CSS.highlights : null;
+  function paintRange(r) { if (!HL) return; try { if (r) HL.set('wpl-now', new Highlight(r)); else HL.delete('wpl-now'); } catch (e) {} }
 
   /* 목소리: 언어마다, 기기의 기본 → 기기 안 → 첫 번째 */
   var voices = {};
@@ -191,7 +227,7 @@
   bar.setAttribute('aria-label', T.listen);
   [['.wpl-prev', T.prev], ['.wpl-next', T.next], ['.wpl-rate', T.rate], ['.wpl-x', T.close]].forEach(function (p) { var b = dock.querySelector(p[0]); b.setAttribute('aria-label', p[1]); b.title = p[1]; });
 
-  var RATES = [1, 1.25, 1.5, 0.8], st = { i: 0, c: 0, open: false, playing: false, follow: true, tok: 0, r: 0 };
+  var RATES = [1, 1.25, 1.5, 0.8], st = { i: 0, c: 0, open: false, playing: false, follow: true, hand: -1e9, tok: 0, r: 0 };
   try { var sr = parseFloat(localStorage.getItem('onduru-wpl-rate')); if (RATES.indexOf(sr) >= 0) st.r = RATES.indexOf(sr); } catch (e) {}
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -229,20 +265,24 @@
     return top;
   }
   function bottomLimit() { return innerHeight - ((bar.hidden ? 0 : bar.offsetHeight) + (parseFloat(getComputedStyle(root).getPropertyValue('--wpl-foot')) || 0) + 20); }
-  function follow(el) {
-    var r = el.getBoundingClientRect(), T = topLimit(), B = bottomLimit();
-    if (r.top >= T && r.bottom <= B) return;
-    var dy = r.height > B - T ? r.top - T : r.top - T - (B - T - r.height) / 2;
+  /* 읽는 문장(또는 단락)이 머리와 막대 사이에 다 보이지 않으면, 그 위쪽 셋째 자리로 옮긴다(앞으로 읽을 줄이 아래에 보이게) */
+  function followRect(r) {
+    var T = topLimit(), B = bottomLimit();
+    if (!r || !r.height || (r.top >= T && r.bottom <= B)) return;
+    var room = B - T, dy = r.height >= room ? r.top - T : r.top - T - Math.min((room - r.height) / 3, 120);
     window.scrollBy({ top: dy, behavior: reduce ? 'auto' : 'smooth' });
   }
-  function reveal(el) {      /* 닫힌 칸 안이면 목록의 그 칸을 눌러 연다(발자취) */
+  function follow(el) { followRect(el.getBoundingClientRect()); }
+  function autoOK() { return st.follow && performance.now() - st.hand > 4000; }      /* 손으로 움직인 뒤 4초는 그대로 둔다 */
+  function reveal(el) {      /* 접힌 칸(details)은 펴고, 닫힌 칸 안이면 목록의 그 칸을 눌러 연다(발자취) */
+    for (var dt = el.closest('details'); dt; dt = dt.parentElement && dt.parentElement.closest('details')) if (!dt.open && !(el.tagName === 'SUMMARY')) dt.open = true;
     var h = el.closest('[hidden]'); if (!h || !tabSec(h)) return;
     var a = tabNav.querySelector('a[href="#' + h.id + '"]'); if (a) a.click();
   }
   function mark_(i) {
     var old = d.querySelector('.wpl-on'); if (old) old.classList.remove('wpl-on');
-    var b = blocks[i]; reveal(b.el); b.el.classList.add('wpl-on'); now.textContent = b.label;
-    if (st.follow) follow(b.el);
+    var b = blocks[i]; reveal(b.el); b.el.classList.add('wpl-on'); now.textContent = b.label; paintRange(null);
+    if (!st.playing && autoOK()) follow(b.el);      /* 읽는 중이면 문장을 따라가는 speak()가 옮긴다 */
   }
   function go(i) { st.i = Math.max(0, Math.min(blocks.length - 1, i)); st.c = 0; mark_(st.i); }
 
@@ -256,6 +296,8 @@
     u.onend = function () { if (tok === st.tok && st.playing) advance(tok); };
     u.onerror = function (e) { if (tok !== st.tok || !st.playing) return; if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; fail(); };
     st.u = u;      /* 붙잡아 두어야 끝 알림(onend)이 사라지지 않는다 */
+    var rg = rangeOf(st.i, st.c); paintRange(rg);
+    if (autoOK()) { var rr = rg && rg.getBoundingClientRect(); if (rr && rr.height) followRect(rr); else follow(blocks[st.i].el); }      /* 문장이 화면에 그려지지 않으면(줄임표로 잘린 단추 글) 단락으로 */
     synth.speak(u);
     watch(tok, u, 700);
   }
@@ -275,14 +317,14 @@
   }
   function openBar() { st.open = true; bar.hidden = false; root.classList.add('wpl-open'); showFab(); measure(); }
   function play(from) {
-    openBar(); st.follow = true;
+    openBar(); st.follow = true; st.hand = -1e9; st.playing = true; paintPlay();
     if (typeof from === 'number') go(from); else mark_(st.i);
-    st.playing = true; paintPlay(); speak();
+    speak();
   }
   function pause() { st.playing = false; ++st.tok; synth.cancel(); paintPlay(); }
   function close() {
     pause(); st.open = false; bar.hidden = true; root.classList.remove('wpl-open');
-    var old = d.querySelector('.wpl-on'); if (old) old.classList.remove('wpl-on');
+    var old = d.querySelector('.wpl-on'); if (old) old.classList.remove('wpl-on'); paintRange(null);
     showFab(); fab.focus({ preventScroll: true });
   }
   function firstVisible() {
@@ -295,10 +337,10 @@
   cover.querySelector('.wpl-go').addEventListener('click', function () { play(0); });
   fab.addEventListener('click', function () { play(firstVisible()); });
   bPlay.addEventListener('click', function () { if (st.playing) pause(); else play(); });
-  dock.querySelector('.wpl-prev').addEventListener('click', function () { var w = st.playing; go(st.c > 0 ? st.i : st.i - 1); st.follow = true; if (w) speak(); });
-  dock.querySelector('.wpl-next').addEventListener('click', function () { var w = st.playing; if (st.i + 1 < blocks.length) { go(st.i + 1); st.follow = true; if (w) speak(); } });
+  dock.querySelector('.wpl-prev').addEventListener('click', function () { var w = st.playing; st.hand = -1e9; go(st.c > 0 ? st.i : st.i - 1); if (w) speak(); });
+  dock.querySelector('.wpl-next').addEventListener('click', function () { var w = st.playing; st.hand = -1e9; if (st.i + 1 < blocks.length) { go(st.i + 1); if (w) speak(); } });
   bRate.addEventListener('click', function () {
-    st.r = (st.r + 1) % RATES.length; paintRate();
+    st.r = (st.r + 1) % RATES.length; paintRate(); st.hand = -1e9;
     try { localStorage.setItem('onduru-wpl-rate', String(RATES[st.r])); } catch (e) {}
     if (st.playing) speak();      /* 읽던 문장을 새 빠르기로 다시 */
   });
@@ -312,8 +354,8 @@
     for (var el = e.target; el && el !== d.body; el = el.parentElement) if (at.has(el)) { play(at.get(el)); return; }
   }
   scopes.forEach(function (sc) { on(sc, 'click', tapJump); });
-  /* 손으로 화면을 움직이면 따라 내리기를 쉰다 — 단추를 누르면 다시 따라간다 */
-  var still = function () { if (st.playing) st.follow = false; };
+  /* 손으로 화면을 움직이면 따라가기를 잠깐 쉰다 — 4초 뒤의 다음 문장부터, 또는 단추를 누르면 곧바로 다시 따라간다 */
+  var still = function () { if (st.playing) st.hand = performance.now(); };
   on(window, 'wheel', still, { passive: true }); on(window, 'touchmove', still, { passive: true });
   on(d, 'keydown', function (e) { if (e.key === 'Escape' && st.open) close(); });
   on(window, 'pagehide', function () { st.playing = false; ++st.tok; try { synth.cancel(); } catch (e) {} });
@@ -321,7 +363,7 @@
     destroy: function () {      /* 언어를 바꾼 때: 읽기를 멈추고 붙인 것을 모두 거둔다 */
       st.playing = false; ++st.tok; try { synth.cancel(); } catch (e) {}
       offs.forEach(function (f) { f(); }); if (ro) ro.disconnect();
-      var o = d.querySelector('.wpl-on'); if (o) o.classList.remove('wpl-on');
+      var o = d.querySelector('.wpl-on'); if (o) o.classList.remove('wpl-on'); paintRange(null);
       root.classList.remove('wpl-open'); cover.remove(); dock.remove();
     }
   };

@@ -40,8 +40,10 @@ html[data-theme="paper"] .wpl-fab, html[data-theme="paper"] .wpl-bar { box-shado
 /* 지금 읽는 단락: 신호색의 얇은 왼쪽 줄과 옅은 바탕 */
 .wpl-on { background: color-mix(in srgb, var(--signal, #2f7d62) 10%, transparent); box-shadow: -6px 0 0 color-mix(in srgb, var(--signal, #2f7d62) 10%, transparent), -8px 0 0 var(--signal, #2f7d62); border-radius: 2px; transition: background-color .2s; }
 .wp-items > li.wpl-on { border-radius: 2px; }
+/* 지금 읽는 문장: 단락의 옅은 바탕 위에 한 겹 더(되는 브라우저 — Safari 17.2 · Chrome 105 이상) */
+::highlight(wpl-now) { background-color: color-mix(in srgb, var(--signal, #2f7d62) 30%, transparent); }
 /* 읽는 동안 막대에 가리지 않게 아래로 띄움 */
 html.wpl-open { scroll-padding-bottom: calc(var(--wpl-foot, 96px) + 84px); }
-html.wpl-open main.wp { padding-bottom: 72px; }
+html.wpl-open main { padding-bottom: 96px; }      /* 글의 끝 줄도 막대 위로 올라올 수 있게 */
 @media (prefers-reduced-motion: reduce) { .wpl-on { transition: none; } }
 @media print { .wpl-cover, .wpl-dock { display: none !important; } .wpl-on { background: none; box-shadow: none; } }
