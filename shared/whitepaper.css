@@ -88,3 +88,10 @@ html[data-type="myeongjo"] .wp { font-family: var(--wp-serif); }
   .wp-brand, .wp-kicker, .wp-ch > h3, .wp-m, .wp-toref a, .wp-src-go a, .wp-dl a { color: #000; }
   .wp-part > h2 { border-bottom-color: #000; }
 }
+.doi-badge{display:inline-flex;align-items:stretch;max-width:100%;vertical-align:middle;border-radius:3px;overflow:hidden;text-decoration:none!important;font:600 13px/1.25 "Noto Sans","IBM Plex Sans",Verdana,system-ui,sans-serif;letter-spacing:0;min-height:0}
+.doi-badge .k{background:#555;color:#fff;padding:.36em .55em}
+.doi-badge .v{background:#1f72c0;color:#fff;padding:.36em .6em;overflow-wrap:anywhere}
+.doi-badge:hover .v,.doi-badge:focus-visible .v{background:#175a99}
+.doi-badge:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.wp-zen{line-height:2;color:var(--ink-dim)}
+.wp-zen a.doi-badge{min-height:0;display:inline-flex;color:#fff}
