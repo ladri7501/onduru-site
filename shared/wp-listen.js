@@ -1,6 +1,7 @@
 /* ONDURU — 「듣기」 · 2026-12-10 (백서 → 발자취 · 방법론 · 시뮬레이션)
  * On 12-10 19:40 「음성으로 읽을수 있는 기능을 추가해줄래」 · 20:18 「발자취 방법론 시뮬레이션도 음성을 동일하게 반영해줄수 있어」.
- * 브라우저의 소리 읽기(Web Speech API · speechSynthesis)로 기기에 들어 있는 목소리를 쓴다 — 바깥 서버로 글을 보내지 않는다.
+ * 브라우저의 소리 읽기(Web Speech API · speechSynthesis)로 기기에 들어 있는 목소리를 먼저 쓴다.
+ *   기기에 그 언어의 목소리가 없으면 브라우저의 온라인 목소리로 읽는다 — 그때는 읽는 글이 그 목소리를 제공하는 서비스로 전송되므로, 표지의 안내 문장으로 알린다.
  * 표지 · 본문을 단락(제목 · 문단 · 항)마다 차례로 읽고, 읽는 단락을 신호색으로 짚으며 화면을 따라 내린다.
  * 표지의 단추는 처음부터, 오른쪽 아래의 작은 단추는 지금 보는 곳부터. 읽는 동안 단락을 누르면 거기서부터.
  * 멈춤은 읽던 문장의 처음으로 돌아가 다시 읽는 방식(일부 브라우저의 pause가 믿을 만하지 않아서).
@@ -9,7 +10,10 @@
  * 20:33 「전시를 제외 하고 … 모든 서브패이지도 음성을 반영해줘」 — 글 묶음 · record · Profile · Architecture에도.
  * record처럼 한 쪽에 세 언어가 있고 단추로 바꾸는 쪽은, 언어가 바뀌면 보이는 본문으로 다시 짓는다.
  * 20:45 「해당 문장이 자동으로 화면이 표시되게 … 본문에 해당 위치가 자동으로 이동되지 않아」 — 읽는 문장을 짚고, 그 문장을 따라 화면을 움직인다.
- *   손으로 화면을 움직이면 잠깐(4초) 쉬었다가 다음 문장부터 다시 따라간다. */
+ *   손으로 화면을 움직이면 잠깐(4초) 쉬었다가 다음 문장부터 다시 따라간다.
+ * 2026-12-15 14:48 「크롬에서 모든 페이지에 영어 목소리가 이상해」 — 영어 목소리를 고르는 차례를 고쳤다(아래 「목소리」).
+ *   같은 날 On의 결정 「기기 목소리 먼저」: 기기에 없을 때만 온라인 목소리로 읽고, 안내 문장을 사실대로 적는다.
+ *   16:09 「English 만 고친걸로 할께」 「나머지는 그대로 지금처럼 그대로」: 한국어 · 스페인어 목소리를 고르는 차례는 그대로 두었다. */
 (function () {
   'use strict';
   var d = document, root = d.documentElement, inst = null;
@@ -32,13 +36,19 @@
   var T = {
     ko: { listen: '듣기', start: '소리 내어 듣기', hint: '이 기기에 들어 있는 목소리로 처음부터 읽습니다. 읽는 동안 단락을 누르면 거기서부터 읽습니다.', fab: '지금 보는 곳부터 듣기',
           pause: '일시정지', resume: '이어 듣기', prev: '앞 단락', next: '다음 단락', rate: '읽는 빠르기', close: '듣기 닫기',
-          none: '이 브라우저에서는 소리 내어 읽기를 쓸 수 없습니다.', fail: '이 기기에서 목소리를 낼 수 없습니다.', novoice: '이 기기에서 한국어 목소리를 찾지 못했습니다. 다른 목소리로 읽힐 수 있습니다.' },
+          none: '이 브라우저에서는 소리 내어 읽기를 쓸 수 없습니다.', fail: '이 기기에서 목소리를 낼 수 없습니다.', novoice: '이 기기에서 한국어 목소리를 찾지 못했습니다. 다른 목소리로 읽힐 수 있습니다.',
+          online: '이 기기에 한국어 목소리가 없어 브라우저의 온라인 목소리로 처음부터 읽습니다. 읽는 글은 그 목소리를 제공하는 서비스로 전송됩니다. 읽는 동안 단락을 누르면 거기서부터 읽습니다.',
+          part: '{x}로 된 부분은 이 기기에 목소리가 없어 브라우저의 온라인 목소리로 읽으며, 그 글은 그 목소리를 제공하는 서비스로 전송됩니다.', and: ' · ', names: { en: '영어', es: '스페인어' } },
     en: { listen: 'Listen', start: 'Read aloud', hint: 'Reads from the beginning with a voice on your device. While it reads, tap a paragraph to continue from there.', fab: 'Listen from here',
           pause: 'Pause', resume: 'Resume', prev: 'Previous paragraph', next: 'Next paragraph', rate: 'Reading speed', close: 'Close listening',
-          none: 'This browser cannot read aloud.', fail: 'No voice could be played on this device.', novoice: 'No English voice was found on this device; another voice may be used.' },
+          none: 'This browser cannot read aloud.', fail: 'No voice could be played on this device.', novoice: 'No English voice was found on this device; another voice may be used.',
+          online: 'This device has no English voice, so the browser’s online voice reads from the beginning. The text being read is sent to the service that provides that voice. While it reads, tap a paragraph to continue from there.',
+          part: 'Parts written in {x} are read by the browser’s online voice because this device has no voice for them, and that text is sent to the service that provides the voice.', and: ' and ', names: { ko: 'Korean', es: 'Spanish' } },
     es: { listen: 'Escuchar', start: 'Leer en voz alta', hint: 'Lee desde el principio con una voz de tu dispositivo. Mientras lee, toca un párrafo para seguir desde ahí.', fab: 'Escuchar desde aquí',
           pause: 'Pausa', resume: 'Continuar', prev: 'Párrafo anterior', next: 'Párrafo siguiente', rate: 'Velocidad de lectura', close: 'Cerrar la lectura',
-          none: 'Este navegador no puede leer en voz alta.', fail: 'No se pudo reproducir una voz en este dispositivo.', novoice: 'No se encontró una voz en español en este dispositivo; puede usarse otra voz.' }
+          none: 'Este navegador no puede leer en voz alta.', fail: 'No se pudo reproducir una voz en este dispositivo.', novoice: 'No se encontró una voz en español en este dispositivo; puede usarse otra voz.',
+          online: 'Este dispositivo no tiene una voz en español, así que se lee desde el principio con la voz en línea del navegador. El texto que se lee se envía al servicio que ofrece esa voz. Mientras lee, toca un párrafo para seguir desde ahí.',
+          part: 'Las partes escritas en {x} se leen con la voz en línea del navegador porque este dispositivo no tiene voz para ellas, y ese texto se envía al servicio que ofrece la voz.', and: ' y ', names: { ko: 'coreano', en: 'inglés' } }
   }[L] || null;
   if (!T) return null;
   var synth = window.speechSynthesis, Utter = window.SpeechSynthesisUtterance;
@@ -200,15 +210,55 @@
   var HL = window.CSS && CSS.highlights && window.Highlight ? CSS.highlights : null;
   function paintRange(r) { if (!HL) return; try { if (r) HL.set('wpl-now', new Highlight(r)); else HL.delete('wpl-now'); } catch (e) {} }
 
-  /* 목소리: 언어마다, 기기의 기본 → 기기 안 → 첫 번째 */
+  /* 목소리: 언어마다 하나를 고른다.
+   * 한국어 · 스페인어 — 2026-12-10의 차례 그대로: 기기의 기본 → 기기 안 → 첫 번째.
+   * 영어 — 2026-12-15에 고친 차례: 효과음 목소리는 맨 뒤 → 기기 안 → 기기의 기본 → 대표 여성 목소리 → 옛 합성 목소리는 뒤로 → 지역(en-US) → 목록 차례.
+   *   기기에 영어 목소리가 없을 때만 브라우저의 온라인 목소리가 된다.
+   * 크롬은 「기기의 기본」 표시를 시스템 언어의 목소리 하나에만 붙인다. 그래서 한국어 맥의 크롬에서 영어는 「기기 안의 첫 목소리」,
+   *   곧 이름 차례로 맨 앞인 효과음 목소리(Albert)가 되었다(2026-12-15 On의 크롬에서 확인).
+   * On 12-15 16:09 「English 만 고친걸로 할께」 「나머지는 그대로 지금처럼 그대로」 — 그래서 한국어 · 스페인어는 손대지 않았다. */
+  var FX = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|organ|pipe organ|superstar|trinoids|whisper|wobble|zarvox)(?=$|[\s(])/i,
+      FX_ID = /\.voice\.(albert|badnews|bahh|bells|boing|bubbles|cellos|deranged|goodnews|hysterical|organ|princess|trinoids|whisper|zarvox)$/i,
+      OLD = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|fred|junior|kathy|ralph)(?=$|[\s(])/i,
+      OLD_ID = /eloquence|\.voice\.(fred|junior|kathy|ralph)$/i,
+      FIRST = [/^samantha(?=$|[\s(])/i, /\bzira\b/i, /\b(aria|jenny)\b/i];
+  function tagOf(v) { return (v.lang || '').toLowerCase().replace('_', '-'); }
+  function grade(v, plain) {      /* 영어 목소리의 등급 — 작을수록 먼저 */
+    var n = v.name || '', id = v.voiceURI || '', p = FIRST.length, i;
+    for (i = 0; i < FIRST.length; i++) if (FIRST[i].test(n)) { p = i; break; }
+    return [FX.test(n) || FX_ID.test(id) ? 1 : 0, v.localService === false ? 1 : 0, plain || v.default ? 0 : 1, p,
+            OLD.test(n) || OLD_ID.test(id) ? 1 : 0, tagOf(v) === TAGS.en.toLowerCase() ? 0 : 1];
+  }
   var voices = {};
+  function notice() {      /* 표지의 안내 문장: 온라인 목소리로 읽는 글이 있으면 그 사실을 적는다 */
+    var v = voices[L], seen = {}, far = [];
+    if (!v) return T.hint + ' ' + T.novoice;
+    if (v.localService === false) return T.online;
+    blocks.forEach(function (b) {
+      var k = b.lang;
+      if (!k || k === L || seen[k]) return;
+      seen[k] = 1;
+      if (voices[k] && voices[k].localService === false && T.names[k]) far.push(T.names[k]);
+    });
+    return far.length ? T.hint + ' ' + T.part.replace('{x}', far.join(T.and)) : T.hint;
+  }
   function pickVoice() {
     var vs = synth.getVoices() || [];
     Object.keys(TAGS).forEach(function (k) {
-      var m = vs.filter(function (v) { return (v.lang || '').toLowerCase().replace('_', '-').indexOf(k) === 0; });
-      voices[k] = m.filter(function (v) { return v.default; })[0] || m.filter(function (v) { return v.localService; })[0] || m[0] || null;
+      var m = vs.filter(function (v) { return tagOf(v).indexOf(k) === 0; }), best = null, bg = null, plain;
+      if (k !== 'en') {      /* 한국어 · 스페인어: 기기의 기본 → 기기 안 → 첫 번째 */
+        voices[k] = m.filter(function (v) { return v.default; })[0] || m.filter(function (v) { return v.localService; })[0] || m[0] || null;
+        return;
+      }
+      plain = !m.some(function (v) { return v.default; }) || m.every(function (v) { return v.default; });      /* 기본 표시가 없거나 모두에 붙어 있으면 가릴 것이 없다 */
+      m.forEach(function (v) {
+        var g = grade(v, plain), i = 0;
+        if (bg) { while (i < g.length && g[i] === bg[i]) i++; if (i === g.length || g[i] > bg[i]) return; }
+        best = v; bg = g;
+      });
+      voices[k] = best;
     });
-    if (vs.length) hint.textContent = voices[L] ? T.hint : T.hint + ' ' + T.novoice;
+    if (vs.length) hint.textContent = notice();
   }
   pickVoice();
   if (synth.addEventListener) on(synth, 'voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice;
