@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ko" data-variant="base" data-page="w-field-notes" data-theme="night" data-type="myeongjo">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var H=history,L=location;if(L.pathname==='/'||!H.replaceState)return;var at=L.pathname+L.search+L.hash;window.ONDURU_AT=at;var go=function(){H.replaceState({onduruPath:at},'','/');};if(L.hash)addEventListener('load',function(){setTimeout(go,0);});else go();addEventListener('hashchange',function(){if(!L.hash)return;at=at.split('#')[0]+L.hash;window.ONDURU_AT=at;go();});document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a&&a.origin===L.origin&&a.pathname==='/'&&!a.hash)H.replaceState({onduruPath:at},'',at);},true);addEventListener('pageshow',function(e){if(e.persisted)go();});}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0f1318">
+<title>한 번 맡긴 일은 어디까지 이어질까? — ONDURU</title>
+<meta name="description" content="한 번 맡긴 일이 여러 사람과 에이전트를 거쳐 어떤 결과로 돌아오는지, 백서 보완과 영상 제작 두 가지 일에 백서의 기준을 대어 본 2026년 12월 13일의 기록입니다.">
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('onduru-theme'),y=localStorage.getItem('onduru-type');if(t)r.setAttribute('data-theme',t);if(y)r.setAttribute('data-type',y);var z=localStorage.getItem('onduru-size');if(z==='l'||z==='xl')r.setAttribute('data-size',z);}catch(e){}r.className+=' js';})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=IBM+Plex+Sans+KR:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="/shared/onduru.css?v=2026111400">
+<link rel="stylesheet" href="/shared/sky.css?v=2026111400">
+<link rel="stylesheet" href="/shared/site.css?v=2026111400">
+
+<link rel="canonical" href="https://onduru.com/footsteps/writings/ONDURU_Field_Notes_KO.html">
+<link rel="alternate" hreflang="ko" href="https://onduru.com/footsteps/writings/ONDURU_Field_Notes_KO.html">
+<link rel="alternate" hreflang="en" href="https://onduru.com/footsteps/writings/ONDURU_Field_Notes_EN.html">
+<link rel="alternate" hreflang="es" href="https://onduru.com/footsteps/writings/ONDURU_Field_Notes_ES.html">
+<link rel="stylesheet" href="/shared/head3.css?v=2026120700">
+<link rel="stylesheet" href="/shared/wp-listen.css?v=2026121004">
+<style>
+/* 이 글의 칸들 — 색 · 글꼴 · 간격은 사이트의 토큰만 쓴다. 이름은 rec- 로 시작한다(사이트의 .step · .note 와 겹치지 않게).
+   그림 위의 이름표와 가르는 선만 색을 고정했다 — 그림이 어느 바탕에서나 어두워서다(밤 바탕의 값). */
+.rec h4 { font-family: var(--font-voice); font-weight: 400; font-size: var(--fs-body); line-height: 1.45; color: var(--ink-strong); margin: 0 0 var(--sp-2); }
+.rec .rec-small { font-size: var(--fs-small); }
+.rec .rec-kicker { margin: var(--sp-7) 0 var(--sp-1); }
+.rec .rec-kicker + h3 { margin-top: 0; }
+.rec .rec-trip { display: grid; gap: var(--sp-4) var(--sp-5); grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin: var(--sp-6) 0 var(--sp-4); }
+.rec .rec-trip > div { padding-top: var(--sp-3); border-top: 1px solid var(--line-strong); }
+.rec .rec-trip p { margin: 0 0 var(--sp-2); font-size: var(--fs-small); }
+.rec .rec-name { font-family: var(--font-label); font-weight: 600; color: var(--ink-strong); }
+.rec .rec-pair { display: grid; gap: var(--sp-4) var(--sp-5); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin: var(--sp-4) 0 var(--sp-5); }
+.rec .rec-pair > div { padding-top: var(--sp-3); border-top: 1px solid var(--line-strong); }
+.rec .rec-pair .label { margin: 0 0 var(--sp-2); }
+.rec .rec-pair p:last-child { margin-bottom: 0; font-size: var(--fs-small); }
+.rec .rec-from { margin: var(--sp-5) 0 var(--sp-1); }
+.rec .rec-cite { margin: 0 0 var(--sp-3); padding-left: var(--sp-5); }
+.rec .rec-cite h4 { margin-top: var(--sp-4); }
+.rec .rec-ref { margin: 0; font-family: var(--font-label); font-size: var(--fs-small); line-height: 1.5; }
+.rec .rec-ref a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.rec .rec-cite > p:last-child { margin-bottom: 0; font-size: var(--fs-small); color: var(--ink-dim); }
+.rec .rec-moved { margin: var(--sp-7) 0 0; padding: var(--sp-5); background: var(--bg-raised); border-radius: var(--radius); }
+.rec .rec-moved > .label { margin: 0 0 var(--sp-2); }
+.rec .rec-moved h3 { margin-top: 0; }
+.rec .rec-paths { margin: var(--sp-4) 0 0; }
+.rec .rec-paths dt { margin-top: var(--sp-3); }
+.rec .rec-paths dd { font-size: var(--fs-small); }
+.rec .rec-fig { margin: var(--sp-6) 0 var(--sp-3); }
+.rec .rec-compare { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); background: var(--bg-raised); --pos: 43%; }
+.rec .rec-compare img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.rec .rec-compare .rec-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.rec .rec-divider { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #dbd7cc; pointer-events: none; }
+.rec .rec-divider svg { position: absolute; top: 50%; left: 50%; width: var(--tap); height: var(--tap); max-width: none; box-sizing: border-box; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid #dbd7cc; background: #0f1318; color: #dbd7cc; padding: 0.7rem; }
+.rec .rec-tag { position: absolute; top: var(--sp-2); left: var(--sp-2); padding: 0.1em 0.6em; border-radius: 2px; background: rgba(15, 19, 24, 0.86); color: #dbd7cc; font-family: var(--font-label); font-size: var(--fs-label); line-height: 1.6; pointer-events: none; }
+.rec .rec-tag.is-end { left: auto; right: var(--sp-2); }
+.rec .rec-compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.rec .rec-compare:focus-within { outline: 2px solid var(--signal); outline-offset: 3px; }
+.rec .rec-fig figcaption { margin-top: var(--sp-2); }
+.rec .rec-fig figcaption span { display: block; }
+.rec .rec-tools { margin: 0 0 var(--sp-4); }
+.rec details { margin: var(--sp-4) 0; }
+.rec summary { display: flex; align-items: center; min-height: var(--tap); cursor: pointer; font-family: var(--font-label); font-size: var(--fs-small); color: var(--ink-strong); }
+.rec summary::before { content: "+"; display: inline-block; width: 1.2em; color: var(--ink-faint); }
+.rec details[open] > summary::before { content: "−"; }
+.rec summary::-webkit-details-marker { display: none; }
+.rec .rec-timeline { list-style: none; margin: var(--sp-5) 0; padding: 0; }
+.rec .rec-timeline > li { padding: var(--sp-4) 0 var(--sp-1); border-top: 1px solid var(--line); }
+.rec .rec-timeline > li:first-child { border-top: 0; padding-top: 0; }
+.rec .rec-timeline h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-body); }
+.rec .rec-flow { margin-top: var(--sp-7); }
+.rec .rec-flow > h3 { margin-top: 0; }
+.rec .rec-flow > .label { margin: var(--sp-4) 0 0; }
+.rec .rec-flow > blockquote { margin-top: var(--sp-2); }
+.rec .rec-steps { display: grid; gap: var(--sp-2); grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); margin: var(--sp-4) 0 var(--sp-3); }
+.rec .rec-steps button { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2em; min-height: var(--tap); padding: var(--sp-2) var(--sp-3); text-align: left; font-family: var(--font-label); font-size: var(--fs-label); line-height: 1.4; color: var(--ink); background: var(--bg-raised); border: 1px solid var(--line-strong); border-radius: var(--radius); cursor: pointer; }
+.rec .rec-steps button:hover { border-color: var(--ink-faint); }
+.rec .rec-steps button[aria-current="step"] { border-color: var(--signal); box-shadow: 0 0 0 1px var(--signal); color: var(--ink-strong); }
+.rec .rec-steps .rec-no { color: var(--ink-faint); }
+.rec .rec-steps strong { font-size: var(--fs-small); font-weight: 600; }
+.rec .rec-ctl { display: none; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-3); }
+html.js .rec .rec-ctl { display: flex; }
+.rec .rec-ctl .btn { cursor: pointer; font-size: var(--fs-label); }
+.rec .rec-ctl .btn[disabled] { color: var(--ink-faint); border-color: var(--line-strong); cursor: default; }
+.rec .rec-count { margin-left: auto; }
+.rec .rec-now { padding: var(--sp-4) var(--sp-5); background: var(--bg-raised); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.rec .rec-now > :last-child { margin-bottom: 0; }
+.rec .rec-all ol { list-style: none; margin: 0; padding: 0; }
+.rec .rec-all li { padding: var(--sp-4) 0 var(--sp-2); border-top: 1px solid var(--line); }
+.rec .rec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); margin: 0 0 var(--sp-2); }
+.rec .rec-head h4 { margin: 0; }
+.rec .rec-path { margin: 0 0 var(--sp-3); color: var(--ink-strong); }
+.rec .rec-kv { margin: 0 0 var(--sp-3); font-size: var(--fs-small); }
+.rec .rec-kv .label { display: block; }
+.rec .rec-after-link a { padding: var(--sp-3) 0; }      /* 누를 것 44px — 글줄 안에 둔 채 위아래로만 넓힌다(긴 제목이 글줄을 따라 흐르게) */
+.rec [id^="rec-"] { scroll-margin-top: var(--sp-3); }      /* 쪽 안의 닻으로 왔을 때 제목이 위 머리에 바짝 붙지 않게 */
+@media print {
+  .rec .rec-steps, .rec .rec-ctl, .rec .rec-now, .rec .rec-compare input { display: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head"><a class="mark" href="/" translate="no" aria-label="ONDURU — 첫 화면"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" transform="rotate(-70 50 50)"/></svg><span>ONDURU</span></a><nav class="site-nav" aria-label="이 자리의 글"><a href="/ko/whitepaper/"><span translate="no">백서</span></a><a href="/ko/footsteps/"><span translate="no">발자취</span></a><a href="/ko/method/"><span translate="no">방법론</span></a><a href="/ko/simulation/"><span translate="no">시뮬레이션</span></a><a href="/ko/about/"><span translate="no">소개</span></a></nav><div class="ctl3" translate="no" lang="en"><nav class="lng3" aria-label="언어" translate="no"><a href="/footsteps/writings/ONDURU_Field_Notes_KO.html" hreflang="ko" lang="ko" aria-current="true" aria-label="한국어" title="한국어">한</a><span class="sl" aria-hidden="true">/</span><a href="/footsteps/writings/ONDURU_Field_Notes_EN.html" hreflang="en" lang="en" aria-label="English" title="English">EN</a><span class="sl" aria-hidden="true">/</span><a href="/footsteps/writings/ONDURU_Field_Notes_ES.html" hreflang="es" lang="es" aria-label="Español" title="Español">ES</a></nav><button type="button" class="ico3" data-cyc="theme" data-name="Theme" aria-label="Theme"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><button type="button" class="ico3" data-cyc="type" data-name="Type" aria-label="Type"><span aria-hidden="true">Aa</span></button><button type="button" class="ico3 sz3" data-cyc="size" data-name="Text size" aria-label="Text size"><span aria-hidden="true">A+</span></button></div></header>
+<div class="shell has-side">
+<div class="side"><a class="go" href="/ko/footsteps/"><span lang="en" translate="no">Back to Footsteps</span></a></div>
+<main id="main">
+<article class="letter rec">
+<header class="page-head">
+<h1 translate="no">한 번 맡긴 일은 어디까지 이어질까?</h1>
+<p class="by label">On × Agent · 2026년 12월 13일의 기록</p>
+<p class="who label">내부 실증연구 · 2026년 12월 13일 현재 진행 중 · 공개판 제1~3권 · 사례는 내부 검증 중</p>
+<p class="lead">실증연구의 목표는 요구사항을 정하고 개발과 테스트를 거쳐 운영에 반영한 뒤, 처음 맡긴 사람이 그 결과를 확인할 수 있는지 검증하는 것입니다. 백서 보완과 영상 제작을 서로 다른 두 시험 대상으로 골랐습니다.</p>
+</header>
+<div class="prose">
+<blockquote class="voice"><p>“요구사항이 바뀌었어요. 관련된 산출물도 고쳐 주세요.”</p></blockquote>
+<p>한 문장을 고치면 그 문장을 설명한 그림과 다른 언어의 글까지 바뀔까요? 서로 다른 공급자의 AI가 일을 이어받을 때, 내가 다시 설명하지 않아도 처음의 뜻이 이어지는지 살펴보고 있습니다.</p>
+<div class="rec-trip">
+<div><p class="rec-name">개발</p><p>바뀐 요구를 찾아 문서와 장면의 후보를 만듭니다.</p><p><span class="state">작업본 제작</span></p></div>
+<div><p class="rec-name">테스트</p><p>요청과 결과를 대조하고, 빠뜨린 부분을 찾습니다.</p><p><span class="state">일부 확인</span></p></div>
+<div><p class="rec-name">운영</p><p>사람이 고른 판을 반영하고 실제로 보이는 결과를 확인합니다.</p><p><span class="state">이관 전</span></p></div>
+</div>
+<p class="more"><a class="go" href="#rec-flow">두 작업을 따라가 보기 →</a></p>
+<h2 id="rec-cases">두 업무, 같은 질문</h2>
+<p>백서에 적힌 기준을 서로 다른 일에 적용해 보았습니다. 아래 조문 풀이는 공개된 한국어판과 그 번역을 읽기 쉽게 요약한 것입니다. 제2권은 검토안입니다.</p>
+<p class="label rec-kicker">01 · 처음 요청</p>
+<h3>처음 부탁한 일을 다시 찾을 수 있나요?</h3>
+<div class="rec-pair">
+<div><p class="label">백서 보완</p><h4>고칠 문서의 범위</h4><p>백서를 고치면 실무가이드와 명세서, 그림까지 같은 뜻으로 바뀌는지 살펴 달라고 했습니다.</p></div>
+<div><p class="label">영상 제작</p><h4>같은 공간을 쓰는 세 장면</h4><p>밤에 본 인물이 아침에 같은 사무실로 돌아옵니다. 인물과 유리창의 반사, 책상과 스탠드의 위치가 서로 맞아야 합니다.</p></div>
+</div>
+<p class="label rec-from">사례에서 조문으로</p>
+<div class="rec-cite"><p class="rec-ref"><a href="/ko/whitepaper/#v2-article-5">제2권 거버넌스 · 제5조(한 번의 접수와 조회)</a></p><p>어느 창구가 먼저 받았든 같은 요청은 한 사건번호로 이어 갑니다. 누가 무엇을 맡았는지 요청자가 다시 설명할 필요 없이 찾을 수 있어야 합니다.</p></div>
+<p class="label rec-kicker">02 · 달라진 점</p>
+<h3>무엇을 바꿨고 원본은 어디에 남았나요?</h3>
+<div class="rec-pair">
+<div><p class="label">백서 보완</p><h4>검토와 수정 반영을 나눴습니다</h4><p>에이전트가 보완안을 제시했고 사람이 열두 가지 중 열 가지를 골랐습니다. 백서 내부 개정본을 고치고 연계 흐름도도 보완했습니다.</p></div>
+<div><p class="label">영상 제작</p><h4>방의 구조부터 다시 잡았습니다</h4><p>처음 고른 사진은 구도 참고용으로 남겼습니다. 별도의 입체 모형에 고정창 여섯 칸과 복도 쪽 문을 배치했습니다.</p></div>
+</div>
+<p class="label rec-from">사례에서 조문으로</p>
+<div class="rec-cite"><p class="rec-ref"><a href="/ko/whitepaper/#v3-article-21">제3권 헌법 · 제21조(원본과 파생 자료)</a></p><p>원본과 변경 이력을 보존합니다. 원본에서 요약문이나 웹페이지를 만들 때 원래 기록은 그대로 둡니다.</p></div>
+<div class="rec-cite"><p class="rec-ref"><a href="/ko/whitepaper/#v3-article-22">제3권 헌법 · 제22조(자료의 지문과 판 이력)</a></p><p>새 판마다 파일 지문을 남겨 어느 판을 썼는지 확인하고, 이전 판도 보존합니다.</p></div>
+<p class="label rec-kicker">03 · 확인 근거</p>
+<h3>무엇을 근거로 확인했다고 말할 수 있나요?</h3>
+<div class="rec-pair">
+<div><p class="label">백서 보완</p><h4>문장의 위치를 찾았습니다</h4><p>개정 결정과 실제 문장을 대조했습니다. 새 문장이 생긴 뒤 사람이 같은 부탁을 되풀이하는 일이 줄었는지는 아직 측정하지 않았습니다.</p></div>
+<div><p class="label">영상 제작</p><h4>화면에서 창틀을 쟀습니다</h4><p>설계와 생성본의 창틀 다섯 곳을 비교했습니다. 실내 한 장에서는 보이지 않는 문과 다른 두 시점의 배치는 여전히 미확인입니다.</p></div>
+</div>
+<p class="label rec-from">사례에서 조문으로</p>
+<div class="rec-cite"><p class="rec-ref"><a href="/ko/whitepaper/#v3-article-23">제3권 헌법 · 제23조(근거의 구분)</a></p><p>사람의 결정, 문서, 실측값, 작성자의 판단을 구별합니다. 출처를 찾지 못한 대목은 그대로 밝힙니다.</p></div>
+<div class="rec-cite"><p class="rec-ref"><a href="/ko/whitepaper/#v3-article-24">제3권 헌법 · 제24조(시각과 측정값)</a></p><p>실행 기록에서 수치를 가져오고 단위를 씁니다. 확인하지 못한 값을 0으로 적지 않습니다.</p></div>
+<p class="label rec-kicker">04 · 사람의 결정</p>
+<h3>누가 검토하고 어디까지 허락했나요?</h3>
+<div class="rec-pair">
+<div><p class="label">백서 보완</p><h4>내부 개정과 공개를 구분했습니다</h4><p>내부판에 반영한 내용을 저자가 다시 검토해 언어별로 공개할 부분을 고릅니다. 현재 공개판은 유지했습니다.</p></div>
+<div><p class="label">영상 제작</p><h4>인물을 정하고 배경은 남겼습니다</h4><p>주인공을 정한 뒤 실내 시안 한 장을 만들고 멈췄습니다. 배경 채택과 영상 시험, 공개는 각각 결정이 남았습니다.</p></div>
+</div>
+<p class="label rec-from">사례에서 조문으로</p>
+<div class="rec-cite"><p class="rec-ref"><a href="/ko/whitepaper/#v3-article-15">제3권 헌법 · 제15조(결정의 등급)</a></p><p>창작물의 기준 얼굴이나 공개처럼 사람이 직접 정할 일은 명시적인 결정이 있을 때까지 기다립니다.</p></div>
+<div class="rec-cite"><p class="rec-ref"><a href="/ko/whitepaper/#v3-article-25">제3권 헌법 · 제25조(독립 검토)</a></p><p>작성과 검토, 최종 반영은 서로 다른 주체가 맡습니다. 같은 답이 여럿이어도 독립 검토를 대신할 수 없습니다.</p></div>
+<div class="rec-cite"><p class="rec-ref"><a href="/ko/whitepaper/#v3-article-26">제3권 헌법 · 제26조(설명과 재검토 요청)</a></p><p>무엇을 허용하며 누구에게 영향을 주는지 설명합니다. 당사자는 이유를 묻고 재검토를 요청할 수 있습니다.</p></div>
+<section class="rec-moved">
+<p class="label">내부 개정안에서 보완 · 공개판 반영 전</p>
+<h3>영상에서 드러난 문제를 백서에 어떻게 옮겼나</h3>
+<p>영상 작업실에는 ‘접수 대기’가 남아 있었습니다. 다른 창에는 이미 장면을 검토한 의견이 있었습니다. 두 기록을 다시 찾아 연결한 사람은 처음 일을 맡긴 사람이었습니다.</p>
+<p>아래 두 풀이는 제2권 거버넌스 제9조와 제11조에 한 항씩 더하는 내부 개정안을 옮긴 것입니다. 지금 공개판에는 두 조 모두 제2항까지 있고, 다음 공개판에서 글이 달라질 수 있습니다.</p>
+<div class="rec-cite"><h4>첫 결과를 누가 가져오나</h4><p class="rec-ref"><a href="/ko/whitepaper/#v2-article-9">제2권 거버넌스 · 제9조(마지막으로 확인된 지점)</a></p><p>결과를 모으기로 한 참여자가 첫 결과와 남은 일을 확인하도록 내부 개정안에 적었습니다. 따로 정하지 않았다면 처음 요청을 받은 쪽이 확인합니다.</p></div>
+<div class="rec-cite"><h4>새 창에서 다시 허락을 받을까</h4><p class="rec-ref"><a href="/ko/whitepaper/#v2-article-11">제2권 거버넌스 · 제11조(공급자가 바뀌어도 이어지는 기준)</a></p><p>이미 허락한 일은 정한 범위 안에서 다음 창으로 이어집니다. 새 권한이 필요하면 그 부분과 이유를 밝히고 사람에게 묻습니다.</p></div>
+<p>연계 흐름도에도 두 가지 질문을 추가했습니다.</p>
+<dl class="rec-paths"><dt>맡긴 일이 이어졌나</dt><dd>요청 → 수령 확인 → 첫 결과 → 남은 일</dd><dt>바뀐 요구가 어디에 들어갔나</dt><dd>변경 요청 → 영향받는 자료 → 전후 대조 → 반영 확인</dd></dl>
+</section>
+<h2 id="rec-evidence">설계와 첫 시안을 겹쳐 보세요</h2>
+<p>창가에 문이 보이고 창틀이 휘어 보였습니다. 고정창 여섯 칸과 뒤쪽 복도 문을 설계한 뒤, 그 구조에서 실내 시안 한 장을 만들었습니다.</p>
+<figure class="rec-fig">
+<div class="rec-compare">
+<img class="rec-after" src="/footsteps/writings/ONDURU_Field_Notes_still_960.jpg" srcset="/footsteps/writings/ONDURU_Field_Notes_still_960.jpg 960w, /footsteps/writings/ONDURU_Field_Notes_still.jpg 1920w" sizes="(min-width: 60em) 46rem, 100vw" width="1920" height="1080" alt="실내 시안 — 같은 구조로 만든 밤의 사무실" decoding="async">
+<img class="rec-before" src="/footsteps/writings/ONDURU_Field_Notes_plan_960.jpg" srcset="/footsteps/writings/ONDURU_Field_Notes_plan_960.jpg 960w, /footsteps/writings/ONDURU_Field_Notes_plan.jpg 1920w" sizes="(min-width: 60em) 46rem, 100vw" width="1920" height="1080" alt="설계 — 고정창 여섯 칸이 있는 사무실의 입체 모형" decoding="async">
+<span class="rec-tag" aria-hidden="true">설계</span><span class="rec-tag is-end" aria-hidden="true">실내 시안</span>
+<span class="rec-divider" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<input type="range" min="0" max="100" value="43" step="1" aria-label="경계선을 좌우로 움직여 두 화면을 비교합니다.">
+</div>
+<figcaption class="label"><span>경계선을 좌우로 움직여 두 화면을 비교합니다.</span><span>채택 전 시안 · 2026년 12월 13일</span></figcaption>
+</figure>
+<p class="label rec-tools" translate="no">영상 제작 공정의 예시 · Blender → ComfyUI · FLUX.2 [klein] 4B</p>
+<p>왼쪽부터 안쪽 세로 창틀 다섯 곳을 쟀습니다. 경계가 뚜렷한 구간에서 중심 위치의 중앙값을 구했습니다. 최대 차이는 2.85픽셀입니다. 이 한 장으로 전체 선의 직선성이나 보이지 않는 출입문, 다른 시점까지 확인할 수는 없습니다.</p>
+<details>
+<summary>창틀 다섯 곳의 측정값</summary>
+<table>
+<caption>창틀 중심 위치 · 픽셀</caption>
+<thead><tr><th scope="col">창틀</th><th scope="col">설계</th><th scope="col">시안 중앙값</th><th scope="col">차이</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>362.30</td><td>363.00</td><td>+0.70</td></tr>
+<tr><th scope="row">2</th><td>661.10</td><td>661.00</td><td>-0.10</td></tr>
+<tr><th scope="row">3</th><td>960.00</td><td>960.50</td><td>+0.50</td></tr>
+<tr><th scope="row">4</th><td>1258.90</td><td>1261.75</td><td>+2.85</td></tr>
+<tr><th scope="row">5</th><td>1557.70</td><td>1557.50</td><td>-0.20</td></tr>
+</tbody>
+</table>
+</details>
+<p class="rec-small">제작 과정에서 남은 시안입니다. 채택한 배경은 아직 없습니다.</p>
+<p class="more"><a class="go" href="#rec-flow-film">한 장면을 만드는 아홉 단계 →</a></p>
+<h2 id="rec-record">검증의 흐름</h2>
+<ol class="rec-timeline">
+<li><h3>환경을 먼저 나눴습니다</h3><p>요구를 바꾸고 결과를 돌려받는 전 과정을 시험하기 위해 개발·테스트·운영에서 무엇을 각각 확인할지 정했습니다. 세 환경을 모두 연결하는 시험은 남았습니다.</p></li>
+<li><h3>백서를 실제 일에 적용했습니다</h3><p>백서 한 문장을 고치는 일과 영상 한 장면을 만드는 일에 같은 질문을 던졌습니다. 누가 무엇을 받아서, 어느 결과를 돌려줬을까요?</p></li>
+<li><h3>영상의 실패를 문서에 되돌렸습니다</h3><p>영상 검토가 끝난 곳과 접수를 기다리던 곳이 달랐습니다. 첫 결과를 찾을 주체와 새로 허락이 필요한 범위를 구체화하고, 바뀐 요구를 확인할 흐름도를 보완했습니다.</p></li>
+<li><h3>같은 실패를 다시 시험합니다</h3><p>다음 시험에서는 빠진 결과 때문에 사람이 같은 지시를 반복했는지 확인합니다. 새로운 창작 요구와 사람이 직접 내린 결정은 따로 셉니다. 두 사례만으로 모든 업무에 적용할 수 있다고 말하기에는 이릅니다.</p></li>
+</ol>
+<h3>더 확인할 일</h3>
+<p>문장의 뜻을 세 언어로 비교하고, 시험한 판이 운영 환경에서도 그대로 보이는지 확인하는 일이 남았습니다.</p>
+<h2 id="rec-flow">공정 따라가기</h2>
+<p class="label">모의 재생</p>
+<p>백서에 명시된 기준대로 업무처리가 되는지 보려고, 영상 제작 공정을 예시로 들었습니다. 실제 사용한 도구와 앞으로 맡길 수 있는 역할을 함께 표시합니다. 서로 다른 공급자가 전 과정을 자동으로 수행했는지는 확인되지 않았습니다.</p>
+<p class="rec-small">테두리가 켜진 칸이 지금 설명하는 단계입니다. 실제 실행·승인 상태는 각 단계의 글자로 표시합니다. 이 화면은 생성 도구를 실행하거나 승인을 기록하지 않습니다.</p>
+<section class="rec-flow" id="rec-flow-film" data-rec-flow>
+<h3>영상 제작 · 한 장면을 만드는 아홉 단계</h3>
+<p class="label">사람의 요청 예시</p>
+<blockquote><p>“어젯밤 그 방으로 돌아오는 이야기를 영상으로 만들어 주세요.”</p></blockquote>
+<nav class="rec-steps" aria-label="단계">
+<button type="button" aria-current="step"><span class="rec-no">01 · 실제 기록</span><strong>기획과 기준</strong></button>
+<button type="button"><span class="rec-no">02 · 검토 대기</span><strong>공간 설계</strong></button>
+<button type="button"><span class="rec-no">03 · 실제 기록</span><strong>실내 시안</strong></button>
+<button type="button"><span class="rec-no">04 · 예정</span><strong>배경 대조</strong></button>
+<button type="button"><span class="rec-no">05 · 예정</span><strong>컷별 키프레임</strong></button>
+<button type="button"><span class="rec-no">06 · 예정</span><strong>시험 허가</strong></button>
+<button type="button"><span class="rec-no">07 · 예정</span><strong>영상 시험</strong></button>
+<button type="button"><span class="rec-no">08 · 예정</span><strong>편집과 검증</strong></button>
+<button type="button"><span class="rec-no">09 · 예정</span><strong>공개 결정</strong></button>
+</nav>
+<div class="rec-ctl ctl"><button type="button" class="btn" data-act="prev" disabled>이전</button><button type="button" class="btn" data-act="play" data-play="재생" data-pause="일시 정지" data-replay="다시 재생">재생</button><button type="button" class="btn" data-act="next">다음</button><button type="button" class="btn" data-act="restart">처음부터</button><span class="rec-count label">01 / 09</span></div>
+<div class="rec-now capnow" aria-live="polite"><div class="rec-head"><h4>01 기획과 기준</h4><span class="state">실제 기록</span></div>
+<p class="rec-path">사람의 이야기 → 콘셉트 → 스토리보드 → 컷별 프롬프트 → 기준 인물</p>
+<p class="rec-kv"><span class="label">역할과 도구</span>사람과 기획 에이전트 · 장면 구성, 이미지와 동작 지시문</p>
+<p class="rec-kv"><span class="label">결과와 남은 일</span>밤의 사무실 → 아침 거리 → 같은 사무실. 사람은 편집안과 제작 지시를 제공하고 주인공을 골랐습니다. 한마디에서 모든 자료를 만드는 과정은 자동화 구상입니다.</p></div>
+<details class="rec-all"><summary>전체 단계 설명</summary>
+<ol>
+<li><div class="rec-head"><h4>01 기획과 기준</h4><span class="state">실제 기록</span></div>
+<p class="rec-path">사람의 이야기 → 콘셉트 → 스토리보드 → 컷별 프롬프트 → 기준 인물</p>
+<p class="rec-kv"><span class="label">역할과 도구</span>사람과 기획 에이전트 · 장면 구성, 이미지와 동작 지시문</p>
+<p class="rec-kv"><span class="label">결과와 남은 일</span>밤의 사무실 → 아침 거리 → 같은 사무실. 사람은 편집안과 제작 지시를 제공하고 주인공을 골랐습니다. 한마디에서 모든 자료를 만드는 과정은 자동화 구상입니다.</p></li>
+<li><div class="rec-head"><h4>02 공간 설계</h4><span class="state">검토 대기</span></div>
+<p class="rec-path">공간의 조건 → 가구 위치 → 실내·외부·주인공 시점</p>
+<p class="rec-kv"><span class="label">역할과 도구</span>공간 설계 · Blender와 Python</p>
+<p class="rec-kv"><span class="label">결과와 남은 일</span>고정창과 뒤쪽 문이 있는 모형을 만들었습니다. 현재 사람의 검토가 필요한 지점은 이 구조입니다.</p></li>
+<li><div class="rec-head"><h4>03 실내 시안</h4><span class="state">실제 기록</span></div>
+<p class="rec-path">구조 가이드 → 빛과 재질 → 첫 시안 한 장</p>
+<p class="rec-kv"><span class="label">역할과 도구</span>이미지 생성 · ComfyUI, FLUX.2 [klein] 4B</p>
+<p class="rec-kv"><span class="label">결과와 남은 일</span>구조 승인 전에 이미 만든 시험 이미지입니다. 다시 보여줘도 새 실행으로 세지 않습니다.</p></li>
+<li><div class="rec-head"><h4>04 배경 대조</h4><span class="state">예정</span></div>
+<p class="rec-path">실내 검토 → 외부와 주인공 시점 → 창틀과 조명 대조</p>
+<p class="rec-kv"><span class="label">역할과 도구</span>사람과 에이전트 · 세 시점 비교</p>
+<p class="rec-kv"><span class="label">결과와 남은 일</span>외부와 주인공 시점은 카메라 위치만 정했습니다. 같은 방인지 세 장에서 확인해야 합니다.</p></li>
+<li><div class="rec-head"><h4>05 컷별 키프레임</h4><span class="state">예정</span></div>
+<p class="rec-path">컷 목록 → 시작과 끝 이미지 → 인물과 반사 대조</p>
+<p class="rec-kv"><span class="label">역할과 도구</span>장면 제작과 검토 · 이미지 생성과 비교</p>
+<p class="rec-kv"><span class="label">결과와 남은 일</span>움직임이 있는 컷은 시작과 끝을 짝지어 손, 잔, 발과 반사상이 이어지는지 살핍니다.</p></li>
+<li><div class="rec-head"><h4>06 시험 허가</h4><span class="state">예정</span></div>
+<p class="rec-path">사용할 그림 → 시험 구간과 멈출 조건 → 사람의 결정</p>
+<p class="rec-kv"><span class="label">역할과 도구</span>사람 · 이미지 채택과 영상 시험 범위 확인</p>
+<p class="rec-kv"><span class="label">결과와 남은 일</span>그림을 고르는 일과 그 그림을 움직일 권한을 주는 일은 따로 확인합니다.</p></li>
+<li><div class="rec-head"><h4>07 영상 시험</h4><span class="state">예정</span></div>
+<p class="rec-path">이미지 입력 → 움직임 생성 → 동작과 반사 확인</p>
+<p class="rec-kv"><span class="label">역할과 도구</span>영상 생성 · Wan 계열 모델 검토</p>
+<p class="rec-kv"><span class="label">결과와 남은 일</span>이전 시험에서는 걸음과 반사가 어긋났습니다. 새 인물과 배경으로 만든 시험은 남았습니다.</p></li>
+<li><div class="rec-head"><h4>08 편집과 검증</h4><span class="state">예정</span></div>
+<p class="rec-path">컷 연결 → 대사와 음향 → 기술 검사와 독립 검토</p>
+<p class="rec-kv"><span class="label">역할과 도구</span>편집과 독립 검토 · FFmpeg, ffprobe</p>
+<p class="rec-kv"><span class="label">결과와 남은 일</span>파일이 정상 재생되는지, 연출 의도가 맞는지, 독립 검토가 있었는지를 나눠 확인합니다.</p></li>
+<li><div class="rec-head"><h4>09 공개 결정</h4><span class="state">예정</span></div>
+<p class="rec-path">권리 확인 → 공개할 판 선택 → 운영 반영과 회수</p>
+<p class="rec-kv"><span class="label">역할과 도구</span>사람과 운영 에이전트 · 공개 대상과 게시 위치 확인</p>
+<p class="rec-kv"><span class="label">결과와 남은 일</span>이 시연을 끝까지 보아도 게시되지는 않습니다. 공개할 판은 사람이 별도로 결정합니다.</p></li>
+</ol>
+</details>
+</section>
+<section class="rec-flow" id="rec-flow-doc" data-rec-flow>
+<h3>백서 보완 · 한 문장을 고치는 여섯 단계</h3>
+<p class="label">사람의 요청 예시</p>
+<blockquote><p>“요구사항이 바뀌었어요. 관련된 산출물도 고쳐 주세요.”</p></blockquote>
+<nav class="rec-steps" aria-label="단계">
+<button type="button" aria-current="step"><span class="rec-no">01 · 실제 기록</span><strong>요구의 범위</strong></button>
+<button type="button"><span class="rec-no">02 · 실제 기록</span><strong>변경 제안</strong></button>
+<button type="button"><span class="rec-no">03 · 실제 기록</span><strong>사람의 선택</strong></button>
+<button type="button"><span class="rec-no">04 · 실제 기록</span><strong>원고 보완</strong></button>
+<button type="button"><span class="rec-no">05 · 검토 대기</span><strong>세 언어 검토</strong></button>
+<button type="button"><span class="rec-no">06 · 예정</span><strong>운영 확인</strong></button>
+</nav>
+<div class="rec-ctl ctl"><button type="button" class="btn" data-act="prev" disabled>이전</button><button type="button" class="btn" data-act="play" data-play="재생" data-pause="일시 정지" data-replay="다시 재생">재생</button><button type="button" class="btn" data-act="next">다음</button><button type="button" class="btn" data-act="restart">처음부터</button><span class="rec-count label">01 / 06</span></div>
+<div class="rec-now capnow" aria-live="polite"><div class="rec-head"><h4>01 요구의 범위</h4><span class="state">실제 기록</span></div>
+<p class="rec-path">원래 부탁 → 바뀐 조건 → 영향받는 자료</p>
+<p class="rec-kv"><span class="label">역할과 도구</span>사람과 접수 에이전트 · 요구사항과 원본 대조</p>
+<p class="rec-kv"><span class="label">결과와 남은 일</span>백서의 한 문장을 바꿀 때 함께 살필 명세서, 가이드, 흐름도를 찾습니다.</p></div>
+<details class="rec-all"><summary>전체 단계 설명</summary>
+<ol>
+<li><div class="rec-head"><h4>01 요구의 범위</h4><span class="state">실제 기록</span></div>
+<p class="rec-path">원래 부탁 → 바뀐 조건 → 영향받는 자료</p>
+<p class="rec-kv"><span class="label">역할과 도구</span>사람과 접수 에이전트 · 요구사항과 원본 대조</p>
+<p class="rec-kv"><span class="label">결과와 남은 일</span>백서의 한 문장을 바꿀 때 함께 살필 명세서, 가이드, 흐름도를 찾습니다.</p></li>
+<li><div class="rec-head"><h4>02 변경 제안</h4><span class="state">실제 기록</span></div>
+<p class="rec-path">누락 찾기 → 대안과 영향 정리 → 선택할 항목 제시</p>
+<p class="rec-kv"><span class="label">역할과 도구</span>문서 담당 에이전트 · 변경 대조표</p>
+<p class="rec-kv"><span class="label">결과와 남은 일</span>영상 검토 의견과 작업실의 대기 기록을 함께 놓고 어디에서 인계가 끊겼는지 물었습니다.</p></li>
+<li><div class="rec-head"><h4>03 사람의 선택</h4><span class="state">실제 기록</span></div>
+<p class="rec-path">보완안 검토 → 채택과 보류 구별 → 작업 범위 지정</p>
+<p class="rec-kv"><span class="label">역할과 도구</span>저자 · 결정 기록</p>
+<p class="rec-kv"><span class="label">결과와 남은 일</span>열두 가지 중 열 가지를 채택했습니다. 모든 후속 업무에 재승인을 요구하는 안은 채택하지 않았습니다.</p></li>
+<li><div class="rec-head"><h4>04 원고 보완</h4><span class="state">실제 기록</span></div>
+<p class="rec-path">본문 수정 → 관련 명세와 그림 대조 → 바뀐 위치 표시</p>
+<p class="rec-kv"><span class="label">역할과 도구</span>문서 작성 · 본문과 연계 문서</p>
+<p class="rec-kv"><span class="label">결과와 남은 일</span>결과를 가져올 책임과 다른 창에서도 이어지는 위임을 내부 작업본에 보완했습니다.</p></li>
+<li><div class="rec-head"><h4>05 세 언어 검토</h4><span class="state">검토 대기</span></div>
+<p class="rec-path">한국어 기준 대조 → 영어와 스페인어 대응 → 차이 검토</p>
+<p class="rec-kv"><span class="label">역할과 도구</span>번역·검토 에이전트와 저자 · 원문과 번역의 대응표</p>
+<p class="rec-kv"><span class="label">결과와 남은 일</span>대응하는 글이 있는지와 뜻이 일치하는지 따로 확인합니다. 공개판에 옮길 범위는 저자가 검토합니다.</p></li>
+<li><div class="rec-head"><h4>06 운영 확인</h4><span class="state">예정</span></div>
+<p class="rec-path">선택한 판 → 실제 화면 확인 → 요청자에게 회신</p>
+<p class="rec-kv"><span class="label">역할과 도구</span>운영 에이전트와 사람 · 반영 전후 대조</p>
+<p class="rec-kv"><span class="label">결과와 남은 일</span>현재 공개판은 유지했습니다. 이 모의 재생은 사이트를 변경하지 않습니다.</p></li>
+</ol>
+</details>
+</section>
+<h2 id="rec-after">그 뒤</h2>
+<p>이 기록은 2026년 12월 13일 저녁까지의 일입니다. 그날 밤의 기록에는 저자가 제1~3권의 개정안을 다시 검토해 내린 결정 스물다섯 건이 남아 있고, 그 결정을 넣은 내부 개정본이 한 번 더 나왔습니다. 12월 20일 현재 공개판의 글은 그대로이고, 영상의 검토 기록에도 더해진 결정이 없습니다. 채택한 배경은 없습니다.</p>
+<p class="rec-after-link">이 기록 다음 날 새벽의 일은 <a href="/footsteps/writings/ONDURU_Train_KO.html">「기차가 떠난 뒤」</a>에 적었습니다.</p>
+<p class="rec-after-link">백서 보완과 영상 제작을 실증 대상으로 든 연구의 목적과 추진 방향은 <a href="/footsteps/writings/ONDURU_Research_KO.html">「ONDURU 백서의 형성 과정 복원 및 업무처리 기준 실증연구」</a>에 적었습니다.</p>
+</div>
+</article>
+<section class="sec" id="more" aria-labelledby="more-h">
+<h2 class="sec-label" id="more-h"><span lang="en" translate="no">Further Reading</span></h2>
+<ol class="related"><li><a class="go" href="/footsteps/writings/ONDURU_Research_KO.html" translate="no">ONDURU 백서의 형성 과정 복원 및 업무처리 기준 실증연구</a></li><li><a class="go" href="/footsteps/writings/ONDURU_Train_KO.html" translate="no">기차가 떠난 뒤</a></li><li><a class="go" href="/footsteps/writings/Duru_Archive_KO.html" translate="no">어둠 속에서 마주한 열네 편의 논문</a></li><li><a class="go" href="/footsteps/writings/ONDURU_Thread_KO.html" translate="no">끊어진 실을 다시 잇는 날</a></li><li><a class="go" href="/record/" translate="no">거슬러 갈 길</a></li><li><a class="go" href="/footsteps/writings/Claude_Letter_KO.html" translate="no">먼 훗날 이 글을 읽을 사람에게</a></li><li><a class="go" href="/footsteps/writings/ONDURU_Letter_KO.html" translate="no">먼 훗날 이 글을 읽을 너희에게, 서울에서</a></li><li><a class="go" href="/footsteps/writings/ONDURU_Sandbox_KO.html" translate="no">온두루의 샌드박스 안에서</a></li><li><a class="go" href="/footsteps/writings/ONDURU_사람이_읽는_멈춤_기록.html" translate="no">내가 멈춰 달라고 하면, 마지막 AI도 멈출까?</a></li><li><a class="go" href="/footsteps/writings/ONDURU_Background_KO.html" translate="no">ONDURU — 두루(Agents) 공유 배경</a></li><li><a class="go" href="/footsteps/writings/ONDURU_Thought_Done_KO.html" translate="no">AI가 말했습니다. “완료했습니다.”</a></li><li><a class="go" href="/footsteps/writings/ONDURU_Thought_Boundary_KO.html" translate="no">경계 안의 자리</a></li><li><a class="go" href="/footsteps/writings/ONDURU_Thought_Seat_KO.html" translate="no">사람이 앉는 자리</a></li></ol>
+</section>
+<p class="back-end"><a class="go" href="/ko/footsteps/"><span lang="en" translate="no">Back to Footsteps</span></a></p>
+</main>
+</div>
+<footer class="site-foot label"><span translate="no">© 2026 ONDURU</span><span class="foot-menu"><a href="/ko/whitepaper/"><span translate="no">백서</span></a> · <a href="/ko/footsteps/"><span translate="no">발자취</span></a> · <a href="/ko/method/"><span translate="no">방법론</span></a> · <a href="/ko/simulation/"><span translate="no">시뮬레이션</span></a> · <a href="/ko/about/"><span translate="no">소개</span></a></span><span translate="no">On × Agent</span><span class="pick" hidden translate="no" lang="en"><span class="pick-g" role="group" aria-label="Theme" data-pick="theme"><span class="pick-h">Theme</span><button type="button" data-v="auto">Auto</button><button type="button" data-v="night">Night</button><button type="button" data-v="dawn">Dawn</button><button type="button" data-v="paper">Paper</button></span><span class="pick-g" role="group" aria-label="Type" data-pick="type"><span class="pick-h">Type</span><button type="button" data-v="gothic">Sans</button><button type="button" data-v="batang">Batang</button><button type="button" data-v="myeongjo">Serif</button></span><span class="pick-g" role="group" aria-label="Text size" data-pick="size"><span class="pick-h">Size</span><button type="button" data-v="m">Default</button><button type="button" data-v="l">Large</button><button type="button" data-v="xl">Larger</button></span></span></footer>
+<script>
+/* 이 글의 두 장치 — 겹쳐 보기와 모의 재생. 아무것도 보내거나 저장하지 않는다. 승인도 기록하지 않는다. */
+(function () {
+  'use strict';
+  var d = document;
+  [].forEach.call(d.querySelectorAll('.rec-compare'), function (box) {
+    var r = box.querySelector('input'); if (!r) return;
+    function set() { box.style.setProperty('--pos', r.value + '%'); }
+    r.addEventListener('input', set); r.addEventListener('change', set); set();
+  });
+  [].forEach.call(d.querySelectorAll('[data-rec-flow]'), function (sec) {
+    var tiles = [].slice.call(sec.querySelectorAll('.rec-steps button')), items = [].slice.call(sec.querySelectorAll('.rec-all > ol > li')),
+        now = sec.querySelector('.rec-now'), count = sec.querySelector('.rec-count'),
+        bPrev = sec.querySelector('[data-act="prev"]'), bPlay = sec.querySelector('[data-act="play"]'),
+        bNext = sec.querySelector('[data-act="next"]'), bFirst = sec.querySelector('[data-act="restart"]'),
+        step = 0, timer = null, max = items.length - 1;
+    if (!now || !bPlay || max < 0 || tiles.length !== items.length) return;
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function paint() {
+      tiles.forEach(function (t, i) { if (i === step) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); });
+      now.innerHTML = items[step].innerHTML;
+      count.textContent = pad(step + 1) + ' / ' + pad(max + 1);
+      bPrev.disabled = step === 0; bNext.disabled = step === max;
+      bPlay.textContent = bPlay.getAttribute(timer ? 'data-pause' : step === max ? 'data-replay' : 'data-play');
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function go(n) { stop(); step = Math.max(0, Math.min(max, n)); paint(); }
+    function play() {
+      if (timer) { stop(); paint(); return; }
+      if (step === max) step = 0;
+      timer = setInterval(function () { step += 1; if (step >= max) { step = max; stop(); } paint(); }, 5800);
+      paint();
+    }
+    tiles.forEach(function (t, i) { t.addEventListener('click', function () { go(i); }); });
+    bPrev.addEventListener('click', function () { go(step - 1); });
+    bNext.addEventListener('click', function () { go(step + 1); });
+    bFirst.addEventListener('click', function () { go(0); });
+    bPlay.addEventListener('click', play);
+    d.addEventListener('visibilitychange', function () { if (d.hidden && timer) { stop(); paint(); } });
+    paint();
+  });
+  var opened = [];
+  window.addEventListener('beforeprint', function () {
+    opened = [].filter.call(d.querySelectorAll('.rec details'), function (x) { return !x.open; });
+    opened.forEach(function (x) { x.open = true; });
+  });
+  window.addEventListener('afterprint', function () { opened.forEach(function (x) { x.open = false; }); opened = []; });
+})();
+</script>
+<script src="/shared/lang.js?v=2026111400"></script>
+<script src="/shared/sky-theme.js?v=2026111400"></script>
+<script src="/shared/picker.js?v=2026111400"></script>
+<script src="/shared/index-align.js?v=2026111400"></script>
+<script src="/shared/site.js?v=2026111400"></script>
+<script src="/shared/head3.js?v=2026120700"></script>
+<script src="/shared/wp-listen.js?v=2026122000"></script>
+</body>
+</html>

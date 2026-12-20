@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en" data-variant="base" data-page="w-field-notes" data-theme="night" data-type="myeongjo">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var H=history,L=location;if(L.pathname==='/'||!H.replaceState)return;var at=L.pathname+L.search+L.hash;window.ONDURU_AT=at;var go=function(){H.replaceState({onduruPath:at},'','/');};if(L.hash)addEventListener('load',function(){setTimeout(go,0);});else go();addEventListener('hashchange',function(){if(!L.hash)return;at=at.split('#')[0]+L.hash;window.ONDURU_AT=at;go();});document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a&&a.origin===L.origin&&a.pathname==='/'&&!a.hash)H.replaceState({onduruPath:at},'',at);},true);addEventListener('pageshow',function(e){if(e.persisted)go();});}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0f1318">
+<title>How Far Does One Request Travel? — ONDURU</title>
+<meta name="description" content="A record from December 13, 2026, of applying the white paper’s criteria to two tasks, revising the white paper and making a film, to see how one request comes back after passing through several people and agents.">
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('onduru-theme'),y=localStorage.getItem('onduru-type');if(t)r.setAttribute('data-theme',t);if(y)r.setAttribute('data-type',y);var z=localStorage.getItem('onduru-size');if(z==='l'||z==='xl')r.setAttribute('data-size',z);}catch(e){}r.className+=' js';})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=IBM+Plex+Sans+KR:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="/shared/onduru.css?v=2026111400">
+<link rel="stylesheet" href="/shared/sky.css?v=2026111400">
+<link rel="stylesheet" href="/shared/site.css?v=2026111400">
+
+<link rel="canonical" href="https://onduru.com/footsteps/writings/ONDURU_Field_Notes_EN.html">
+<link rel="alternate" hreflang="ko" href="https://onduru.com/footsteps/writings/ONDURU_Field_Notes_KO.html">
+<link rel="alternate" hreflang="en" href="https://onduru.com/footsteps/writings/ONDURU_Field_Notes_EN.html">
+<link rel="alternate" hreflang="es" href="https://onduru.com/footsteps/writings/ONDURU_Field_Notes_ES.html">
+<link rel="stylesheet" href="/shared/head3.css?v=2026120700">
+<link rel="stylesheet" href="/shared/wp-listen.css?v=2026121004">
+<style>
+/* 이 글의 칸들 — 색 · 글꼴 · 간격은 사이트의 토큰만 쓴다. 이름은 rec- 로 시작한다(사이트의 .step · .note 와 겹치지 않게).
+   그림 위의 이름표와 가르는 선만 색을 고정했다 — 그림이 어느 바탕에서나 어두워서다(밤 바탕의 값). */
+.rec h4 { font-family: var(--font-voice); font-weight: 400; font-size: var(--fs-body); line-height: 1.45; color: var(--ink-strong); margin: 0 0 var(--sp-2); }
+.rec .rec-small { font-size: var(--fs-small); }
+.rec .rec-kicker { margin: var(--sp-7) 0 var(--sp-1); }
+.rec .rec-kicker + h3 { margin-top: 0; }
+.rec .rec-trip { display: grid; gap: var(--sp-4) var(--sp-5); grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin: var(--sp-6) 0 var(--sp-4); }
+.rec .rec-trip > div { padding-top: var(--sp-3); border-top: 1px solid var(--line-strong); }
+.rec .rec-trip p { margin: 0 0 var(--sp-2); font-size: var(--fs-small); }
+.rec .rec-name { font-family: var(--font-label); font-weight: 600; color: var(--ink-strong); }
+.rec .rec-pair { display: grid; gap: var(--sp-4) var(--sp-5); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin: var(--sp-4) 0 var(--sp-5); }
+.rec .rec-pair > div { padding-top: var(--sp-3); border-top: 1px solid var(--line-strong); }
+.rec .rec-pair .label { margin: 0 0 var(--sp-2); }
+.rec .rec-pair p:last-child { margin-bottom: 0; font-size: var(--fs-small); }
+.rec .rec-from { margin: var(--sp-5) 0 var(--sp-1); }
+.rec .rec-cite { margin: 0 0 var(--sp-3); padding-left: var(--sp-5); }
+.rec .rec-cite h4 { margin-top: var(--sp-4); }
+.rec .rec-ref { margin: 0; font-family: var(--font-label); font-size: var(--fs-small); line-height: 1.5; }
+.rec .rec-ref a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.rec .rec-cite > p:last-child { margin-bottom: 0; font-size: var(--fs-small); color: var(--ink-dim); }
+.rec .rec-moved { margin: var(--sp-7) 0 0; padding: var(--sp-5); background: var(--bg-raised); border-radius: var(--radius); }
+.rec .rec-moved > .label { margin: 0 0 var(--sp-2); }
+.rec .rec-moved h3 { margin-top: 0; }
+.rec .rec-paths { margin: var(--sp-4) 0 0; }
+.rec .rec-paths dt { margin-top: var(--sp-3); }
+.rec .rec-paths dd { font-size: var(--fs-small); }
+.rec .rec-fig { margin: var(--sp-6) 0 var(--sp-3); }
+.rec .rec-compare { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); background: var(--bg-raised); --pos: 43%; }
+.rec .rec-compare img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.rec .rec-compare .rec-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.rec .rec-divider { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #dbd7cc; pointer-events: none; }
+.rec .rec-divider svg { position: absolute; top: 50%; left: 50%; width: var(--tap); height: var(--tap); max-width: none; box-sizing: border-box; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid #dbd7cc; background: #0f1318; color: #dbd7cc; padding: 0.7rem; }
+.rec .rec-tag { position: absolute; top: var(--sp-2); left: var(--sp-2); padding: 0.1em 0.6em; border-radius: 2px; background: rgba(15, 19, 24, 0.86); color: #dbd7cc; font-family: var(--font-label); font-size: var(--fs-label); line-height: 1.6; pointer-events: none; }
+.rec .rec-tag.is-end { left: auto; right: var(--sp-2); }
+.rec .rec-compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.rec .rec-compare:focus-within { outline: 2px solid var(--signal); outline-offset: 3px; }
+.rec .rec-fig figcaption { margin-top: var(--sp-2); }
+.rec .rec-fig figcaption span { display: block; }
+.rec .rec-tools { margin: 0 0 var(--sp-4); }
+.rec details { margin: var(--sp-4) 0; }
+.rec summary { display: flex; align-items: center; min-height: var(--tap); cursor: pointer; font-family: var(--font-label); font-size: var(--fs-small); color: var(--ink-strong); }
+.rec summary::before { content: "+"; display: inline-block; width: 1.2em; color: var(--ink-faint); }
+.rec details[open] > summary::before { content: "−"; }
+.rec summary::-webkit-details-marker { display: none; }
+.rec .rec-timeline { list-style: none; margin: var(--sp-5) 0; padding: 0; }
+.rec .rec-timeline > li { padding: var(--sp-4) 0 var(--sp-1); border-top: 1px solid var(--line); }
+.rec .rec-timeline > li:first-child { border-top: 0; padding-top: 0; }
+.rec .rec-timeline h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-body); }
+.rec .rec-flow { margin-top: var(--sp-7); }
+.rec .rec-flow > h3 { margin-top: 0; }
+.rec .rec-flow > .label { margin: var(--sp-4) 0 0; }
+.rec .rec-flow > blockquote { margin-top: var(--sp-2); }
+.rec .rec-steps { display: grid; gap: var(--sp-2); grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); margin: var(--sp-4) 0 var(--sp-3); }
+.rec .rec-steps button { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2em; min-height: var(--tap); padding: var(--sp-2) var(--sp-3); text-align: left; font-family: var(--font-label); font-size: var(--fs-label); line-height: 1.4; color: var(--ink); background: var(--bg-raised); border: 1px solid var(--line-strong); border-radius: var(--radius); cursor: pointer; }
+.rec .rec-steps button:hover { border-color: var(--ink-faint); }
+.rec .rec-steps button[aria-current="step"] { border-color: var(--signal); box-shadow: 0 0 0 1px var(--signal); color: var(--ink-strong); }
+.rec .rec-steps .rec-no { color: var(--ink-faint); }
+.rec .rec-steps strong { font-size: var(--fs-small); font-weight: 600; }
+.rec .rec-ctl { display: none; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-3); }
+html.js .rec .rec-ctl { display: flex; }
+.rec .rec-ctl .btn { cursor: pointer; font-size: var(--fs-label); }
+.rec .rec-ctl .btn[disabled] { color: var(--ink-faint); border-color: var(--line-strong); cursor: default; }
+.rec .rec-count { margin-left: auto; }
+.rec .rec-now { padding: var(--sp-4) var(--sp-5); background: var(--bg-raised); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.rec .rec-now > :last-child { margin-bottom: 0; }
+.rec .rec-all ol { list-style: none; margin: 0; padding: 0; }
+.rec .rec-all li { padding: var(--sp-4) 0 var(--sp-2); border-top: 1px solid var(--line); }
+.rec .rec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); margin: 0 0 var(--sp-2); }
+.rec .rec-head h4 { margin: 0; }
+.rec .rec-path { margin: 0 0 var(--sp-3); color: var(--ink-strong); }
+.rec .rec-kv { margin: 0 0 var(--sp-3); font-size: var(--fs-small); }
+.rec .rec-kv .label { display: block; }
+.rec .rec-after-link a { padding: var(--sp-3) 0; }      /* 누를 것 44px — 글줄 안에 둔 채 위아래로만 넓힌다(긴 제목이 글줄을 따라 흐르게) */
+.rec [id^="rec-"] { scroll-margin-top: var(--sp-3); }      /* 쪽 안의 닻으로 왔을 때 제목이 위 머리에 바짝 붙지 않게 */
+@media print {
+  .rec .rec-steps, .rec .rec-ctl, .rec .rec-now, .rec .rec-compare input { display: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head"><a class="mark" href="/" translate="no" aria-label="ONDURU — Home"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" transform="rotate(-70 50 50)"/></svg><span>ONDURU</span></a><nav class="site-nav" aria-label="Pages"><a href="/en/whitepaper/"><span lang="en" translate="no">WhitePaper</span></a><a href="/en/footsteps/"><span lang="en" translate="no">Footsteps</span></a><a href="/en/method/"><span lang="en" translate="no">Method</span></a><a href="/en/simulation/"><span lang="en" translate="no">Simulation</span></a><a href="/en/about/"><span lang="en" translate="no">About</span></a></nav><div class="ctl3" translate="no" lang="en"><nav class="lng3" aria-label="Language" translate="no"><a href="/footsteps/writings/ONDURU_Field_Notes_KO.html" hreflang="ko" lang="ko" aria-label="한국어" title="한국어">한</a><span class="sl" aria-hidden="true">/</span><a href="/footsteps/writings/ONDURU_Field_Notes_EN.html" hreflang="en" lang="en" aria-current="true" aria-label="English" title="English">EN</a><span class="sl" aria-hidden="true">/</span><a href="/footsteps/writings/ONDURU_Field_Notes_ES.html" hreflang="es" lang="es" aria-label="Español" title="Español">ES</a></nav><button type="button" class="ico3" data-cyc="theme" data-name="Theme" aria-label="Theme"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><button type="button" class="ico3" data-cyc="type" data-name="Type" aria-label="Type"><span aria-hidden="true">Aa</span></button><button type="button" class="ico3 sz3" data-cyc="size" data-name="Text size" aria-label="Text size"><span aria-hidden="true">A+</span></button></div></header>
+<div class="shell has-side">
+<div class="side"><a class="go" href="/en/footsteps/"><span lang="en" translate="no">Back to Footsteps</span></a></div>
+<main id="main">
+<article class="letter rec">
+<header class="page-head">
+<h1 translate="no">How Far Does One Request Travel?</h1>
+<p class="by label">On × Agent · A record from December 13, 2026</p>
+<p class="who label">Internal empirical study · In progress as of December 13, 2026 · Public Volumes 1–3 · Cases under internal verification</p>
+<p class="lead">The study follows a requirement through development, testing and release, then asks whether the person who first requested it can verify the result. We chose two very different tasks, revising the white paper and making a film.</p>
+</header>
+<div class="prose">
+<blockquote class="voice"><p>“The requirements have changed. Please update the affected work.”</p></blockquote>
+<p>When a sentence changes, do the diagram that explains it and the versions in other languages change too? We are looking at whether the original intent carries on when AI from different providers takes over the work, without my having to explain it again.</p>
+<div class="rec-trip">
+<div><p class="rec-name">Development</p><p>Identify the change and draft the text or scene.</p><p><span class="state">Drafts made</span></p></div>
+<div><p class="rec-name">Testing</p><p>Compare the result with the request and look for omissions.</p><p><span class="state">Partly checked</span></p></div>
+<div><p class="rec-name">Production</p><p>Apply the version a person selected and verify the result as it actually appears.</p><p><span class="state">Not deployed</span></p></div>
+</div>
+<p class="more"><a class="go" href="#rec-flow">Explore both workflows →</a></p>
+<h2 id="rec-cases">Two tasks, the same questions</h2>
+<p>We applied the criteria written in the white paper to two different tasks. The notes on the articles below are plain-language summaries of the public Korean edition and its translations. Volume 2 is a review draft.</p>
+<p class="label rec-kicker">01 · The first request</p>
+<h3>Can we trace the original request?</h3>
+<div class="rec-pair">
+<div><p class="label">Revising the white paper</p><h4>Which documents need updating?</h4><p>The request was to check whether a change to the white paper carries through, with the same meaning, to the field guide, the specifications and the diagrams.</p></div>
+<div><p class="label">Making the film</p><h4>One setting across three scenes</h4><p>A person seen at night returns to the same office in the morning. The person, the reflection in the glass, and the positions of the desk and lamp have to match.</p></div>
+</div>
+<p class="label rec-from">From case to article</p>
+<div class="rec-cite"><p class="rec-ref"><a href="/en/whitepaper/#v2-article-5">Volume 2 · Governance · Article 5 (Single Intake and Case Lookup)</a></p><p>Whichever channel first received the request, the same request keeps one case number. The requester should be able to find who took on which part without explaining it again.</p></div>
+<p class="label rec-kicker">02 · What changed</p>
+<h3>What changed, and where is the original?</h3>
+<div class="rec-pair">
+<div><p class="label">Revising the white paper</p><h4>Keeping review and revision apart</h4><p>Agents proposed twelve changes. A person chose ten. The internal edition of the white paper was revised, and the related flow diagrams were updated as well.</p></div>
+<div><p class="label">Making the film</p><h4>Rebuilding the room</h4><p>The photograph chosen at first was kept as a composition reference. In a separate 3D model, six fixed panes and a door toward the corridor were put in place.</p></div>
+</div>
+<p class="label rec-from">From case to article</p>
+<div class="rec-cite"><p class="rec-ref"><a href="/en/whitepaper/#v3-article-21">Volume 3 · Constitution · Article 21 (Original and Derived Materials)</a></p><p>Preserve the original and its change history. When a summary or web page is made from the original, the original record stays as it is.</p></div>
+<div class="rec-cite"><p class="rec-ref"><a href="/en/whitepaper/#v3-article-22">Volume 3 · Constitution · Article 22 (Material Fingerprints and Version History)</a></p><p>Record a file fingerprint for each new version to confirm which version was used, and preserve earlier versions too.</p></div>
+<p class="label rec-kicker">03 · Evidence</p>
+<h3>On what basis can we say it was verified?</h3>
+<div class="rec-pair">
+<div><p class="label">Revising the white paper</p><h4>Locating the sentence</h4><p>We compared the revision decision with the actual sentence. We have not yet measured whether, since the new sentence, people repeat the same request less often.</p></div>
+<div><p class="label">Making the film</p><h4>Measuring the frames on screen</h4><p>We compared five window uprights in the plan and in the generated still. The door that cannot be seen in the single interior image and the layout of the other two views remain unverified.</p></div>
+</div>
+<p class="label rec-from">From case to article</p>
+<div class="rec-cite"><p class="rec-ref"><a href="/en/whitepaper/#v3-article-23">Volume 3 · Constitution · Article 23 (Categories of Evidence)</a></p><p>Distinguish a person’s decision, a document, a measurement and the author’s judgment. Where no source was found, say so.</p></div>
+<div class="rec-cite"><p class="rec-ref"><a href="/en/whitepaper/#v3-article-24">Volume 3 · Constitution · Article 24 (Timestamps and Measurements)</a></p><p>Take figures from the execution record and state their units. Never record an unverified value as zero.</p></div>
+<p class="label rec-kicker">04 · A person’s decision</p>
+<h3>Who reviewed it, and how far did the permission go?</h3>
+<div class="rec-pair">
+<div><p class="label">Revising the white paper</p><h4>Keeping internal revision and publication apart</h4><p>The author will go back over what was put into the internal edition and choose, language by language, what to publish. The current public edition was left as it is.</p></div>
+<div><p class="label">Making the film</p><h4>A character chosen, the setting left open</h4><p>After the lead was chosen, one interior still was made and work stopped there. Adopting the setting, testing motion and publication each remain a separate decision.</p></div>
+</div>
+<p class="label rec-from">From case to article</p>
+<div class="rec-cite"><p class="rec-ref"><a href="/en/whitepaper/#v3-article-15">Volume 3 · Constitution · Article 15 (Decision Levels)</a></p><p>Matters a person must decide directly, such as a creative work’s reference face or publication, wait until there is an explicit decision.</p></div>
+<div class="rec-cite"><p class="rec-ref"><a href="/en/whitepaper/#v3-article-25">Volume 3 · Constitution · Article 25 (Independent Review)</a></p><p>Different parties produce the work, review it and put it into final effect. Several matching answers cannot stand in for independent review.</p></div>
+<div class="rec-cite"><p class="rec-ref"><a href="/en/whitepaper/#v3-article-26">Volume 3 · Constitution · Article 26 (Explanation and Requests for Reconsideration)</a></p><p>Explain what the decision allows and who it affects. Those affected can ask why and request reconsideration.</p></div>
+<section class="rec-moved">
+<p class="label">Added in an internal revision · Not yet in the public edition</p>
+<h3>How a problem from the film reached the white paper</h3>
+<p>The film workspace still showed “awaiting receipt.” In another window there were already comments from a review of the scene. The one who found the two records again and connected them was the person who had first entrusted the work.</p>
+<p>The two notes below describe an internal revision that adds one paragraph each to Articles 9 and 11 of Volume 2 · Governance. In the current public edition both articles run only to paragraph 2, and the wording may change in the next public edition.</p>
+<div class="rec-cite"><h4>Who retrieves the first result?</h4><p class="rec-ref"><a href="/en/whitepaper/#v2-article-9">Volume 2 · Governance · Article 9 (Last Confirmed Point)</a></p><p>The internal revision says that the participant designated to gather the results checks the first result and the remaining work. If no one was designated, the one who first received the request checks.</p></div>
+<div class="rec-cite"><h4>Does a new window need permission again?</h4><p class="rec-ref"><a href="/en/whitepaper/#v2-article-11">Volume 2 · Governance · Article 11 (Criteria That Carry Over When Providers Change)</a></p><p>Work already authorized carries over to the next window within its agreed scope. If new authority is needed, state which part and why, and ask the person.</p></div>
+<p>Two questions were also added to the related flow diagrams.</p>
+<dl class="rec-paths"><dt>Did the entrusted work carry on?</dt><dd>Request → Confirmation of receipt → First result → Remaining work</dd><dt>Where did the changed requirement go?</dt><dd>Change request → Affected materials → Before-and-after comparison → Confirmation that it was applied</dd></dl>
+</section>
+<h2 id="rec-evidence">Compare the plan with the first still</h2>
+<p>A doorway appeared in the window wall and the frames looked curved. We designed the room with six fixed panes and a door to the rear corridor, then produced one interior still from that layout.</p>
+<figure class="rec-fig">
+<div class="rec-compare">
+<img class="rec-after" src="/footsteps/writings/ONDURU_Field_Notes_still_960.jpg" srcset="/footsteps/writings/ONDURU_Field_Notes_still_960.jpg 960w, /footsteps/writings/ONDURU_Field_Notes_still.jpg 1920w" sizes="(min-width: 60em) 46rem, 100vw" width="1920" height="1080" alt="Interior still: the office at night, generated from the same layout" decoding="async">
+<img class="rec-before" src="/footsteps/writings/ONDURU_Field_Notes_plan_960.jpg" srcset="/footsteps/writings/ONDURU_Field_Notes_plan_960.jpg 960w, /footsteps/writings/ONDURU_Field_Notes_plan.jpg 1920w" sizes="(min-width: 60em) 46rem, 100vw" width="1920" height="1080" alt="Plan: a 3D model of an office with six fixed window panes" decoding="async">
+<span class="rec-tag" aria-hidden="true">Plan</span><span class="rec-tag is-end" aria-hidden="true">Interior still</span>
+<span class="rec-divider" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<input type="range" min="0" max="100" value="43" step="1" aria-label="Drag the divider to compare the two images.">
+</div>
+<figcaption class="label"><span>Drag the divider to compare the two images.</span><span>Working still, not adopted · December 13, 2026</span></figcaption>
+</figure>
+<p class="label rec-tools" translate="no">An example from the film workflow · Blender → ComfyUI · FLUX.2 [klein] 4B</p>
+<p>We measured the five interior uprights from left to right, taking the median center position where the edges were clear. The largest difference was 2.85 pixels. This one image cannot establish straightness along the full length, the doorway that is out of view, or the other views.</p>
+<details>
+<summary>Measurements of the five uprights</summary>
+<table>
+<caption>Upright center positions · pixels</caption>
+<thead><tr><th scope="col">Upright</th><th scope="col">Plan</th><th scope="col">Still (median)</th><th scope="col">Difference</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>362.30</td><td>363.00</td><td>+0.70</td></tr>
+<tr><th scope="row">2</th><td>661.10</td><td>661.00</td><td>-0.10</td></tr>
+<tr><th scope="row">3</th><td>960.00</td><td>960.50</td><td>+0.50</td></tr>
+<tr><th scope="row">4</th><td>1258.90</td><td>1261.75</td><td>+2.85</td></tr>
+<tr><th scope="row">5</th><td>1557.70</td><td>1557.50</td><td>-0.20</td></tr>
+</tbody>
+</table>
+</details>
+<p class="rec-small">This is a working still left over from production. No setting has been adopted yet.</p>
+<p class="more"><a class="go" href="#rec-flow-film">Nine steps behind a scene →</a></p>
+<h2 id="rec-record">How verification unfolded</h2>
+<ol class="rec-timeline">
+<li><h3>Separating the environments first</h3><p>To test the whole course from changing a requirement to getting the result back, we defined what to check in development, testing and production. A trial that connects all three environments is still to come.</p></li>
+<li><h3>Applying the white paper to real work</h3><p>We asked the same question about editing one sentence of the white paper and creating one scene of the film. Who received what, and which result did they return?</p></li>
+<li><h3>Bringing a failure from the film back into the text</h3><p>The place where the film review had finished and the place still awaiting receipt were not the same. We specified who is to find the first result and where new permission is needed, and revised the flow diagram used to check a changed requirement.</p></li>
+<li><h3>Testing the same failure again</h3><p>In the next trial we will check whether a person had to repeat the same instruction because a result was missing. New creative requests and decisions a person made directly are counted separately. Two cases are too few to say this applies to every kind of work.</p></li>
+</ol>
+<h3>What remains to be checked</h3>
+<p>Still to do: compare the meaning of the sentences across the three languages, and confirm that the tested version appears unchanged in the production environment.</p>
+<h2 id="rec-flow">Walkthrough</h2>
+<p class="label">Simulation</p>
+<p>To see whether work is handled according to the criteria set out in the white paper, we took the film workflow as an example. The steps show the tools actually used alongside roles that could be assigned later. Whether different providers carried out the whole process automatically has not been verified.</p>
+<p class="rec-small">The highlighted tile is the step being explained. What was actually run or approved is shown by the label on each step. This page runs no generation tools and records no approvals.</p>
+<section class="rec-flow" id="rec-flow-film" data-rec-flow>
+<h3>Making the film · Nine steps behind a scene</h3>
+<p class="label">Example request</p>
+<blockquote><p>“Make a film about someone returning to the room we saw last night.”</p></blockquote>
+<nav class="rec-steps" aria-label="Steps">
+<button type="button" aria-current="step"><span class="rec-no">01 · Observed</span><strong>Story and direction</strong></button>
+<button type="button"><span class="rec-no">02 · Awaiting review</span><strong>Set design</strong></button>
+<button type="button"><span class="rec-no">03 · Observed</span><strong>Interior still</strong></button>
+<button type="button"><span class="rec-no">04 · Planned</span><strong>Checking the setting</strong></button>
+<button type="button"><span class="rec-no">05 · Planned</span><strong>Keyframes for each shot</strong></button>
+<button type="button"><span class="rec-no">06 · Planned</span><strong>Authorizing the test</strong></button>
+<button type="button"><span class="rec-no">07 · Planned</span><strong>Motion test</strong></button>
+<button type="button"><span class="rec-no">08 · Planned</span><strong>Editing and verification</strong></button>
+<button type="button"><span class="rec-no">09 · Planned</span><strong>Decision to publish</strong></button>
+</nav>
+<div class="rec-ctl ctl"><button type="button" class="btn" data-act="prev" disabled>Previous</button><button type="button" class="btn" data-act="play" data-play="Play" data-pause="Pause" data-replay="Replay">Play</button><button type="button" class="btn" data-act="next">Next</button><button type="button" class="btn" data-act="restart">Restart</button><span class="rec-count label">01 / 09</span></div>
+<div class="rec-now capnow" aria-live="polite"><div class="rec-head"><h4>01 Story and direction</h4><span class="state">Observed</span></div>
+<p class="rec-path">Story → Concept → Storyboard → Shot prompts → Reference character</p>
+<p class="rec-kv"><span class="label">Role and tools</span>A person and a planning agent · Scene composition, image and motion directions</p>
+<p class="rec-kv"><span class="label">Result and remaining work</span>Office at night → morning street → the same office. A person supplied the editing plan and production directions and chose the lead. Producing every material from a single sentence is still an automation concept.</p></div>
+<details class="rec-all"><summary>All step descriptions</summary>
+<ol>
+<li><div class="rec-head"><h4>01 Story and direction</h4><span class="state">Observed</span></div>
+<p class="rec-path">Story → Concept → Storyboard → Shot prompts → Reference character</p>
+<p class="rec-kv"><span class="label">Role and tools</span>A person and a planning agent · Scene composition, image and motion directions</p>
+<p class="rec-kv"><span class="label">Result and remaining work</span>Office at night → morning street → the same office. A person supplied the editing plan and production directions and chose the lead. Producing every material from a single sentence is still an automation concept.</p></li>
+<li><div class="rec-head"><h4>02 Set design</h4><span class="state">Awaiting review</span></div>
+<p class="rec-path">Room constraints → Furniture positions → Interior, exterior and the lead’s point of view</p>
+<p class="rec-kv"><span class="label">Role and tools</span>Set design · Blender and Python</p>
+<p class="rec-kv"><span class="label">Result and remaining work</span>A model with fixed windows and a rear door was built. This structure is the point that now needs a person’s review.</p></li>
+<li><div class="rec-head"><h4>03 Interior still</h4><span class="state">Observed</span></div>
+<p class="rec-path">Layout guide → Light and materials → First still</p>
+<p class="rec-kv"><span class="label">Role and tools</span>Image generation · ComfyUI, FLUX.2 [klein] 4B</p>
+<p class="rec-kv"><span class="label">Result and remaining work</span>This test image was made before the structure was approved. Showing it again does not count as a new run.</p></li>
+<li><div class="rec-head"><h4>04 Checking the setting</h4><span class="state">Planned</span></div>
+<p class="rec-path">Review the interior → Exterior and the lead’s point of view → Compare frames and lighting</p>
+<p class="rec-kv"><span class="label">Role and tools</span>A person and an agent · Comparing three views</p>
+<p class="rec-kv"><span class="label">Result and remaining work</span>For the exterior and the lead’s point of view, only the camera positions are set. Whether it is the same room has to be confirmed across the three images.</p></li>
+<li><div class="rec-head"><h4>05 Keyframes for each shot</h4><span class="state">Planned</span></div>
+<p class="rec-path">Shot list → First and last frames → Check the character and the reflection</p>
+<p class="rec-kv"><span class="label">Role and tools</span>Shot production and review · Image generation and comparison</p>
+<p class="rec-kv"><span class="label">Result and remaining work</span>For shots with movement, the first and last frames are paired to see whether hands, cup, feet and reflection stay continuous.</p></li>
+<li><div class="rec-head"><h4>06 Authorizing the test</h4><span class="state">Planned</span></div>
+<p class="rec-path">Images to use → Test range and stop conditions → A person’s decision</p>
+<p class="rec-kv"><span class="label">Role and tools</span>A person · Adopting images and confirming the scope of the motion test</p>
+<p class="rec-kv"><span class="label">Result and remaining work</span>Choosing an image and granting authority to put that image in motion are confirmed separately.</p></li>
+<li><div class="rec-head"><h4>07 Motion test</h4><span class="state">Planned</span></div>
+<p class="rec-path">Image input → Motion generation → Check movement and reflection</p>
+<p class="rec-kv"><span class="label">Role and tools</span>Video generation · Wan-family model under consideration</p>
+<p class="rec-kv"><span class="label">Result and remaining work</span>In earlier tests, the steps and the reflection did not match. A test with the new character and setting is still to come.</p></li>
+<li><div class="rec-head"><h4>08 Editing and verification</h4><span class="state">Planned</span></div>
+<p class="rec-path">Joining shots → Dialogue and sound → Technical check and independent review</p>
+<p class="rec-kv"><span class="label">Role and tools</span>Editing and independent review · FFmpeg, ffprobe</p>
+<p class="rec-kv"><span class="label">Result and remaining work</span>Whether the file plays properly, whether it matches the creative intent, and whether an independent review took place are confirmed separately.</p></li>
+<li><div class="rec-head"><h4>09 Decision to publish</h4><span class="state">Planned</span></div>
+<p class="rec-path">Check rights → Choose the version to publish → Apply in production and retrieve the result</p>
+<p class="rec-kv"><span class="label">Role and tools</span>A person and the operations agent · Confirming what is published and where</p>
+<p class="rec-kv"><span class="label">Result and remaining work</span>Watching this demonstration to the end publishes nothing. A person decides separately which version to publish.</p></li>
+</ol>
+</details>
+</section>
+<section class="rec-flow" id="rec-flow-doc" data-rec-flow>
+<h3>Revising the white paper · Six steps behind an edit</h3>
+<p class="label">Example request</p>
+<blockquote><p>“The requirements have changed. Please update the affected work.”</p></blockquote>
+<nav class="rec-steps" aria-label="Steps">
+<button type="button" aria-current="step"><span class="rec-no">01 · Observed</span><strong>Scope of the request</strong></button>
+<button type="button"><span class="rec-no">02 · Observed</span><strong>Proposed changes</strong></button>
+<button type="button"><span class="rec-no">03 · Observed</span><strong>A person’s choice</strong></button>
+<button type="button"><span class="rec-no">04 · Observed</span><strong>Revising the manuscript</strong></button>
+<button type="button"><span class="rec-no">05 · Awaiting review</span><strong>Three-language review</strong></button>
+<button type="button"><span class="rec-no">06 · Planned</span><strong>Production check</strong></button>
+</nav>
+<div class="rec-ctl ctl"><button type="button" class="btn" data-act="prev" disabled>Previous</button><button type="button" class="btn" data-act="play" data-play="Play" data-pause="Pause" data-replay="Replay">Play</button><button type="button" class="btn" data-act="next">Next</button><button type="button" class="btn" data-act="restart">Restart</button><span class="rec-count label">01 / 06</span></div>
+<div class="rec-now capnow" aria-live="polite"><div class="rec-head"><h4>01 Scope of the request</h4><span class="state">Observed</span></div>
+<p class="rec-path">Original request → Changed condition → Affected materials</p>
+<p class="rec-kv"><span class="label">Role and tools</span>A person and the intake agent · Comparing requirements with the originals</p>
+<p class="rec-kv"><span class="label">Result and remaining work</span>Find the specifications, guide and flow diagrams to be checked together when one sentence of the white paper changes.</p></div>
+<details class="rec-all"><summary>All step descriptions</summary>
+<ol>
+<li><div class="rec-head"><h4>01 Scope of the request</h4><span class="state">Observed</span></div>
+<p class="rec-path">Original request → Changed condition → Affected materials</p>
+<p class="rec-kv"><span class="label">Role and tools</span>A person and the intake agent · Comparing requirements with the originals</p>
+<p class="rec-kv"><span class="label">Result and remaining work</span>Find the specifications, guide and flow diagrams to be checked together when one sentence of the white paper changes.</p></li>
+<li><div class="rec-head"><h4>02 Proposed changes</h4><span class="state">Observed</span></div>
+<p class="rec-path">Find omissions → Set out options and effects → Present items to choose from</p>
+<p class="rec-kv"><span class="label">Role and tools</span>Document agent · Change comparison table</p>
+<p class="rec-kv"><span class="label">Result and remaining work</span>The film review comments and the workspace’s pending record were set side by side to ask where the handoff had broken.</p></li>
+<li><div class="rec-head"><h4>03 A person’s choice</h4><span class="state">Observed</span></div>
+<p class="rec-path">Review the proposals → Separate what is adopted from what is deferred → Set the scope of work</p>
+<p class="rec-kv"><span class="label">Role and tools</span>Author · Decision record</p>
+<p class="rec-kv"><span class="label">Result and remaining work</span>Ten of the twelve proposals were adopted. The proposal to require renewed approval for every follow-up task was not adopted.</p></li>
+<li><div class="rec-head"><h4>04 Revising the manuscript</h4><span class="state">Observed</span></div>
+<p class="rec-path">Edit the main text → Check related specifications and diagrams → Mark what changed</p>
+<p class="rec-kv"><span class="label">Role and tools</span>Drafting · Main text and related documents</p>
+<p class="rec-kv"><span class="label">Result and remaining work</span>The internal working text now covers responsibility for retrieving results and delegation that carries over to another window.</p></li>
+<li><div class="rec-head"><h4>05 Three-language review</h4><span class="state">Awaiting review</span></div>
+<p class="rec-path">Check against the Korean source → Match English and Spanish → Review differences</p>
+<p class="rec-kv"><span class="label">Role and tools</span>Translation and review agents and the author · Table matching source and translations</p>
+<p class="rec-kv"><span class="label">Result and remaining work</span>Whether a matching passage exists and whether the meaning agrees are checked separately. The author reviews what is carried into the public edition.</p></li>
+<li><div class="rec-head"><h4>06 Production check</h4><span class="state">Planned</span></div>
+<p class="rec-path">Selected version → Check the actual page → Reply to the requester</p>
+<p class="rec-kv"><span class="label">Role and tools</span>The operations agent and a person · Before-and-after comparison</p>
+<p class="rec-kv"><span class="label">Result and remaining work</span>The current public edition was left as it is. This simulation does not change the site.</p></li>
+</ol>
+</details>
+</section>
+<h2 id="rec-after">Afterward</h2>
+<p>This record covers events up to the evening of December 13, 2026. The records from that night show twenty-five decisions the author made on going back over the proposed revisions to Volumes 1–3, and another internal edition was issued with those decisions in it. As of December 20, the text of the public edition is unchanged, and no decisions have been added to the film’s review record. No setting has been adopted.</p>
+<p class="rec-after-link"><a href="/footsteps/writings/ONDURU_Train_EN.html">“After the Train Left”</a> records what happened in the early hours of the following day.</p>
+<p class="rec-after-link"><a href="/footsteps/writings/ONDURU_Research_EN.html">“Retracing the Making of the ONDURU White Paper and Testing Its Standards in Practice”</a> sets out the aims and approach of the research whose areas of study include revising the white paper and making a film.</p>
+</div>
+</article>
+<section class="sec" id="more" aria-labelledby="more-h">
+<h2 class="sec-label" id="more-h"><span lang="en" translate="no">Further Reading</span></h2>
+<ol class="related"><li><a class="go" href="/footsteps/writings/ONDURU_Research_EN.html" translate="no">Retracing the Making of the ONDURU White Paper and Testing Its Standards in Practice</a></li><li><a class="go" href="/footsteps/writings/ONDURU_Train_EN.html" translate="no">After the Train Left</a></li><li><a class="go" href="/footsteps/writings/Duru_Archive_EN.html" translate="no">Fourteen Papers in the Dark</a></li><li><a class="go" href="/footsteps/writings/ONDURU_Thread_EN.html" translate="no">The Day We Retie the Broken Thread</a></li><li><a class="go" href="/record/" translate="no">The Way Back</a></li><li><a class="go" href="/footsteps/writings/Claude_Letter_EN.html" translate="no">To the Person Reading This in the Distant Future</a></li><li><a class="go" href="/footsteps/writings/ONDURU_Letter_EN.html" translate="no">From Seoul, to Those of You Who Will Read This in the Distant Future</a></li><li><a class="go" href="/footsteps/writings/ONDURU_Sandbox_EN.html" translate="no">Inside ONDURU’s Sandbox</a></li><li><a class="go" href="/footsteps/writings/ONDURU_Box_EN.html" translate="no">If I Ask One AI to Stop, Will the Last One Stop Too?</a></li><li><a class="go" href="/footsteps/writings/ONDURU_Background_EN.html" translate="no">ONDURU — Shared Background for Duru (Agents)</a></li><li><a class="go" href="/footsteps/writings/ONDURU_Thought_Done_EN.html" translate="no">One AI told me, “Done.”</a></li><li><a class="go" href="/footsteps/writings/ONDURU_Thought_Boundary_EN.html" translate="no">The Seat Inside the Boundary</a></li><li><a class="go" href="/footsteps/writings/ONDURU_Thought_Seat_EN.html" translate="no">Where the Person Sits</a></li></ol>
+</section>
+<p class="back-end"><a class="go" href="/en/footsteps/"><span lang="en" translate="no">Back to Footsteps</span></a></p>
+</main>
+</div>
+<footer class="site-foot label"><span translate="no">© 2026 ONDURU</span><span class="foot-menu"><a href="/en/whitepaper/"><span lang="en" translate="no">WhitePaper</span></a> · <a href="/en/footsteps/"><span lang="en" translate="no">Footsteps</span></a> · <a href="/en/method/"><span lang="en" translate="no">Method</span></a> · <a href="/en/simulation/"><span lang="en" translate="no">Simulation</span></a> · <a href="/en/about/"><span lang="en" translate="no">About</span></a></span><span translate="no">On × Agent</span><span class="pick" hidden translate="no" lang="en"><span class="pick-g" role="group" aria-label="Theme" data-pick="theme"><span class="pick-h">Theme</span><button type="button" data-v="auto">Auto</button><button type="button" data-v="night">Night</button><button type="button" data-v="dawn">Dawn</button><button type="button" data-v="paper">Paper</button></span><span class="pick-g" role="group" aria-label="Type" data-pick="type"><span class="pick-h">Type</span><button type="button" data-v="gothic">Sans</button><button type="button" data-v="batang">Batang</button><button type="button" data-v="myeongjo">Serif</button></span><span class="pick-g" role="group" aria-label="Text size" data-pick="size"><span class="pick-h">Size</span><button type="button" data-v="m">Default</button><button type="button" data-v="l">Large</button><button type="button" data-v="xl">Larger</button></span></span></footer>
+<script>
+/* 이 글의 두 장치 — 겹쳐 보기와 모의 재생. 아무것도 보내거나 저장하지 않는다. 승인도 기록하지 않는다. */
+(function () {
+  'use strict';
+  var d = document;
+  [].forEach.call(d.querySelectorAll('.rec-compare'), function (box) {
+    var r = box.querySelector('input'); if (!r) return;
+    function set() { box.style.setProperty('--pos', r.value + '%'); }
+    r.addEventListener('input', set); r.addEventListener('change', set); set();
+  });
+  [].forEach.call(d.querySelectorAll('[data-rec-flow]'), function (sec) {
+    var tiles = [].slice.call(sec.querySelectorAll('.rec-steps button')), items = [].slice.call(sec.querySelectorAll('.rec-all > ol > li')),
+        now = sec.querySelector('.rec-now'), count = sec.querySelector('.rec-count'),
+        bPrev = sec.querySelector('[data-act="prev"]'), bPlay = sec.querySelector('[data-act="play"]'),
+        bNext = sec.querySelector('[data-act="next"]'), bFirst = sec.querySelector('[data-act="restart"]'),
+        step = 0, timer = null, max = items.length - 1;
+    if (!now || !bPlay || max < 0 || tiles.length !== items.length) return;
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function paint() {
+      tiles.forEach(function (t, i) { if (i === step) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); });
+      now.innerHTML = items[step].innerHTML;
+      count.textContent = pad(step + 1) + ' / ' + pad(max + 1);
+      bPrev.disabled = step === 0; bNext.disabled = step === max;
+      bPlay.textContent = bPlay.getAttribute(timer ? 'data-pause' : step === max ? 'data-replay' : 'data-play');
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function go(n) { stop(); step = Math.max(0, Math.min(max, n)); paint(); }
+    function play() {
+      if (timer) { stop(); paint(); return; }
+      if (step === max) step = 0;
+      timer = setInterval(function () { step += 1; if (step >= max) { step = max; stop(); } paint(); }, 5800);
+      paint();
+    }
+    tiles.forEach(function (t, i) { t.addEventListener('click', function () { go(i); }); });
+    bPrev.addEventListener('click', function () { go(step - 1); });
+    bNext.addEventListener('click', function () { go(step + 1); });
+    bFirst.addEventListener('click', function () { go(0); });
+    bPlay.addEventListener('click', play);
+    d.addEventListener('visibilitychange', function () { if (d.hidden && timer) { stop(); paint(); } });
+    paint();
+  });
+  var opened = [];
+  window.addEventListener('beforeprint', function () {
+    opened = [].filter.call(d.querySelectorAll('.rec details'), function (x) { return !x.open; });
+    opened.forEach(function (x) { x.open = true; });
+  });
+  window.addEventListener('afterprint', function () { opened.forEach(function (x) { x.open = false; }); opened = []; });
+})();
+</script>
+<script src="/shared/lang.js?v=2026111400"></script>
+<script src="/shared/sky-theme.js?v=2026111400"></script>
+<script src="/shared/picker.js?v=2026111400"></script>
+<script src="/shared/index-align.js?v=2026111400"></script>
+<script src="/shared/site.js?v=2026111400"></script>
+<script src="/shared/head3.js?v=2026120700"></script>
+<script src="/shared/wp-listen.js?v=2026122000"></script>
+</body>
+</html>
