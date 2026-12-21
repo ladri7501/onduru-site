@@ -49,8 +49,9 @@
 
   
   var cover = d.createElement('p'); cover.className = 'wpl-cover';
-  var dl = main.querySelector('.wp-dl'), ph = main.querySelector('.page-head') || main.querySelector('header.lead');
-  if (dl && dl.parentNode) dl.parentNode.insertBefore(cover, dl.nextSibling);
+  var dl = main.querySelector('.wp-dl'), ph = main.querySelector('.page-head') || main.querySelector('header.lead'), after = main.querySelector('[data-listen-after]');
+  if (after && after.parentNode) after.parentNode.insertBefore(cover, after.nextSibling);
+  else if (dl && dl.parentNode) dl.parentNode.insertBefore(cover, dl.nextSibling);
   else if(ph)ph.appendChild(cover);
   else if (scopes[0] !== main) scopes[0].appendChild(cover);
   else main.insertBefore(cover, main.firstChild);
@@ -61,7 +62,8 @@
 
   
   var SKIP = 'nav,svg,button,script,style,noscript,template,select,textarea,input,.ctl,.capnow,.more,.index-tail,.wpl-cover,[aria-hidden="true"],' +
-             '.wp-brand,.wp-edition,.wp-tag,.wp-by,.wp-rights,.wp-note,.wp-dl,.wp-toref,.wp-src-go';
+             '.wp-brand,.wp-edition,.wp-tag,.wp-by,.wp-rights,.wp-note,.wp-dl,.wp-toref,.wp-src-go,' +
+             'details,.running,.source-note,.read-status,.ed-brand,.edition-note,.extra-link,.other-eds';
   var CAND = 'h1,h2,h3,h4,h5,p,li,dt,dd,figcaption,blockquote,tr,caption', HEAD = /^H[1-5]$/;
   var PARTS = 'h1,h2,h3,h4,h5,h6,p,div,dt,dd,figcaption,cite,tr,td,th,caption,blockquote';
   var CIRC = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮';
@@ -91,7 +93,11 @@
       if (ds && ds !== 'inline' && ds !== 'contents' && ds !== 'none') { all[i].setAttribute('data-wpl-b', ''); marked.push(all[i]); }
     }
     var c = el.cloneNode(true);
-    [].forEach.call(c.querySelectorAll('br'), function (b) { b.parentNode.replaceChild(d.createTextNode(' '), b); });      
+    [].forEach.call(c.querySelectorAll('button.ref-word'), function (b) {
+      [].forEach.call(b.querySelectorAll('sup'), function (x) { x.parentNode.removeChild(x); });
+      b.parentNode.replaceChild(d.createTextNode(b.textContent), b);
+    });
+    [].forEach.call(c.querySelectorAll('br'), function (b) { b.parentNode.replaceChild(d.createTextNode(' '), b); });
     for (i = 0; i < marked.length; i++) marked[i].removeAttribute('data-wpl-b');
     if (el.tagName === 'LI') { n = c.querySelectorAll('ol,ul'); for (i = 0; i < n.length; i++) n[i].parentNode.removeChild(n[i]); }      
     m = c.querySelector('.wp-m');
@@ -100,6 +106,7 @@
     n = c.querySelectorAll(PARTS + ',[data-wpl-b]'); for (i = 0; i < n.length; i++) n[i].appendChild(d.createTextNode('\u0001'));      
     var t = c.textContent.replace(/\s+/g, ' ').replace(/^[\s\u0001]+|[\s\u0001]+$/g, '');
     t = t.replace(/([.!?。？！:;,…])?\s*\u0001[\s\u0001]*/g, function (x, p) { return p ? p + ' ' : '. '; });
+    if (!head) { m = /^([①-⑮])\s*/.exec(t); if (m) { head = mark(m[1]); t = t.slice(m[0].length); } }      /* 조문 문단 맨 앞의 항 번호(①)는 「1항.」으로 읽는다 */
     return { head: head, text: t.trim() };
   }
   function langOf(el, text) {      
@@ -171,7 +178,7 @@
       var w = d.createTreeWalker(el, 4), n, p, x, k, t, ch;
       while ((n = w.nextNode())) {
         p = n.parentElement; if (!p) continue;
-        x = p.closest(EXCL); if (x && x !== el && el.contains(x)) continue;
+        x = p.closest(EXCL); if (x && x !== el && el.contains(x) && !(x.matches('button.ref-word') && !p.closest('sup'))) continue;
         if (el.tagName === 'LI') { x = p.closest('ol,ul'); if (x && el.contains(x)) continue; }
         t = n.nodeValue;
         for (k = 0; k < t.length; k++) { ch = t.charAt(k); if (WORD.test(ch)) { K += ch.toLowerCase(); map.push([n, k]); } }
@@ -300,7 +307,21 @@
     var room = B - T, dy = r.height >= room ? r.top - T : r.top - T - Math.min((room - r.height) / 3, 120);
     window.scrollBy({ top: dy, behavior: reduce ? 'auto' : 'smooth' });
   }
-  function follow(el) { followRect(el.getBoundingClientRect()); }
+  function box(el) { var sc = el.closest('.page-text'); return sc && sc.scrollHeight > sc.clientHeight + 1 ? sc : null; }
+  function inBox(el, rect) {      /* 따로 구르는 칸(원문 텍스트) 안: 읽는 문장이 칸 밖으로 나가면 칸 위쪽 가까이로 올린다 */
+    var sc = box(el), r, b, pad = 14; if (!sc) return null;
+    r = rect(); b = sc.getBoundingClientRect(); if (!r || !r.height) return sc;
+    if (r.top < b.top + pad || r.bottom > b.bottom - pad) sc.scrollTop += r.top - b.top - (r.height >= b.height - 2 * pad ? pad : Math.min((b.height - r.height) / 3, 120));
+    return sc;
+  }
+  function boxShown(sc) {      /* 그 칸이 화면에 다 들어오는 크기면 칸째로 보이게 한다. 칸이 더 크면 false — 문장을 따라간다 */
+    var T = topLimit(), B = bottomLimit(), b = sc.getBoundingClientRect(), dy;
+    if (b.height > B - T) return false;
+    dy = b.top < T ? b.top - T : b.bottom > B ? Math.min(b.bottom - B, b.top - T) : 0;
+    if (dy) window.scrollBy({ top: dy, behavior: reduce ? 'auto' : 'smooth' });
+    return true;
+  }
+  function follow(el) { var sc = inBox(el, function () { return el.getBoundingClientRect(); }); if (!sc || !boxShown(sc)) followRect(el.getBoundingClientRect()); }
   function autoOK() { return st.follow && performance.now() - st.hand > 4000; }      
   function reveal(el) {      
     for (var dt = el.closest('details'); dt; dt = dt.parentElement && dt.parentElement.closest('details')) if (!dt.open && !(el.tagName === 'SUMMARY')) dt.open = true;
@@ -325,7 +346,11 @@
     u.onerror = function (e) { if (tok !== st.tok || !st.playing) return; if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; fail(); };
     st.u = u;      
     var rg = rangeOf(st.i, st.c); paintRange(rg);
-    if (autoOK()) { var rr = rg && rg.getBoundingClientRect(); if (rr && rr.height) followRect(rr); else follow(blocks[st.i].el); }      
+    if (autoOK()) {
+      var sc = rg ? inBox(blocks[st.i].el, function () { return rg.getBoundingClientRect(); }) : null;
+      var rr = rg && rg.getBoundingClientRect();
+      if (sc && rr && rr.height && boxShown(sc)) { /* 칸째로 맞췄다 */ } else if (rr && rr.height) followRect(rr); else follow(blocks[st.i].el);
+    }
     try { synth.speak(u); } catch(e){fail();return}
     watch(tok, u, 1100);
   }
@@ -357,8 +382,11 @@
     showFab(); fab.focus({ preventScroll: true });
   }
   function firstVisible() {
-    var top = topLimit(), i, r;
-    for (i = 0; i < blocks.length; i++) { r = blocks[i].el.getBoundingClientRect(); if (r.height && r.bottom > top + 4) return i; }
+    var top = topLimit(), i, r, sc, lim;
+    for (i = 0; i < blocks.length; i++) {
+      r = blocks[i].el.getBoundingClientRect(); sc = box(blocks[i].el); lim = sc ? Math.max(top, sc.getBoundingClientRect().top) : top;
+      if (r.height && r.bottom > lim + 4) return i;
+    }
     return 0;
   }
 
@@ -419,8 +447,26 @@ window.startAnalysis=start;
  const btn=(cmd,title,inner,attr='')=>`<button type="button" data-action="${cmd}" title="${esc(title)}" aria-label="${esc(title)}" ${attr}>${inner}</button>`
  const ref=n=>`<sup class="wp-note"><a class="fn" href="#n${n}" aria-label="${u.n} ${n}">[${n}]</a></sup>`
  const target=(i,v,a,o)=>`#s${i}/${v}/${a}/${o}`
- let pane="w",lastPane="w",state,activeZoom=null,scale=1,slot=null,back=null,guide=true
+ let pane="a",state,activeZoom=null,scale=1,slot=null,back=null,guide=true
+ const closeMark='<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>'
  const modal=$('#viewer')
+
+ /* 주소창: 사이트의 다른 쪽처럼 늘 「/」만 보인다(On 2026-12-22). 읽던 자리(절 · 쪽 · 언어)는 route 에 두고
+    history.state.onduruPath 와 window.ONDURU_AT 에 적는다 — 새로 고침 · 뒤로 가기는 첫 화면(/index.html)의 스크립트가 그 자리로 되돌린다.
+    주소를 감춘 뒤에도 그림(ai100/…)과 절 링크(#s1 …)가 이 쪽을 가리키도록 <base>를 둔다(새 탭으로 열기 · 링크 복사). */
+ const PATH=location.pathname+location.search
+ let route=location.hash,masked=false
+ function record(push){
+   const at=PATH+route
+   window.ONDURU_AT=at
+   if(PATH==='/'||!history.replaceState)return false
+   try{history[push?'pushState':'replaceState']({onduruPath:at},'','/')}catch{return false}
+   if(!masked){
+     masked=true
+     const b=document.createElement('base');b.href=PATH;document.head.prepend(b)
+   }
+   return true
+ }
  root.lang=lang
  $('#frame').innerHTML=d.skip+d.head+`<div class="shell has-index">${d.nav}<main id="main" lang="${lang}" tabindex="-1"><article class="letter research ai100" aria-labelledby="title">${storyHead()}<div id="read"></div></article><div id="further"></div></main></div>`+d.foot
  const wrap=$('#frame');wrap.replaceWith(...wrap.childNodes)
@@ -428,10 +474,9 @@ window.startAnalysis=start;
    h=h.replace(/~(ko|en|es)$/,'')
    pane=/^#s[1-7]\/p\/\d+\/\d+\/([aow])$/.exec(h)?.[1]||'both'
    if(pane!=='both')h=h.slice(0,-2)
-   if(pane!=='a')pane='w'
+   if(pane!=='a')pane=pane==='both'?'a':'w'
    const m=/^#s([0-9])(?:\/([pc])\/(\d+)\/(\d+))?(?:\/n([1-8]))?$/.exec(h)||[]
    const i=m[1]===undefined?0:+m[1],v=m[2]==='p'?'p':'c',j=i-1
-   if(v==='p'&&R.keys[j])lastPane=pane
    const set=R.keys[j],choose=(k,n,ix)=>set?.[k].some(t=>t.n===+n)?+n:R.defaults[j]?.[ix]
    return {i,j,v,a:choose('a',m[3],0),o:choose('o',m[4],1),n:m[5]?+m[5]:0}
  }
@@ -579,10 +624,10 @@ window.startAnalysis=start;
    if(!panel.open)refStack=[]
    if(!previous)refStack.push({kind,ref:id})
    panel.lang=lang
-   panel.innerHTML=`<div class="note-head">${refStack.length>1?`<button type="button" data-action="previous-note" aria-label="${x.prev}">←</button>`:""}<h3 id="cite-heading">${heading}</h3><button type="button" data-action="dismiss-note" autofocus>${x.back} ×</button></div><div class="note-scroll" tabindex="0">${content}</div>`
+   panel.innerHTML=`<div class="note-head">${refStack.length>1?`<button type="button" data-action="previous-note" aria-label="${x.prev}">←</button>`:""}<h3 id="cite-heading" tabindex="-1" autofocus>${heading}</h3>${btn('dismiss-note',x.back,closeMark,'class="x-close"')}</div><div class="note-scroll" tabindex="0">${content}</div>`
    if(!panel.open)panel.showModal()
    panel.querySelector('.note-scroll').scrollTop=0
-   panel.querySelector('button').focus({preventScroll:true})
+   panel.querySelector('#cite-heading').focus({preventScroll:true})
  }
 
  function sheet(k,large=false){
@@ -666,7 +711,7 @@ window.startAnalysis=start;
      <div class="edition-note">${u.readInfo} ${official(wpURL(lang,ar.id),u.publicLink)} ${u.webPdf?' · '+official(u.webPdf,u.locEdition+' PDF'):''}</div>${otherEditions(ar.id)}</section>
     </div>`
  }
- function toPages(k=lastPane){return target(state.i,'p',state.a,state.o)+(k==='both'?'':'/'+k)}
+ function toPages(k='a'){return target(state.i,'p',state.a,state.o)+(k==='both'?'':'/'+k)}
  function modeLink(){
     const compare=state.v==='c'
     return `<button type="button" class="view-swap" data-action="mode" data-mode="${compare?'p':'c'}">${compare?`<svg viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M11 5Q7 2 1.5 3.5V17Q7 15.5 11 18Q15 15.5 20.5 17V3.5Q15 2 11 5V18"/></svg>${u.shortView}`:`← ${u.shortBack}`}</button>`
@@ -676,29 +721,29 @@ window.startAnalysis=start;
  }
  function study(){
    const {i,j}=state,q=d.chapters[j]
-   const pageLinks=k=>R.keys[j][k].map(({n})=>`<a href="${target(i,'p',k==='a'?n:state.a,k==='o'?n:state.o)}/w">${page(n)}</a>`).join(' ')
+   const pageLinks=k=>R.keys[j][k].map(({n})=>`<a href="${target(i,'p',k==='a'?n:state.a,k==='o'?n:state.o)}/a">${page(n)}</a>`).join(' ')
    return `<details class="ref-index"><summary>${u.challenge}</summary><div class="deeper">
       <h4>${u.limits}</h4><p>${esc(q.limit)}</p>
       <h4>${u.tryout}</h4><p>${esc(q.test)}</p>
       <h4>${u.linked}</h4>
-      <div class="page-links"><span>ONDURU · ${u.ed}</span><a href="${target(i,'p',state.a,state.o)}/w">${wordArticle(d.articles[j])} →</a></div>
+      <div class="page-links"><span>ONDURU · ${u.ed}</span><a href="${target(i,'p',state.a,state.o)}/a">${wordArticle(d.articles[j])} →</a></div>
       <div class="page-links"><span>AI100</span>${pageLinks('a')}</div>
-      ${i===5?`<div class="page-links"><span>${u.related}</span><a href="#s1/p/47/53/a">AI100 · ${page(47)}</a></div>`:i===7?`<div class="page-links"><span>${u.related}</span><a href="#s2/p/48/38/w">ONDURU · ${wordArticle(d.articles[1])}</a></div>`:''}
+      ${i===5?`<div class="page-links"><span>${u.related}</span><a href="#s1/p/47/53/a">AI100 · ${page(47)}</a></div>`:i===7?`<div class="page-links"><span>${u.related}</span><a href="#s2/p/48/38/a">ONDURU · ${wordArticle(d.articles[1])}</a></div>`:''}
      </div></details>`
  }
  function analysis(){
    const {j,i}=state,[heading,experience,problem,finding,meaning]=d.essay[j],ar=d.articles[j]
    const source=target(i,'p',ar.ai,ar.o)
    const wpCite=wordArticle(ar),quote=lang==='es'?'«'+ar.quote+'»':'“'+ar.quote+'”'
-   const aiPages=R.keys[j].a.map(({n})=>`<a href="${target(i,'p',n,ar.o)}/w" aria-label="AI100 · ${page(n)}">${page(n)}</a>`).join(' &nbsp; ')
+   const aiPages=R.keys[j].a.map(({n})=>`<a href="${target(i,'p',n,ar.o)}/a" aria-label="AI100 · ${page(n)}">${page(n)}</a>`).join(' &nbsp; ')
    return `<div id="spoken" class="essay" lang="${lang}">${issueBar()}
    <h2 class="question-title">${esc(heading)}</h2>
    <p class="experience">${esc(experience)}</p>
    <div class="positions">
-     <section class="position wp-side wp-note">
+     <section class="position wp-side">
        <h3>${u.bookName}<span class="origin wp-note">${u.ed}</span></h3>
-       <blockquote class="wp-note" lang="${lang}" translate="no">${esc(quote)}</blockquote>
-       <div class="cite-line wp-note"><a href="${source}/w" title="${u.citation}">${wpCite} →</a></div>
+       <blockquote lang="${lang}" translate="no">${esc(quote)}</blockquote>
+       <div class="cite-line wp-note"><a href="${source}/a" title="${u.citation}">${wpCite} →</a></div>
      </section>
      <section class="position ai-side">
        <h3>${u.reportName}<span class="origin wp-note">${u.paper}</span></h3>
@@ -730,7 +775,7 @@ window.startAnalysis=start;
  }
 
 function legal(){
-  return `<div class="prose"><h2>${u.source}</h2><div class="licence"><h3 class="analysis-h">AI100 &nbsp; · &nbsp; ${u.aiName}</h3><p>${u.aiuse}</p>
+  return `<div id="spoken" class="prose" lang="${lang}"><h2 data-listen-after>${u.source}</h2><div class="licence"><h3 class="analysis-h">AI100 &nbsp; · &nbsp; ${u.aiName}</h3><p>${u.aiuse}</p>
   <p>${official(cc,'CC BY-ND 4.0 · '+u.lic)}<br>${official(R.ai,u.con)} &nbsp; · &nbsp; ${official(R.pdf+'#page=22',({ko:'인용 안내와 이용 조건',en:'How to cite and license',es:'Cómo citar y licencia'})[lang]+' · '+page(22))} &nbsp; · &nbsp; ${official(R.pdf+'#page=9','Iyad Rahwan · '+page(9))}</p>
   <h3 class="analysis-h">ONDURU &nbsp; · &nbsp; ${u.report}</h3>
   <p><cite lang="en" translate="no">ONDURU White Paper (Volumes 1-3: Philosophy, Governance and Constitution)</cite></p>
@@ -751,7 +796,8 @@ function legal(){
    if(i===8)return `<div id="spoken" class="prose essay-start" lang="${lang}"><div class="page-head opening-head"><h2 class="series-name">${u.discuss}</h2></div>${d.last.replace(/<h2[^>]*>.*?<\/h2>/,'')}</div>${progress()}`
    if(i===9)return legal()+progress()
    if(v==='c')return analysis()+progress()
-   return `<div class="evidence">${issueBar()}<h2 class="evidence-title">${esc(d.essay[j][0])}</h2>${documents()}${pageIndex()}${issueSources()}
+   const top=`${issueBar()}<h2 class="evidence-title">${esc(d.essay[j][0])}</h2>${documents()}`
+   return `<div class="evidence">${pane==='a'?`<div id="spoken" lang="${lang}">${top}</div>`:top}${pageIndex()}${issueSources()}
     <div class="source-strip"><span>${u.sourceMode}</span><a href="#s9">${u.source} →</a></div>${noteLabel()}</div>${progress()}`
  }
 
@@ -793,7 +839,8 @@ function legal(){
    }
    const remain=window.scrollY,open=$('details.ref-index')?.open
    localize(next)
-   try{history.replaceState(null,'',withLocale(hash))}catch{}
+   route=withLocale(hash)
+   if(!record(false))try{history.replaceState(null,'',route)}catch{}
    apply(false,hash)
    requestAnimationFrame(()=>{
     const sc=$('.page-text')
@@ -826,22 +873,25 @@ function legal(){
     }else a.removeAttribute('aria-current')
    })
  }
- function apply(focus=false,route=location.hash){
+ function listenOn(){
+   if(slot){slot.destroy();slot=null}
+   if(!$('#spoken'))return
+   slot=window.startAnalysis($('#spoken'))
+   let t=$('#spoken .wpl-go span');if(t)t.textContent=u.read
+ }
+ function apply(focus=false,to=route){
    if($('#citation')?.open)$('#citation').close()
    if(modal.open)modal.close()
    if(slot){slot.destroy();slot=null}
-   
 
-   state=decode(route)
+
+   state=decode(to)
    document.title=d.labels[state.i]+' · '+d.title+' — ONDURU'
    $('#read').innerHTML=render()
    $('#further').innerHTML=(state.i===8||state.i===9)?d.more:''
    root.dataset.guides=guide?'on':'off'
    readImgs()
-   if($('#spoken')){
-     slot=window.startAnalysis($('#spoken'))
-     let t=$('#spoken .wpl-go span');if(t)t.textContent=u.read
-   }
+   listenOn()
    updateLinks()
    if(focus){window.scrollTo(0,0);$('#main').focus({preventScroll:true})}
    requestAnimationFrame(()=>{
@@ -855,16 +905,19 @@ function legal(){
  }
  function move(h){
    h=withLocale(h)
-   if(h===location.hash){apply(true);return}
+   if(h===route){apply(true);return}
+   route=h
+   if(record(true)){apply(true);return}
    location.hash=h
  }
  function pageTurn(k,n){
    if(!R.keys[state.j][k].some(it=>it.n===n))return
    state[k]=n
-   try{history.replaceState(null,'',withLocale(here()))}catch{}
+   route=withLocale(here())
+   if(!record(false))try{history.replaceState(null,'',route)}catch{}
    let b=$('#book-'+k)
    if(b)b.outerHTML=panel(k)
-   if(pane==="a"&&$("#reading"))$("#reading").outerHTML=reading(k)
+   if(pane==="a"&&$("#reading")){$("#reading").outerHTML=reading(k);listenOn()}
    const refEl=$('#cross-page')
    if(refEl)refEl.outerHTML=pageIndex()
    readImgs()
@@ -881,9 +934,9 @@ function legal(){
  function fillZoom(){
    const k=activeZoom
    let t=docName(k)+' · '+page(state[k])
-   modal.innerHTML=`<div class="zoomnav"><strong id="ztitle">${t}</strong>${controls(k,true)}${k==="o"&&C.perView[k+state[k]]?activation("per-page",k+state[k],info().cl):""}<div class="tools">${btn('less',u.smaller,ico('minus'),'class="zoomb"')}<span id="scale" aria-live="polite"></span>${btn('more',u.larger,ico('plus'),'class="zoomb"')}${btn('width',u.normal,u.normal)}${btn('close',u.close,u.close+' &nbsp; ×','class="close"')}</div></div><div class="zoomscroll" tabindex="0"><figure>${sheet(k,true)}</figure></div>`
+   modal.innerHTML=`<div class="zoomnav"><strong id="ztitle" tabindex="-1">${t}</strong>${controls(k,true)}${k==="o"&&C.perView[k+state[k]]?activation("per-page",k+state[k],info().cl):""}<div class="tools">${btn('less',u.smaller,ico('minus'),'class="zoomb"')}<span id="scale" aria-live="polite"></span>${btn('more',u.larger,ico('plus'),'class="zoomb"')}${btn('width',u.normal,u.normal)}${btn('close',u.close,closeMark,'class="close x-close"')}</div></div><div class="zoomscroll" tabindex="0"><figure>${sheet(k,true)}</figure></div>`
    readImgs();resize()
-   $('.viewer .close').focus({preventScroll:true})
+   $('#ztitle').focus({preventScroll:true})
  }
  function step(k,by){
   const arr=R.keys[state.j][k],pos=arr.findIndex(q=>q.n===state[k])
@@ -907,7 +960,8 @@ function legal(){
    const languageSwitch=e.target.closest('.lng3 [hreflang]')
    if(languageSwitch){e.preventDefault();const href=languageSwitch.getAttribute("href").split("#")[0];location.assign(href+here());return}
    const a=e.target.closest('a[href^="#"]')
-   if(a&&a.hash!=='#main'){
+   if(a&&a.hash==='#main'){e.preventDefault();$('#main').focus();return}
+   if(a){
      e.preventDefault()
      const h=a.getAttribute('href')
      if(/^#n[1-8]$/.test(h)){back=here();move('#s9/'+h.slice(1));return}
@@ -954,8 +1008,30 @@ function legal(){
    }
  })
  window.addEventListener('resize',()=>{if(modal.open)resize()})
- window.addEventListener('hashchange',()=>apply(true))
+ window.addEventListener('hashchange',()=>{
+   if(masked&&!location.hash)return
+   route=location.hash
+   apply(true)
+   if(masked)record(false)
+ })
+ window.addEventListener('popstate',e=>{
+   const at=e.state&&e.state.onduruPath
+   if(typeof at!=='string')return
+   const cut=at.indexOf('#')
+   if((cut<0?at:at.slice(0,cut))!==PATH)return
+   route=cut<0?'':at.slice(cut)
+   window.ONDURU_AT=at
+   apply(true)
+ })
+ window.addEventListener('pageshow',e=>{if(e.persisted&&masked)record(false)})
+ document.addEventListener('click',e=>{
+   if(!masked||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+   const a=e.target.closest?.('a[href]')
+   if(a&&a.target!=='_blank'&&a.origin===location.origin&&a.pathname==='/'&&!a.hash)try{history.replaceState({onduruPath:PATH+route},'',PATH+route)}catch{}
+ },true)
+ try{history.scrollRestoration='manual'}catch{}
  apply()
+ record(false)
 
 })();
 

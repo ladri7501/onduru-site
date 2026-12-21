@@ -1097,3 +1097,21 @@ body:has(.citation[open]){overflow:hidden}
 .ai100 .public-pair .ctrl{max-width:100%}
 .ai100 .public-pair .ctrl select{max-width:6.75rem}
 @media(max-width:52em){.ai100 .public-pair{display:block;--rail:4px}.ai100 .public-pair .original{max-width:36rem;margin:0 auto 1.6rem}.ai100 .public-pair .clause{margin-top:1em}.ai100 .public-pair .ctrl select{max-width:5em}}
+
+/* ── 2026-12-22 고침(On): 글줄 길이 · 닫기 단추 · 듣기 단추 ── */
+/* 글줄 길이: 백서처럼 본문 칸의 폭을 따른다 — 창을 넓히면 줄이 길어지고, 좁히면 다시 접힌다 */
+.ai100{--measure:none}
+.ai100 .essay .experience,.ai100 .finding p{max-width:none}
+/* 인용 창 · 확대 창의 닫기: 글자 없이 × 하나. 창이 열릴 때 초점은 제목에 둔다(단추에 테두리가 생기지 않게) */
+.citation .note-head .x-close,.viewer .x-close{flex:none;display:inline-grid;place-items:center;width:var(--tap);min-width:var(--tap);height:var(--tap);min-height:var(--tap);padding:0;border:0;border-radius:50%;background:none;color:var(--ink-dim);cursor:pointer}
+.citation .note-head .x-close{margin-inline-end:calc(var(--tap) * -.28)}
+.x-close svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.x-close:hover{color:var(--ink-strong);background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.x-close:focus-visible{outline:2px solid var(--signal);outline-offset:-4px;border-radius:50%;color:var(--ink-strong)}
+.citation .note-head h3:focus,.viewer #ztitle:focus{outline:none}
+/* 듣기 단추: 출처 절(9)은 머리말 · 맺음말과 같은 자리(제목 바로 아래) */
+.ai100 .prose>.wpl-cover{margin:0 0 var(--sp-5)}
+.ai100 .prose>.wpl-cover button{min-height:var(--tap);font:500 var(--fs-small)/1.5 var(--font-label);letter-spacing:normal}
+.ai100 .prose>.wpl-cover .wpl-hint{margin-top:.6em;line-height:1.6}
+/* 원문 텍스트를 읽는 동안: 따로 구르는 칸 안에서는 왼쪽 띠가 잘리므로 바탕만 칠한다 */
+.ai100 .edition-grid .page-text .wpl-on{box-shadow:none}
