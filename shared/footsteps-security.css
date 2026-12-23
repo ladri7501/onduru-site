@@ -1,0 +1,160 @@
+/* 발자취 「ONDURU 백서로 다자간 에이전트 시대의 보안 위협에 대한 고민」 · 한 · 영 · 서 · 2026-12-24
+ * footsteps-research.css 위에 얹는다. 색 · 글꼴 · 간격은 onduru.css 의 토큰만 쓴다(밤 · 새벽 · 종이 세 바탕에서 그대로 바뀐다).
+ * 절의 이름은 a1~a14 다. #s4 · #s7 은 연구 글의 표 너비가 정해져 있어 쓰지 않는다. */
+
+.security { --measure: none; }      /* 글줄이 창 폭을 따른다(On 2026-12-22, AI100 글과 같게) */
+.security .prose h4, .security .prose h3.se-h { font: 600 var(--fs-body)/1.6 var(--font-read); letter-spacing: 0; color: var(--ink-strong); margin: 0; max-width: none; text-wrap: pretty; }
+.security .prose .se-lead { color: var(--ink-dim); font: var(--fs-small)/1.75 var(--font-label); }
+.security .se-nb { white-space: nowrap; }
+.security .se-fn { font: 600 .68em/1 var(--font-label); vertical-align: .48em; margin-left: .12em; }
+.security .se-fn a { color: var(--signal); text-decoration: none; padding: .2em .1em; }
+.security .se-fn a:hover { text-decoration: underline; }
+.security .prose .se-small { font: var(--fs-small)/1.75 var(--font-label); color: var(--ink-dim); }
+
+/* 낱말 */
+.security .se-words { margin: var(--sp-4) 0 0; border-block: 1px solid var(--line); }
+.security .se-words summary { cursor: pointer; width: fit-content; padding: .75em 0; font: var(--fs-small)/1.6 var(--font-label); color: var(--signal); }
+.security .prose .se-words dl { margin: 0 0 var(--sp-4); font: var(--fs-small)/1.65 var(--font-label); }
+.security .se-words dl > div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 0 1.2em; padding: .3em 0; }
+.security .prose .se-words :is(dt, dd) { margin: 0; }
+@media (max-width: 37.49em) { .security .se-words dl > div { grid-template-columns: minmax(0, 1fr); padding: .45em 0; } }
+
+/* 판정 */
+.security .state { white-space: nowrap; }
+.security .se-ok { color: var(--on-signal); background: var(--signal); border-color: var(--signal); }
+.security .se-mid { color: var(--signal); border-color: var(--signal); }
+.security .se-none { border-style: dashed; color: var(--ink-strong); }
+.security .se-bad { color: var(--ink-strong); border: 2px solid var(--ink-strong); font-weight: 600; }
+.security .se-news { color: var(--ink-faint); border-color: var(--line-strong); }
+
+/* 셈 막대 */
+.security .se-bar { display: flex; gap: 3px; height: 2.9rem; margin: 0; }
+.security .se-bar span { flex: var(--n) 1 0; min-width: 1.6em; display: flex; align-items: center; justify-content: center; border: 1px solid var(--ink-faint); border-radius: 2px; font: 600 var(--fs-small)/1 var(--font-label); font-variant-numeric: tabular-nums; }
+.security .se-bar .se-ok, .security .se-bar .se-mid { border-color: var(--signal); }
+.security .se-bar .se-none { border-style: dashed; border-color: var(--ink-dim); }
+.security .se-bar .se-bad { border: 2px solid var(--ink-strong); }
+.security .se-bar .se-news { border-color: var(--line-strong); }
+.security .se-legend { list-style: none; display: flex; flex-wrap: wrap; gap: .5em 1.4em; margin: var(--sp-4) 0 0; padding: 0; font: var(--fs-small)/1.6 var(--font-label); }
+.security .prose .se-legend { padding: 0; margin: var(--sp-4) 0 0; }
+.security .prose .se-legend li { margin: 0; }
+.security .se-fig { margin: var(--sp-6) 0; container-type: inline-size; }
+.security .se-fig figcaption { margin-top: var(--sp-4); font: var(--fs-small)/1.65 var(--font-label); color: var(--ink-dim); text-wrap: pretty; }
+
+/* 먼저 할 일 */
+.security .se-first { margin: var(--sp-6) 0; padding: var(--sp-5); border: 1px solid var(--signal); border-radius: var(--radius); background: var(--bg-raised); }
+.security .prose .se-first h3 { margin: 0 0 var(--sp-3); font-size: var(--fs-lead); }
+.security .prose .se-first p { margin: 0; }
+
+/* 표 — 좁으면 줄마다 한 묶음으로 쌓는다 */
+.security .se-table { margin: var(--sp-5) 0; container-type: inline-size; }
+.security .prose .se-table table { margin: 0; }
+.security .prose .se-table th, .security .prose .se-table td { padding-right: 1.2em; hyphens: manual; }
+.security .prose .se-table tr > :last-child { padding-right: 0; }
+.security .prose .se-table thead th { padding-top: 0; border-top: 0; }
+.security .prose .se-table thead th:first-child { width: auto; }
+.security .prose .se-table tbody th { font-weight: 600; }
+.security .prose .se-table .se-sub { display: block; font-weight: 400; color: var(--ink-dim); }
+.security .prose .se-chain td { white-space: nowrap; }
+@container (max-width: 41.99rem) {
+  .security .se-stack :is(table, tbody, tr, th, td) { display: block; }
+  .security .prose .se-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .security .prose .se-stack tbody :is(th, td) { padding: 0; border: 0; }
+  .security .prose .se-stack tbody tr { padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+  .security .prose .se-stack tbody td { margin-top: .55em; }
+  .security .se-stack tbody td::before { content: attr(data-h); display: block; font-size: var(--fs-label); color: var(--ink-faint); }
+  .security .se-stack tbody td:empty { display: none; }
+  .security .se-two tbody td::before { content: none; }
+}
+
+/* 받은 말 */
+.security .prose .se-claims, .security .prose .se-adds, .security .prose .se-asks { list-style: none; margin: var(--sp-5) 0; padding: 0; border-bottom: 1px solid var(--line); }
+.security .prose .se-claims > li, .security .prose .se-adds > li, .security .prose .se-asks > li { margin: 0; padding: var(--sp-5) 0; border-top: 1px solid var(--line); }
+.security .prose .se-claims h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35em .75em; margin-bottom: var(--sp-3); }
+.security .prose .se-claims h4 .state { flex: none; font-weight: 600; }
+.security .se-claims h4 .said { flex: 1 1 16em; }
+.security .prose .se-claims p { margin: 0; }
+.security .prose .se-claims p + p { margin-top: var(--sp-3); }
+.security .se-k { font: 600 var(--fs-small)/1 var(--font-label); color: var(--ink-dim); margin-right: .55em; }
+.security .prose .se-fix { padding-left: var(--sp-4); border-left: 2px solid var(--signal); }
+.security .se-fix .se-k { color: var(--signal); }
+.security .prose .se-adds h3 .state { margin-left: .5em; font-weight: 400; }
+.security .prose .se-adds h3.se-h { margin-bottom: var(--sp-2); }
+.security .prose .se-adds p { margin: 0; }
+
+/* 물음 여섯 */
+.security .prose .se-asks h3.se-h { margin-bottom: var(--sp-3); }
+.security .prose .se-asks dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .35em 1.4em; font-size: var(--fs-small); line-height: 1.7; }
+.security .prose .se-asks dt { margin: 0; }
+.security .prose .se-asks dd { margin: 0; }
+@media (max-width: 37.49em) { .security .prose .se-asks dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .security .prose .se-asks dd { margin-bottom: .6em; } }
+
+/* 수칙 스물둘 */
+.security .se-rules { container-type: inline-size; margin: var(--sp-5) 0; }
+.security .prose .se-rules h4 { margin: var(--sp-5) 0 var(--sp-2); font: 600 var(--fs-small)/1.6 var(--font-label); color: var(--signal); }
+.security .prose .se-rules ul { list-style: none; margin: 0; padding: 0; }
+.security .prose .se-rules li { margin: 0; padding: .7em 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2em 1em; align-items: baseline; font-size: var(--fs-small); line-height: 1.65; }
+.security .se-rules .rule { color: var(--ink-strong); }
+.security .se-rules .state { justify-self: start; }
+.security .se-rules .why { grid-column: 1 / -1; color: var(--ink); }
+@container (min-width: 46rem) {
+  .security .prose .se-rules li { grid-template-columns: minmax(0, 19em) 3.6em minmax(0, 1fr); gap: 0 1.2em; }
+  .security .se-rules .why { grid-column: 3; }
+}
+
+/* 점검표 */
+.security .se-boxes { display: flex; flex-wrap: wrap; gap: .25em 1.1em; }
+.security .se-boxes label { display: inline-flex; align-items: center; gap: .45em; min-height: 2rem; white-space: nowrap; cursor: pointer; }
+.security .se-boxes input { width: 1.15em; height: 1.15em; margin: 0; accent-color: var(--signal); }
+@media (hover: none) { .security .se-boxes label { min-height: var(--tap); } }
+
+/* 자료가 나가는 세 길 */
+.security .prose .se-ways { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-5); font: var(--fs-small)/1.5 var(--font-label); }
+.security .prose .se-ways li { margin: 0; }
+.security .prose .se-ways .way-h { margin: 0 0 var(--sp-2); font-weight: 600; color: var(--ink-strong); }
+.security .prose .se-ways .way-n { margin: var(--sp-2) 0 0; color: var(--ink-dim); }
+.security .se-way { display: flex; align-items: center; }
+.security .se-way .node { flex: 0 1 11em; min-width: min-content; overflow-wrap: normal; text-align: center; padding: .55em .6em; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg-raised); color: var(--ink-strong); }
+.security .se-way .node.is-gate { border: 2px solid var(--signal); }
+.security .se-way .arr { flex: 1 1 1.6em; min-width: 1.3em; height: 0; border-top: 2px solid var(--signal); position: relative; margin: 0 .45em 0 .2em; }
+.security .se-way .arr::after { content: ""; position: absolute; right: -.45em; top: calc(-.34em - 1px); border: solid transparent; border-width: .34em 0 .34em .5em; border-left-color: var(--signal); }
+.security .se-ways .is-open .arr { border-top: 2px dashed var(--ink-faint); }
+.security .se-ways .is-open .arr::after { border-left-color: var(--ink-faint); }
+
+/* 여섯 걸음 */
+.security .se-steps { max-width: 44rem; margin: 0 auto; }
+.security .se-steps .node, .security .se-steps > .node:first-child, .security .se-steps > .node:last-child { color: var(--ink-strong); border-color: var(--line-strong); }
+.security .se-steps .node b { font-weight: 600; color: var(--signal); margin-right: .45em; }
+.security .se-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+.security .se-pair .node { width: 100%; display: grid; align-content: center; }
+.security .se-pair .node b { display: block; margin: 0; }
+.security .se-join { position: relative; height: 2.6em; background: linear-gradient(var(--ink-faint), var(--ink-faint)) center 1.15em/1px 1.45em no-repeat; }
+.security .se-join::before { content: ""; position: absolute; left: 25%; width: 50%; top: 0; height: 1.15em; border: solid var(--ink-faint); border-width: 0 1px 1px; }
+.security .se-join::after { content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); border-top: .36em solid var(--ink-faint); border-inline: .24em solid transparent; }
+
+/* 참고자료 · 증빙 */
+.security .prose .se-refs { margin: var(--sp-3) 0 var(--sp-5); padding-left: 1.9em; font: var(--fs-small)/1.7 var(--font-label); }
+.security .prose .se-refs li { margin: 0 0 .7em; }
+.security .prose .se-refs li::marker { color: var(--ink-dim); font-size: 1em; font-variant-numeric: tabular-nums; }
+.security .se-refs a { overflow-wrap: anywhere; }
+.security .se-refs li:target { outline: 1px solid var(--signal); outline-offset: .35em; }
+.security .prose .se-proof { margin: var(--sp-4) 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .3em 1.4em; font: var(--fs-small)/1.7 var(--font-label); }
+.security .prose .se-proof :is(dt, dd) { margin: 0; }
+
+/* 고민의 흔적 */
+.security .prose .se-left { margin: var(--sp-4) 0 var(--sp-5); padding-left: 1.6em; }
+.security .prose .se-left li { margin: 0 0 .55em; }
+.security .prose .se-left li::marker { color: var(--signal); font-variant-numeric: tabular-nums; }
+.security .prose .se-end { padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+
+/* 영어와 스페인어는 낱말이 길다 */
+html:not([lang="ko"]) .security .se-words dl > div { grid-template-columns: 13em minmax(0, 1fr); }
+@media (max-width: 37.49em) { html:not([lang="ko"]) .security .se-words dl > div { grid-template-columns: minmax(0, 1fr); } }
+@container (min-width: 46rem) { html:not([lang="ko"]) .security .prose .se-rules li { grid-template-columns: minmax(0, 19em) 5.6em minmax(0, 1fr); } }
+
+@media (forced-colors: active) { .security .se-ok { background: Highlight; color: HighlightText; } }
+@media print {
+  .security .se-words:not([open]) { display: none; }
+  .security .se-ok, .security .se-bar .se-ok { background: none; color: var(--ink-strong); border: 3px double var(--ink-strong); font-weight: 700; }
+  .security :is(h3, h4), .security .way-h { break-after: avoid; }
+  .security .se-claims > li, .security .se-adds > li, .security .se-asks > li, .security .se-table tr, .security .se-rules li, .security .se-ways li, .security .se-steps { break-inside: avoid; }
+}
