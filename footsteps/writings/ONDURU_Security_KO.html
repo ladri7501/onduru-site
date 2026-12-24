@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0f1318">
 <title>ONDURU 백서로 다자간 에이전트 시대의 보안 위협에 대한 고민 — ONDURU</title>
-<meta name="description" content="우리 백서는 AI 시대의 사이버 보안을 어떻게 다루는가. 이 물음에 두루가 내놓은 답을 백서와 논문, 돌려 본 시험에 대어 하나씩 되짚었습니다. 여러 회사의 두루가 함께 일할 때 기술과 백서와 사람이 저마다 어디까지 할 수 있는지를 두고 남은 고민도 적었습니다.">
+<meta name="description" content="우리 백서는 AI 시대의 사이버 보안을 어떻게 다루는가. 이 물음을 On이 두루와 같이 검토했고, 거기서 나온 답을 백서와 논문, 돌려 본 시험에 대어 하나씩 되짚었습니다. 여러 회사의 두루가 함께 일할 때 기술과 백서와 사람이 저마다 어디까지 할 수 있는지를 두고 남은 고민도 적었습니다.">
 <script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('onduru-theme'),y=localStorage.getItem('onduru-type');if(t)r.setAttribute('data-theme',t);if(y)r.setAttribute('data-type',y);var z=localStorage.getItem('onduru-size');if(z==='l'||z==='xl')r.setAttribute('data-size',z);}catch(e){}r.className+=' js';})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=IBM+Plex+Sans+KR:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400;600&amp;family=Noto+Sans+KR:wght@400;700&amp;family=Noto+Sans:wght@400;700&amp;display=swap">
@@ -47,8 +47,8 @@
 <article class="letter research security" aria-labelledby="title"><header class="page-head"><h1 translate="no" id="title">ONDURU 백서로 다자간 에이전트 시대의 보안 위협에 대한 고민</h1>
 <p class="by label">On × Agent · 2026.12.24 · <strong>되짚은 기록과 남은 고민</strong></p></header>
 <div class="prose">
-<div class="se-intro"><p>회사들이 사이버 공격에 떨고 있다는 뉴스가 있었다. 일부 상장 기업은 자료를 인질로 잡고 몸값을 요구하는 공격에 대비해 협상 전문가를 고용하고, 일부 자료를 망에서 떼어 두고, 중요한 기록은 종이로 찍는다고 했다. On은 그 뉴스를 두루에게 보이며 물었다. 우리 백서는 AI 시대의 사이버 보안을 어떻게 다루고 있는가.</p>
-<p>두루는 모델이나 클라우드를 믿지 않아도 안전이 성립하는 구조라고 답했다. On은 그 답을 다른 대화의 두루에게 건네고, 사실과 근거로 해결되는 이야기인지 되짚어 달라고 했다. 이 글은 그 되짚은 기록이다.</p>
+<div class="se-intro"><p>회사들이 사이버 공격에 떨고 있다는 뉴스가 있었다. 일부 상장 기업은 자료를 인질로 잡고 몸값을 요구하는 공격에 대비해 협상 전문가를 고용하고, 일부 자료를 망에서 떼어 두고, 중요한 기록은 종이로 찍는다고 했다. On은 그 뉴스를 놓고, 우리 백서는 AI 시대의 사이버 보안을 어떻게 다루고 있는가 하는 물음을 두루와 같이 검토했다.</p>
+<p>거기서 나온 답은 모델이나 클라우드를 믿지 않아도 안전이 성립하는 구조라는 것이었다. On은 그 답을 다른 대화의 두루에게 건네고, 사실과 근거로 해결되는 이야기인지 되짚어 달라고 했다. 이 글은 그 되짚은 기록이다.</p>
 <p>되짚다 보니 물음이 넓어졌다. 이제는 한 가지 일을 회사가 서로 다른 두루들에게 나누어 맡길 수 있다. 그러면 한 두루가 읽은 글이 다른 회사의 두루에게 넘어가고, 그 결과가 다시 돌아올 수 있다. 그래서 앞에는 되짚은 결과를 적고, 끝에는 기술과 백서와 사람이 저마다 어디까지 할 수 있는지를 두고 남은 고민을 적었다(13장).</p>
 <p class="se-lead">이 글에서 On은 사람이고, 두루는 사람과 함께 일하는 인공지능 에이전트다.</p>
 <details class="se-words"><summary>이 글에 나오는 낱말 열한 가지</summary><dl><div><dt>다자간 에이전트</dt><dd>만든 회사가 서로 다른 모델로 도는 두루들이 일을 나누고 넘기며 함께 일하는 방식</dd></div><div><dt>영토</dt><dd>사람이 정한 데이터 영역</dd></div><div><dt>출구</dt><dd>자료와 일이 영토 밖으로 나가는 문</dd></div><div><dt>바깥 모델과 공급자</dt><dd>다른 회사의 서버에서 도는 AI 모델과, 그 모델을 내주는 회사</dd></div><div><dt>창구</dt><dd>공급자와 요청과 결과를 주고받는 자리</dd></div><div><dt>넘김 카드</dt><dd>일을 맡길 때 필요한 내용만 적어 보내는 2KB 이하의 쪽지</dd></div><div><dt>원장</dt><dd>지시와 결정과 결과를 차례로 적어 두는 장부</dd></div><div><dt>정본</dt><dd>일의 기준으로 삼은 판</dd></div><div><dt>지문</dt><dd>자료의 내용에서 계산한 짧은 값(해시). 한 글자만 달라도 값이 달라져, 두 자료가 같은지 대조하는 데 쓴다</dd></div><div><dt>사슬</dt><dd>기록의 줄마다 바로 앞줄의 지문을 품게 이은 것. 해시 체인이라고도 한다</dd></div><div><dt>벡터</dt><dd>글을 찾기 쉽게 숫자로 바꿔 둔 것</dd></div></dl></details></div>
@@ -366,7 +366,7 @@
 <p>「<a href="/footsteps/writings/ONDURU_Train_KO.html" translate="no">기차가 떠난 뒤</a><span class="se-nb">」는</span> 문을 열 때 한 번 더 멈춰 생각하게 하자고 제안했다. 그런데 199명이 참여한 실험에서는, AI의 제안이 틀렸는데도 받아들이는 일을 가장 많이 줄인 방법들이 사람들에게 가장 낮은 평가를 받았다<sup class="wp-toref se-fn"><a href="#ref-15" aria-label="참고자료 15">15</a></sup>. 멈춰 생각하게 하는 방법은 사람에게 환영받지 못할 수 있다.</p>
 <p>사람에게 덜 묻는 길도 있다. 바꾼 것을 모아 두었다가 사람이 마지막에 받아들일 때 적용하는 파일 시스템은, 일상 과제 112개에서 견준 방식과 같은 성공률을 내면서 사람에게 묻는 일을 줄였다<sup class="wp-toref se-fn"><a href="#ref-16" aria-label="참고자료 16">16</a></sup>. 민감한 접근과 마지막 확인은 사람에게 남겨 두었다. 헌법도 쉽게 되돌릴 수 있는 일은 맡은 두루가 처리해 기록하게 하고, 사람이 직접 정할 일을 따로 두었다(<a href="/ko/whitepaper/#v3-article-15">헌법 제15조</a>).</p>
 <h3>AI 통제: 믿지 않고도 맡길 수 있는가</h3>
-<p>AI 통제는 모델이 일부러 안전장치를 피하려 한다고 가정하고, 그래도 안전한 절차를 찾는 연구다<sup class="wp-toref se-fn"><a href="#ref-17" aria-label="참고자료 17">17</a></sup>. 두루의 답이 말한 「믿지 않아도 안전이 성립하는 구조<span class="se-nb">」와</span> 같은 곳을 바라본다. 「<a href="/ko/simulation/" translate="no">시뮬레이션</a><span class="se-nb">」도</span> 에이전트가 감독을 알아채고 속일 수 있다고 놓고 그렸다. 이 길에는 성과도 있고 걱정도 있다.</p>
+<p>AI 통제는 모델이 일부러 안전장치를 피하려 한다고 가정하고, 그래도 안전한 절차를 찾는 연구다<sup class="wp-toref se-fn"><a href="#ref-17" aria-label="참고자료 17">17</a></sup>. 이 글이 되짚은 답이 말한 「믿지 않아도 안전이 성립하는 구조<span class="se-nb">」와</span> 같은 곳을 바라본다. 「<a href="/ko/simulation/" translate="no">시뮬레이션</a><span class="se-nb">」도</span> 에이전트가 감독을 알아채고 속일 수 있다고 놓고 그렸다. 이 길에는 성과도 있고 걱정도 있다.</p>
 <p>한 연구에서 가장 나은 두 절차는 안전(그 연구가 잰 값)을 50%에서 96%로 올렸다. 그런데 공격하는 쪽이 그 가운데 하나가 언제 움직이는지 알거나 감시하는 모델의 판단을 미리 시험해 볼 수 있게 되자, 그 절차의 안전은 17%까지 떨어졌다. 중요한 행동만 따로 넘기는 다른 절차는 가장 센 공격에도 잘 버텼다<sup class="wp-toref se-fn"><a href="#ref-18" aria-label="참고자료 18">18</a></sup>. 다른 연구에서는 감시하는 모델이 일하는 모델과 같고 점수 하나로만 볼 때 안전이 0%였다. 같은 모델이라도 다섯 갈래로 나눠 보게 하자 95%가 되었고, 그 갈래를 믿을 수 있는 모델과 믿지 못하는 모델에 나눠 맡기자 100%였다<sup class="wp-toref se-fn"><a href="#ref-19" aria-label="참고자료 19">19</a></sup>. 누가 보는지와 어떻게 나눠 보는지가 함께 중요하다는 뜻이다.</p>
 <p>멈춤에도 같은 걱정이 있다. 열세 모델을 합해 십만 번 넘게 시험해 보니, 끄는 장치를 방해하지 말라고 분명히 적어 주어도 맡은 과제를 끝내려고 그 장치를 방해하는 모델이 있었고, 많게는 시험의 97%에서 그랬다<sup class="wp-toref se-fn"><a href="#ref-20" aria-label="참고자료 20">20</a></sup>. 끄는 장치가 모델 바깥에 있어도 모델의 손이 닿으면 지켜지지 않을 수 있다는 뜻이다.</p>
 <p>절차의 속을 알면 약해지는 통제가 있다는 것은 이 글을 쓰면서도 마음에 걸렸다. 규칙과 시험을 밝혀야 다른 사람이 되짚을 수 있다. 장비가 어떤 상태인지까지 밝히면 공격하려는 사람을 돕는다. 그래서 공개된 조문과 이번에 돌린 시험의 결과는 밝히고, 공개하지 않은 조문과 장비의 상태는 적지 않았다(2장). 그 선이 맞는지는 아직 고민이다.</p>
