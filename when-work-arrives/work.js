@@ -28,6 +28,24 @@
   }
   let locale = firstLocale();
   const stage = $('#main'), transport = $('#transport'), worksBtn = $('#works'), worksList = $('#works-list');
+  const gallery = window.OnduruPlates && $('#connected-plates');
+  // 새 전시를 먼저 세워 본다. 서지 못하면 목록에 넣지 않고 기존 작품으로 연다. 첫 화면이 비지 않게 하려는 것이다.
+  let plates = null;
+  if (gallery) {
+    try { plates = window.OnduruPlates.mount(gallery, {locale, onState: sync}); }
+    catch (error) { gallery.hidden = true; console.error(error); }
+  }
+  if (plates) {
+    const entry = d.createElement('li'), link = d.createElement('a');
+    link.href = '/';
+    link.dataset.work = 'plates';
+    entry.append(link);
+    worksList.prepend(entry);
+    worksList.querySelector('[data-work="now"]').href = '/?work=when-work-arrives';
+    words.ko.list.unshift('한 사람의 말이 닿는 곳');
+    words.en.list.unshift('How far one person’s words reach');
+    words.es.list.unshift('Donde llega la voz de una persona');
+  }
   const workLinks = [...worksList.querySelectorAll('a')];
   let current = 'now', frame = null;
   // The frame and the work follow the time of day like every other page (night · dawn · paper; no
@@ -67,9 +85,18 @@
   new MutationObserver(retone).observe(root, {attributes: true, attributeFilter: ['data-theme']});
   d.addEventListener('onduru:sky', retone);
 
+  function dropPlates(error) {
+    console.error(error);
+    try { plates.hide(); } catch {}
+    plates = null; gallery.hidden = true;
+    const i = workLinks.findIndex(a => a.dataset.work === 'plates');
+    if (i < 0) return;
+    workLinks[i].closest('li').remove(); workLinks.splice(i, 1);
+    for (const code of languages) words[code].list.splice(i, 1);
+  }
   function sync() {
-    const copy = words[locale], playing = work.isPlaying(), label = playing ? copy.pause : copy.play;
-    transport.hidden = current !== 'now';
+    const copy = words[locale], playing = current === 'plates' ? plates.isPlaying() : work.isPlaying(), label = playing ? copy.pause : copy.play;
+    transport.hidden = current !== 'now' && current !== 'plates';
     transport.setAttribute('aria-pressed', String(playing));
     transport.setAttribute('aria-label', label); transport.title = label;
   }
@@ -97,6 +124,7 @@
     workLinks.forEach((a, i) => { a.textContent = copy.list[i]; });
     if (frame) frame.title = copy.list[index];
     work.setLocale(locale);
+    if (plates) plates.setLocale(locale);
     frameLocale();
     retone();
     sync();
@@ -116,13 +144,17 @@
   }
   worksBtn.addEventListener('click', event => { openList(!isOpen()); if (event.detail) worksBtn.blur(); });
 
-  // Choosing a work: the present one is drawn here; an earlier one opens in the same frame.
+  // The two local works share the stage and transport. Archived works use a frame.
   function open(name) {
     if (!workLinks.some(a => a.dataset.work === name)) return false;
     current = name;
     workLinks.forEach(a => { if (a.dataset.work === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (frame) { frame.remove(); frame = null; }
-    if (name === 'now') work.play(locale);
+    if (name !== 'plates' && plates) plates.hide();
+    if (name === 'plates' && plates) {
+      work.hide();
+      try { plates.play(locale); } catch (error) { dropPlates(error); return open('now'); }
+    } else if (name === 'now') work.play(locale);
     else {
       work.hide();
       frame = d.createElement('iframe');
@@ -143,7 +175,7 @@
   // A link inside an earlier work to another of the works opens it here too (see the works' own pages).
   window.OnduruWorks = {go: path => open((path || '').replace(/^\/|\/$/g, '') || 'now')};
 
-  function toggle() { if (current === 'now' && work.isOpen()) { work.setPaused(work.isPlaying()); sync(); } }
+  function toggle() { if (current === 'plates') { plates.setPaused(plates.isPlaying()); return; } if (current === 'now' && work.isOpen()) { work.setPaused(work.isPlaying()); sync(); } }
   // A pointer press leaves no focus ring behind on the button; the keyboard keeps it.
   transport.addEventListener('click', event => { toggle(); if (event.detail) transport.blur(); });
   // Hands on the work (On, 2026-11-27): a swipe up is the next page and a swipe down the one
@@ -239,6 +271,6 @@
     else if (event.key === ' ' && !(event.target.closest && event.target.closest('button,a,summary'))) { event.preventDefault(); toggle(); }
   });
 
-  localize();
-  work.play(locale);
+  if (plates) open(new URLSearchParams(location.search).get('work') === 'when-work-arrives' ? 'now' : 'plates');
+  else { localize(); work.play(locale); }
 })();

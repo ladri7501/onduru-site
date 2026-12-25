@@ -74,6 +74,7 @@ html body .site-foot .works-list a:hover, html body .site-foot .works-list a:foc
 .stage .archive { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; border: 0; display: block; background: var(--bg); }
 /* 작품 자리 안은 작품의 밤빛 그대로(글자 그림자도), 종이 때에는 통째로 뒤집는다 */
 .stage #prologue { --bg: var(--edge); background: var(--edge); color-scheme: dark; }
+/* 새 전시(#connected-plates)는 뒤집지 않는다. 종이의 색으로 직접 그려 위 · 본문 · 아래가 한 바탕이 된다(spatial-journey.js). */
 html[data-theme="paper"] .stage #prologue { filter: invert(1) hue-rotate(180deg); }
 .stage .tone { position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; background: transparent; }
 html[data-theme="paper"] .stage .tone { mix-blend-mode: multiply; }
