@@ -2,7 +2,7 @@
 <html lang="ko" data-variant="base" data-page="home" data-theme="night" data-type="myeongjo">
 <head>
 <meta charset="utf-8">
-<script>(function(){try{var s=history.state,n=performance.getEntriesByType?performance.getEntriesByType('navigation')[0]:null,t=n?n.type:'';if(s&&s.onduruPath&&s.onduruPath.charAt(0)==='/'&&s.onduruPath!=='/'&&(t==='reload'||t==='back_forward'))location.replace(s.onduruPath);}catch(e){}})();</script>
+<script>(function(){try{var s=history.state,n=performance.getEntriesByType?performance.getEntriesByType('navigation')[0]:null,t=n?n.type:'';if(s&&s.onduruPath&&s.onduruPath.charAt(0)==='/'&&s.onduruPath!=='/'&&(t==='reload'||t==='back_forward')){if(t==='back_forward')try{sessionStorage.setItem('onduru-back',Date.now()+' '+s.onduruPath);}catch(e){}location.replace(s.onduruPath);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0f1318">

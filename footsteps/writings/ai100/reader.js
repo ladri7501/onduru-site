@@ -1,7 +1,18 @@
 
 (function () {
   'use strict';
-  var d = document, root = d.documentElement, inst = null;
+  var d = document, root = d.documentElement, inst = null, frame = null;
+  /* 사파리 엔진은 되살아난 쪽의 목소리를 깨우지 못한다 — 말하라고 해도 시작도 끝도 오지 않고, 멈췄다가 다시 시켜도 같다
+     (2026-12-25 확인. 알림을 가장 나중에 만든 speechSynthesis 에만 보내는 것으로 보인다). 보이지 않는 틀을 새로 하나 두면 그 목소리는 제대로 읽는다.
+     되살아날 때마다 새 틀로 바꾼다. 듣기가 없는 보기에서 되살아난 때도 해 둔다 */
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted || !/Apple/.test(navigator.vendor || '')) return;
+    try {
+      var f = d.createElement('iframe'); f.hidden = true; f.setAttribute('aria-hidden', 'true'); d.body.appendChild(f);
+      if (!f.contentWindow.speechSynthesis || !f.contentWindow.SpeechSynthesisUtterance) { f.remove(); return; }
+      if (frame) frame.remove(); frame = f;
+    } catch (x) {}
+  });
   function pickMain() {      
     var ms = d.querySelectorAll('main'), i;
     for (i = 0; i < ms.length; i++) if (getComputedStyle(ms[i]).display !== 'none') return ms[i];
@@ -36,7 +47,7 @@
           part: 'Las partes escritas en {x} se leen con la voz en línea del navegador porque este dispositivo no tiene voz para ellas, y ese texto se envía al servicio que ofrece la voz.', and: ' y ', names: { ko: 'coreano', en: 'inglés' } }
   }[L] || null;
   if (!T) return null;
-  var synth = window.speechSynthesis, Utter = window.SpeechSynthesisUtterance;
+  var from_ = (frame && frame.contentWindow) || window, synth = from_.speechSynthesis, Utter = from_.SpeechSynthesisUtterance;
 
   var ICON = {
     spk: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z"/><path d="M13.2 7.2a4 4 0 0 1 0 5.6M15.4 5a7 7 0 0 1 0 10"/></svg>',
@@ -262,14 +273,16 @@
   bar.setAttribute('aria-label', T.listen);
   [['.wpl-prev', T.prev], ['.wpl-next', T.next], ['.wpl-rate', T.rate], ['.wpl-x', T.close]].forEach(function (p) { var b = dock.querySelector(p[0]); b.setAttribute('aria-label', p[1]); b.title = p[1]; });
 
-  var RATES = [1, 1.25, 1.5, 0.8], st = { i: 0, c: 0, open: false, playing: false, follow: true, hand: -1e9, tok: 0, r: 0 };
+  var RATES = [1, 1.25, 1.5, 0.8], st = { i: 0, c: 0, open: false, playing: false, follow: true, hand: -1e9, tok: 0, r: 0, auto: false, cut: 0, ok: false, stop: -1e9, due: 0 };
+  var APPLE = /Apple/.test(navigator.vendor || '');      /* 사파리 엔진(아이폰의 모든 브라우저를 포함) */
   try { var sr = parseFloat(localStorage.getItem('onduru-wpl-rate')); if (RATES.indexOf(sr) >= 0) st.r = RATES.indexOf(sr); } catch (e) {}
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function paintRate() { bRate.textContent = RATES[st.r] + '×'; bRate.setAttribute('aria-label', T.rate + ' ' + RATES[st.r] + '×'); }
   function paintPlay() {
-    bPlay.innerHTML = st.playing ? ICON.pause : ICON.play;
-    var v = st.playing ? T.pause : T.resume; bPlay.setAttribute('aria-label', v); bPlay.title = v;
+    var on_ = st.playing && !st.auto;      /* 돌아와 저절로 잇는 때는 소리가 나기 시작해야 「일시정지」로 바꾼다 */
+    bPlay.innerHTML = on_ ? ICON.pause : ICON.play;
+    var v = on_ ? T.pause : T.resume; bPlay.setAttribute('aria-label', v); bPlay.title = v;
   }
   paintRate(); paintPlay();
 
@@ -337,13 +350,23 @@
 
   function speak() {
     var tok = ++st.tok, p = partsOf(st.i);
-    if (synth.speaking || synth.pending) synth.cancel();
+    if (synth.speaking || synth.pending) halt();
     if (!p.length) { advance(tok); return; }
     var u = new Utter(p[st.c]);
     var lg = blocks[st.i].lang || L; u.lang = TAGS[lg] || TAGS[L]; if (voices[lg]) u.voice = voices[lg]; u.rate = RATES[st.r];
-    u.onstart = function () { u.started = true; };
-    u.onend = function () { if (tok === st.tok && st.playing) advance(tok); };
-    u.onerror = function (e) { if (tok !== st.tok || !st.playing) return; if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; fail(); };
+    u.onstart = function () { u.started = st.ok = true; if (tok === st.tok && st.auto) { st.auto = false; paintPlay(); } };
+    var t0 = 0;
+    u.onend = function () {
+      if (tok !== st.tok || !st.playing) return;
+      if (!u.started && performance.now() - t0 < 120) { once(tok); return; }      /* 시작도 없이 바로 끝남: 건너뛰지 않고 그 문장을 다시 시킨다 */
+      st.cut = 0; advance(tok);
+    };
+    u.onerror = function (e) {
+      if (tok !== st.tok || !st.playing) return;
+      if (!e || (e.error !== 'interrupted' && e.error !== 'canceled')) { fail(); return; }
+      if (u.skip) { u.skip = false; return; }      /* 다시 시키려고 여기서 멈춘 것 */
+      once(tok);      /* 다른 쪽의 멈춤이 이 말을 끊었다 — 그 문장을 다시 읽는다 */
+    };
     st.u = u;      
     var rg = rangeOf(st.i, st.c); paintRange(rg);
     if (autoOK()) {
@@ -351,17 +374,30 @@
       var rr = rg && rg.getBoundingClientRect();
       if (sc && rr && rr.height && boxShown(sc)) { /* 칸째로 맞췄다 */ } else if (rr && rr.height) followRect(rr); else follow(blocks[st.i].el);
     }
-    try { synth.speak(u); } catch(e){fail();return}
-    watch(tok, u, 1100);
+    var say = function () { if (tok !== st.tok || !st.playing) return; t0 = performance.now(); try { synth.speak(u); } catch(e){fail();return} watch(tok, u, 1100); };
+    if (APPLE && performance.now() - st.stop < 250) setTimeout(say, 250); else say();      /* 사파리 엔진은 멈춘 바로 뒤에 시킨 말에 앞말의 「끝」을 붙인다(문장을 건너뜀) — 잠깐 쉬었다가 시킨다 */
   }
+  /* 말하고 있지 않은 쪽은 멈춤을 보내지 않는다 — 떠나는 쪽의 헛된 멈춤이 돌아온 쪽의 말을 끊지 않게 */
+  function halt(hard) { try { if (hard || synth.speaking || synth.pending) { st.stop = performance.now(); synth.cancel(); } } catch (e) {} }
   
+  /* 말하지 못한 문장은 잠깐 뒤에 다시 시킨다. 세 번 거듭 안 되면, 읽던 중에는 그 문장만 건너뛰고, 잇달아 안 되면(소리를 꺼 둔 탭처럼 말할 수 없는 곳) 멈추고 알린다
+     — 글이 몇 초 만에 끝까지 지나가지 않게 */
+  function once(tok) {
+    halt();
+    if (st.cut++ < 3) setTimeout(function () { if (tok === st.tok && st.playing) speak(); }, 250);
+    else if (st.ok) { st.ok = false; st.cut = 0; advance(tok); }
+    else fail();
+  }
   function watch(tok, u, ms) {
     setTimeout(function () {
       if (tok !== st.tok || !st.playing || u.started || synth.speaking) return;
-      if (!u.retried) { u.retried = true; try{synth.cancel(); synth.speak(u); watch(tok,u,3200)}catch(e){fail()} } else fail();
+      if (!u.retried) { u.retried = u.skip = true; try{halt(true); synth.speak(u); watch(tok,u,3200)}catch(e){fail()} } else fail();
     }, ms);
   }
-  function fail() { st.playing = false; ++st.tok; try { synth.cancel(); } catch (e) {} paintPlay(); now.textContent = T.fail; }
+  function fail() {
+    var soft = st.auto;      /* 저절로 이으려다 막힌 것(누르기 전에는 소리를 막는 브라우저)은 고장이 아니다 — 그 문장에 「이어 듣기」로 서 있는다 */
+    st.auto = false; st.playing = false; ++st.tok; halt(true); paintPlay(); if (!soft) now.textContent = T.fail;
+  }
   function advance(tok) {
     if (tok !== st.tok) return;
     if (st.c + 1 < partsOf(st.i).length) { st.c++; speak(); return; }
@@ -369,13 +405,13 @@
     st.playing = false; ++st.tok; paintPlay();      
   }
   function openBar() { st.open = true; bar.hidden = false; root.classList.add('wpl-open'); showFab(); measure(); }
-  function play(from) {
-    pickVoice();
-    openBar(); st.follow = true; st.hand = -1e9; st.playing = true; paintPlay();
+  function play(from, auto) {      /* auto: 돌아와 저절로 잇는 때 — 돌아온 화면을 4초는 그대로 둔다 */
+    calm(); pickVoice();
+    openBar(); st.follow = true; st.hand = auto ? performance.now() : -1e9; st.auto = !!auto; st.cut = 0; st.ok = false; st.playing = true; paintPlay();
     if (typeof from === 'number') go(from); else mark_(st.i);
     speak();
   }
-  function pause() { st.playing = false; ++st.tok; synth.cancel(); paintPlay(); }
+  function pause() { calm(); st.auto = false; st.playing = false; ++st.tok; halt(); paintPlay(); }
   function close() {
     pause(); st.open = false; bar.hidden = true; root.classList.remove('wpl-open');
     var old = d.querySelector('.wpl-on'); if (old) old.classList.remove('wpl-on'); paintRange(null);
@@ -393,7 +429,7 @@
   seeCover(); on(window, 'load', seeCover);
   cover.querySelector('.wpl-go').addEventListener('click', function () { play(0); });
   fab.addEventListener('click', function () { play(firstVisible()); });
-  bPlay.addEventListener('click', function () { if (st.playing) pause(); else play(); });
+  bPlay.addEventListener('click', function () { if (st.playing && !st.auto) pause(); else play(); });
   dock.querySelector('.wpl-prev').addEventListener('click', function () { var w = st.playing; st.hand = -1e9; go(st.c > 0 ? st.i : st.i - 1); if (w) speak(); });
   dock.querySelector('.wpl-next').addEventListener('click', function () { var w = st.playing; st.hand = -1e9; if (st.i + 1 < blocks.length) { go(st.i + 1); if (w) speak(); } });
   bRate.addEventListener('click', function () {
@@ -415,10 +451,60 @@
   var still = function () { if (st.playing) st.hand = performance.now(); };
   on(window, 'wheel', still, { passive: true }); on(window, 'touchmove', still, { passive: true });
   on(d, 'keydown', function (e) { if (e.key === 'Escape' && st.open) close(); });
-  on(window, 'pagehide', function () { st.playing = false; ++st.tok; try { synth.cancel(); } catch (e) {} });
+
+  /* 돌아올 때: 읽다가 링크로 다른 쪽에 갔다가 「이전」으로 돌아오면 읽던 문장에서 잇는다. 화면은 떠난 자리 그대로 두고, 4초 뒤부터 문장을 따라간다.
+     브라우저가 쪽을 기억해 그대로 되살린 때는 곧바로 잇고, 새로 읽어 온 때는 남겨 둔 자리에서 막대를 열어 잇는다.
+     주소줄이 「/」라 새로 읽어 올 때는 첫 화면을 거친다 — 「이전」으로 왔다는 표시(onduru-back)는 첫 화면의 머리 스크립트가 남긴다.
+     자리는 방문 기록의 칸마다 따로 남긴다 — 같은 글을 두 번 열었을 때 듣지 않던 쪽이 소리 내지 않게.
+     멈춰 둔 채 떠났으면 멈춘 채로 돌아온다. 떠난 지 30분이 넘었으면 저절로 소리 내지 않는다 */
+  var here = String(window.ONDURU_AT || location.pathname).split(/[?#]/)[0], left = 0, LONG = 30 * 60000;
+  function slot() { var k = ''; try { k = navigation.currentEntry.key || ''; } catch (e) {} return 'onduru-wpl-at:' + (k || here); }
+  function calm() { clearTimeout(st.due); st.due = 0; }      /* 저절로 잇기를 기다리던 것을 거둔다 — 그 사이 사람이 누르거나 떠난 때 */
+  function later(ms) { calm(); st.due = setTimeout(function () { st.due = 0; if (st.open && !st.playing) play(undefined, true); }, ms); }
+  function kept() {      /* 지금 읽는 자리. t: 읽는 중이면 그때, 멈춘 채면 0 */
+    return st.open ? { p: here, l: L, i: st.i, c: st.c, t: st.playing || st.due ? Date.now() : 0, y: Math.round(window.pageYOffset || 0), say: blocks[st.i].say.slice(0, 60) } : null;
+  }
+  function back(k) {      /* 남겨 둔 자리에서 막대를 연다 */
+    if (!k || k.p !== here || k.l !== L || !blocks[k.i] || blocks[k.i].say.slice(0, 60) !== k.say) return;
+    var moved = false;
+    st.i = k.i; st.c = Math.max(0, Math.min(k.c, partsOf(k.i).length - 1));
+    function seat() {      /* 읽던 문장을 짚고, 화면은 떠난 자리에 둔다 */
+      var r = null, j; if (moved || !st.open || st.playing) return;
+      st.hand = performance.now(); mark_(st.i);
+      for (j = 0; j <= st.c; j++) r = rangeOf(st.i, j);
+      paintRange(r); inBox(blocks[st.i].el, function () { var q = r && r.getBoundingClientRect(); return q && q.height ? q : blocks[st.i].el.getBoundingClientRect(); });      /* 따로 구르는 칸(원문) 안이면 그 칸도 맞춘다 */
+      window.scrollTo(0, k.y);
+    }
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (ty) { on(window, ty, function () { moved = true; }, { passive: true }); });
+    openBar(); seat(); setTimeout(seat, 240);      /* 글꼴이 앉고, 주소의 # 자리로 가는 일이 끝난 뒤에 한 번 더 */
+    if (k.t && Date.now() - k.t < LONG) later(d.readyState === 'complete' ? 250 : 1450);      /* 쪽이 늦게 다 떠도 오래 기다리지 않는다 */
+    if (d.readyState !== 'complete') on(window, 'load', function () { setTimeout(seat, 240); if (st.due) later(250); });
+  }
+  on(window, 'pagehide', function () {
+    var k = kept(); left = k ? k.t : 0;
+    try { if (k) sessionStorage.setItem(slot(), JSON.stringify(k)); else sessionStorage.removeItem(slot()); } catch (e) {}
+    pause();      /* 단추도 멈춘 모습으로 */
+  });
+  on(window, 'pageshow', function (e) {
+    var t = left, r, w = frame && frame.contentWindow; left = 0; if (!e.persisted) return;
+    if (w && w.speechSynthesis !== synth) { synth = w.speechSynthesis; Utter = w.SpeechSynthesisUtterance; if (synth.addEventListener) on(synth, 'voiceschanged', pickVoice); pickVoice(); }
+    try { r = RATES.indexOf(parseFloat(localStorage.getItem('onduru-wpl-rate'))); if (r >= 0 && r !== st.r) { st.r = r; paintRate(); } } catch (x) {}      /* 저쪽에서 바꾼 빠르기 */
+    if (t && st.open && Date.now() - t < LONG) later(200);      /* 떠나는 쪽의 멈춤이 먼저 지나가게 */
+  });
+  (function () {
+    var k = null, came = false;
+    try {
+      var n = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null, b = (sessionStorage.getItem('onduru-back') || '').split(' ');
+      sessionStorage.removeItem('onduru-back');
+      came = (Math.abs(Date.now() - Number(b[0])) < 20000 && String(b[1] || '').split(/[?#]/)[0] === here) || (!!n && n.type === 'back_forward');
+      k = JSON.parse(sessionStorage.getItem(slot()) || 'null'); sessionStorage.removeItem(slot());
+    } catch (e) {}
+    if (came) back(k);
+  })();
   return {
+    kept: kept, back: back,
     destroy: function () {      
-      st.playing = false; ++st.tok; try { synth.cancel(); } catch (e) {}
+      st.playing = false; ++st.tok; calm(); st.open = false; halt();
       offs.forEach(function (f) { f(); }); if (ro) ro.disconnect();
       var o = d.querySelector('.wpl-on'); if (o) o.classList.remove('wpl-on'); paintRange(null);
       root.classList.remove('wpl-open'); cover.remove(); dock.remove();
@@ -873,7 +959,10 @@ function legal(){
     }else a.removeAttribute('aria-current')
    })
  }
+ const seats={}
+ let spot=''
  function listenOn(){
+   spot=route
    if(slot){slot.destroy();slot=null}
    if(!$('#spoken'))return
    slot=window.startAnalysis($('#spoken'))
@@ -882,7 +971,7 @@ function legal(){
  function apply(focus=false,to=route){
    if($('#citation')?.open)$('#citation').close()
    if(modal.open)modal.close()
-   if(slot){slot.destroy();slot=null}
+   if(slot){const k=slot.kept?slot.kept():null;if(k)seats[spot]=k;else delete seats[spot];slot.destroy();slot=null}
 
 
    state=decode(to)
@@ -1022,6 +1111,7 @@ function legal(){
    route=cut<0?'':at.slice(cut)
    window.ONDURU_AT=at
    apply(true)
+   if(slot&&slot.back)slot.back(seats[route])
  })
  window.addEventListener('pageshow',e=>{if(e.persisted&&masked)record(false)})
  document.addEventListener('click',e=>{
