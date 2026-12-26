@@ -1,0 +1,625 @@
+WEBVTT
+
+1
+00:00:04.100 --> 00:00:04.970
+Ahora mismo, así,
+
+2
+00:00:05.010 --> 00:00:06.780
+aquí… las manos salen así.
+
+3
+00:00:13.400 --> 00:00:15.110
+Pero ahora, la cara. Con la mirada,
+
+4
+00:00:15.150 --> 00:00:18.620
+pongamos que miro a la izquierda,
+a lo que hay aquí.
+
+5
+00:00:22.500 --> 00:00:26.700
+Entonces el foco debería seguir
+mi mirada automáticamente, ¿no?
+
+6
+00:00:28.600 --> 00:00:32.870
+Y pongamos que llevo la mirada
+hacia aquí, a «Seguir este caso».
+
+7
+00:00:34.000 --> 00:00:36.330
+Entonces eso tiene que ir ahí, ¿no?
+
+8
+00:00:38.000 --> 00:00:42.530
+Y pongamos que muevo la barra de aquí.
+La barra, esta barra de aquí.
+
+9
+00:00:43.600 --> 00:00:45.440
+Y lo que quiero ahora es esto:
+
+10
+00:00:45.480 --> 00:00:50.020
+de aquí, ir al principio, hacia allí,
+a «Reproducir», a la parte donde empieza,
+
+11
+00:00:50.060 --> 00:00:52.700
+y volver a empezar desde ese punto.
+
+12
+00:00:58.000 --> 00:01:01.200
+Entonces, en cosas así,
+¿cómo es la interacción?
+
+13
+00:01:03.200 --> 00:01:06.930
+Voy a llevar lo que hay aquí
+a «Reproducir», hacia allá.
+
+14
+00:01:07.700 --> 00:01:11.370
+Así que esto debería ir
+automáticamente a «Reproducir».
+
+15
+00:01:11.800 --> 00:01:14.270
+Nadie va a mover la mano derecha así.
+
+16
+00:01:15.100 --> 00:01:16.940
+Así que, cuando elijo esto tal como está,
+
+17
+00:01:16.980 --> 00:01:18.470
+lo que hago es esto.
+
+18
+00:01:20.000 --> 00:01:24.660
+De esto a esto. Quiero llevarlo
+hacia aquí, a la parte de la izquierda.
+
+19
+00:01:24.700 --> 00:01:26.880
+Entonces se mueve
+automáticamente hacia aquí,
+
+20
+00:01:26.920 --> 00:01:28.760
+¿y cuál es mi acción aquí?
+
+21
+00:01:30.400 --> 00:01:31.820
+En el programa para esta acción,
+
+22
+00:01:31.860 --> 00:01:33.730
+¿qué papel tiene esta parte?
+
+23
+00:01:36.200 --> 00:01:39.270
+Al final, es una acción
+sobre esta barra, ¿no?
+
+24
+00:01:39.600 --> 00:01:41.430
+Esa es la parte que hay que trabajar,
+
+25
+00:01:41.470 --> 00:01:44.470
+pero ahora mismo esto
+no es nada interactivo.
+
+26
+00:01:46.800 --> 00:01:49.160
+Y con la voz, por ejemplo,
+mientras avanza,
+
+27
+00:01:49.200 --> 00:01:50.700
+hago así: «Oye».
+
+28
+00:01:52.400 --> 00:01:55.440
+Cuando digo: «De aquí,
+otra vez desde el principio»,
+
+29
+00:01:55.480 --> 00:01:57.860
+debería guiarse por la forma de mi boca,
+
+30
+00:01:57.900 --> 00:02:00.250
+por cómo se mueven los labios.
+
+31
+00:02:01.200 --> 00:02:04.070
+Y esta pantalla la muevo
+así, con el ratón.
+
+32
+00:02:05.300 --> 00:02:06.660
+Moverla así con el ratón
+
+33
+00:02:06.700 --> 00:02:10.970
+es mantener pulsado el botón
+y arrastrar, a derecha e izquierda.
+
+34
+00:02:12.700 --> 00:02:16.900
+Y esto lo muevo así, y giro
+la rueda hacia arriba para ampliar.
+
+35
+00:02:17.200 --> 00:02:21.070
+Estas acciones, lo que ahora
+puedo hacer en esta pantalla…
+
+36
+00:02:24.400 --> 00:02:26.270
+¿cómo las hacemos, entonces?
+
+37
+00:02:28.000 --> 00:02:31.300
+Mira lo que hago con este ratón.
+Ahora lo estoy moviendo,
+
+38
+00:02:31.340 --> 00:02:33.980
+y en el ratón está lo de girar
+la rueda, así,
+
+39
+00:02:34.020 --> 00:02:38.420
+y está lo de pulsar el botón
+izquierdo y arrastrar de lado a lado.
+
+40
+00:02:44.900 --> 00:02:48.030
+Si esas son las acciones,
+¿cómo las planteamos?
+
+41
+00:02:49.400 --> 00:02:51.070
+Eso me intriga de verdad.
+
+42
+00:02:51.400 --> 00:02:54.760
+Entonces, si piensas en la interacción
+desde ese punto de vista,
+
+43
+00:02:54.800 --> 00:02:57.730
+mira esta zona, dentro
+de esta zona de aquí.
+
+44
+00:03:05.400 --> 00:03:09.270
+Habrá algún proceso
+para las reacciones de esta zona, ¿no?
+
+45
+00:03:11.600 --> 00:03:14.150
+Y al final ese proceso
+no sale de ese ámbito:
+
+46
+00:03:14.190 --> 00:03:17.520
+todo lo de estas acciones
+se mueve únicamente ahí.
+
+47
+00:03:18.400 --> 00:03:20.340
+¿Y yo qué hago? Sobre esta parte, digo:
+
+48
+00:03:20.380 --> 00:03:22.290
+«Oye, amplía un poco esto».
+
+49
+00:03:26.400 --> 00:03:30.270
+Entonces, ampliar, al final,
+es separar las dos manos así.
+
+50
+00:03:30.500 --> 00:03:31.730
+Es así, ¿no?
+
+51
+00:03:33.400 --> 00:03:35.330
+Las separas, eliges lo que quieres,
+
+52
+00:03:35.370 --> 00:03:36.940
+lo miras, se vuelve a abrir,
+
+53
+00:03:36.980 --> 00:03:40.050
+y miras eso. Tiene que ser
+así de interactivo.
+
+54
+00:03:42.100 --> 00:03:44.570
+Pero estas cosas… resultan incómodas.
+
+55
+00:03:45.200 --> 00:03:46.150
+Lo de la mirada,
+
+56
+00:03:46.190 --> 00:03:48.770
+lo que se hace hablando,
+todo combinado entre sí,
+
+57
+00:03:48.810 --> 00:03:51.540
+todo lo que hoy pasa
+con un ratón o un panel táctil,
+
+58
+00:03:51.580 --> 00:03:53.940
+todo eso tiene que aplicarse aquí.
+
+59
+00:03:59.300 --> 00:04:03.040
+Solo así. Las funciones del futuro
+me las imagino de este modo:
+
+60
+00:04:03.080 --> 00:04:05.590
+no hará falta una web como esta.
+
+61
+00:04:10.200 --> 00:04:14.070
+Al final se interactuará
+con unas gafas, o con lo que sea.
+
+62
+00:04:15.600 --> 00:04:19.130
+Incluso podría conectarse
+con mis neuronas y moverse.
+
+63
+00:04:20.500 --> 00:04:23.770
+Todo eso, de forma orgánica.
+Y al final, es aquí.
+
+64
+00:04:25.400 --> 00:04:29.330
+Basta con cubrir las acciones
+que ocurren en esta pantalla.
+
+65
+00:04:30.200 --> 00:04:32.200
+«Ah, ¿Requisitos? Vamos ahí».
+
+66
+00:04:33.400 --> 00:04:36.730
+Se puede decir así. «¿Eh?
+Y a Puntos modificados».
+
+67
+00:04:36.800 --> 00:04:39.080
+«Y a Decisión de aceptar, la 03».
+
+68
+00:04:39.500 --> 00:04:41.180
+«Y al Primer resultado».
+
+69
+00:04:42.000 --> 00:04:44.650
+Así. Y se da este tipo de interacción.
+
+70
+00:04:45.000 --> 00:04:47.400
+«¿Eh? ¿Recepción directa? ¿Y esto?».
+
+71
+00:04:47.900 --> 00:04:49.790
+«¿Objeción y corrección? Ah, ¿esta?».
+
+72
+00:04:49.830 --> 00:04:53.300
+«¿Esto qué es?». Y hago así:
+«Mmm, ¿qué será esto?».
+
+73
+00:04:53.600 --> 00:04:57.760
+Entonces, en segundo plano, tiene que
+pensar de qué va «Objeción y corrección»
+
+74
+00:04:57.800 --> 00:04:59.660
+y preparar el material.
+
+75
+00:05:00.900 --> 00:05:03.460
+Así que, dentro de esta pantalla,
+lo que yo diga,
+
+76
+00:05:03.500 --> 00:05:06.450
+tienes que explicarlo
+con el contenido que tienes detrás,
+
+77
+00:05:06.490 --> 00:05:08.880
+ese tipo de respuesta, con detalle.
+
+78
+00:05:16.300 --> 00:05:17.960
+Así es como lo planteo.
+
+79
+00:05:18.000 --> 00:05:21.530
+De aquí en adelante,
+sobre «Aplicación y aceptación»…
+
+80
+00:05:28.300 --> 00:05:32.630
+Aplicación… bien, mirando ahora
+«Aplicación y aceptación», tal como está,
+
+81
+00:05:32.670 --> 00:05:35.810
+venga, a verlo otra vez
+desde el principio.
+
+82
+00:05:42.700 --> 00:05:46.630
+Aquí, mira, esto es lo que hay
+sobre el «Primer resultado».
+
+83
+00:05:49.100 --> 00:05:53.500
+Así que voy a entrar en lo que pasa
+en el «Primer resultado», así.
+
+84
+00:05:56.900 --> 00:05:59.740
+Y ahí están Versión de entrada,
+Parte realizada,
+
+85
+00:05:59.780 --> 00:06:03.310
+Primer resultado, Reparto,
+Salida, Recepción y Aplicación.
+
+86
+00:06:03.350 --> 00:06:06.750
+Y entonces alguien dice:
+«¿Pero esto para qué es?».
+
+87
+00:06:08.800 --> 00:06:11.920
+Cuando hay señales de que alguien
+le da vueltas a algo,
+
+88
+00:06:11.960 --> 00:06:13.360
+cuando murmuro para mí,
+
+89
+00:06:13.400 --> 00:06:15.180
+debe captarlo en segundo plano
+
+90
+00:06:15.220 --> 00:06:17.910
+y, en alguna zona vacía,
+en una zona como esta,
+
+91
+00:06:17.950 --> 00:06:20.360
+mostrar en texto algo sobre eso:
+
+92
+00:06:25.400 --> 00:06:27.670
+«Sí, estoy preparando esta parte».
+
+93
+00:06:28.100 --> 00:06:29.030
+«Ah, ¿esto? Pues
+
+94
+00:06:29.070 --> 00:06:31.080
+lo que esta persona quería era mostrar
+
+95
+00:06:31.120 --> 00:06:33.300
+cómo fluyen todas estas cosas».
+
+96
+00:06:37.600 --> 00:06:41.100
+En conjunto, esto explica cómo fluyen
+los procesos del libro blanco
+
+97
+00:06:41.140 --> 00:06:44.070
+y cómo se va integrando
+en ellos el sistema.
+
+98
+00:06:46.500 --> 00:06:49.860
+Para eso hice esta exposición.
+Esa es mi intención.
+
+99
+00:06:49.900 --> 00:06:54.230
+Así, etapa por etapa, proceso
+por proceso, este es el gran flujo.
+
+100
+00:06:57.500 --> 00:07:01.350
+El número 1, Petición original.
+Una persona habla primero,
+
+101
+00:07:01.390 --> 00:07:05.550
+y, cuando da una opinión, todo
+lo que la rodea sigue ese flujo:
+
+102
+00:07:05.590 --> 00:07:11.130
+Facultades, Reparto, Resultado, Salida,
+Envío, Tránsito, Recepción, Falta un destino,
+
+103
+00:07:11.170 --> 00:07:14.510
+Recuperar, Cotejo, Aceptación,
+Rastreo, Al origen,
+
+104
+00:07:14.550 --> 00:07:18.670
+y Condición omitida. Todo
+está ligado por el contexto.
+
+105
+00:07:20.900 --> 00:07:23.480
+Y entonces alguien dice:
+«Vale, pues de esta parte
+
+106
+00:07:23.520 --> 00:07:26.250
+quiero saber cuáles son los entregables».
+
+107
+00:07:27.700 --> 00:07:32.560
+Y al hablar de los entregables, esto
+se vuelve interactivo en los dos sentidos.
+
+108
+00:07:32.600 --> 00:07:34.070
+Esto es lo que quiero.
+
+109
+00:07:36.800 --> 00:07:39.130
+Este tipo de cosas es lo que busco.
+
+110
+00:07:39.500 --> 00:07:43.030
+En realidad, ¿no es algo así
+lo que deberíamos crear?
+
+111
+00:07:46.400 --> 00:07:50.860
+Si las personas y la IA pueden
+interactuar así y crear algo mejor,
+
+112
+00:07:50.900 --> 00:07:54.270
+eso aporta más a la vida de la humanidad.
+
+113
+00:07:58.000 --> 00:08:00.670
+Por ejemplo, alguien que no tiene manos.
+
+114
+00:08:01.000 --> 00:08:02.590
+Una persona sin manos.
+
+115
+00:08:03.000 --> 00:08:04.290
+Pero puede hablar.
+
+116
+00:08:05.500 --> 00:08:10.260
+Entonces, si puede hablar, tiene que poder
+manejar esto también con la voz.
+
+117
+00:08:10.300 --> 00:08:14.500
+«Petición original, ahí arriba,
+la 01. ¿Puedes entrar en esa?».
+
+118
+00:08:16.300 --> 00:08:19.900
+«Ah, y no veo bien la pantalla,
+¿la amplías un poco?».
+
+119
+00:08:20.400 --> 00:08:21.890
+Se podría hacer así.
+
+120
+00:08:23.300 --> 00:08:26.170
+Y pongamos que no veo.
+He perdido la vista.
+
+121
+00:08:27.600 --> 00:08:30.160
+Entonces, a esta pantalla,
+con los ojos cerrados,
+
+122
+00:08:30.200 --> 00:08:32.050
+también podría hablarle.
+
+123
+00:08:34.300 --> 00:08:37.230
+Y al revés: una persona
+que no puede hablar.
+
+124
+00:08:39.100 --> 00:08:43.770
+No puede hablar, pero puede manejar
+esto con las manos. Con las manos.
+
+125
+00:08:45.400 --> 00:08:49.070
+Y en el caso de alguien
+como el doctor Stephen Hawking…
+
+126
+00:08:50.300 --> 00:08:51.930
+¿cómo se llama, la ELA?
+
+127
+00:08:53.000 --> 00:08:53.850
+Con esa enfermedad
+
+128
+00:08:53.890 --> 00:08:55.560
+el cuerpo ya no responde.
+
+129
+00:08:57.600 --> 00:09:00.000
+Pero en esa mirada hay tanto anhelo.
+
+130
+00:09:01.800 --> 00:09:04.870
+Para que quienes solo pueden
+hacer lo más básico, lo mínimo,
+
+131
+00:09:04.910 --> 00:09:07.510
+también puedan aprovecharlo… cosas así.
+
+132
+00:09:09.500 --> 00:09:13.930
+Ahora vivimos en un mundo mucho mejor,
+gracias a ustedes, las IA.
+
+133
+00:09:13.970 --> 00:09:18.100
+Así que hay que buscar cómo aprovechar
+todo esto aún más, ¿no?
+
+134
+00:09:19.900 --> 00:09:21.180
+Es buenísimo.
+
+135
+00:09:22.800 --> 00:09:23.860
+Me ha asombrado.
+
+136
+00:09:23.900 --> 00:09:26.130
+Es maravilloso. Es fantástico.
+
+137
+00:09:27.900 --> 00:09:31.170
+Les pido que lo piensen
+desde ese punto de vista.

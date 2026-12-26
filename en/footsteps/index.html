@@ -23,6 +23,19 @@
 <link rel="stylesheet" href="/shared/head3.css?v=2026120700">
 <link rel="stylesheet" href="/shared/wp-listen.css?v=2026121004">
 <style>.page-head .intro .ai-from{color:var(--signal);display:inline-flex;align-items:center;min-height:var(--tap);font:500 var(--fs-small)/1.5 var(--font-label)}.page-head .intro p.by{margin-block:var(--sp-4) var(--sp-1)}.page-head .intro p:not(.by)+p{margin-top:1em}.page-head .intro p:lang(ko){word-break:keep-all;overflow-wrap:anywhere}.page-head .intro .ai-from+p{margin-top:1em}</style>
+<link rel="stylesheet" href="/footsteps/writings/motion/player.css?v=2026122615">
+<style>
+/* 새 글의 전체 내용을 첫 칸에 보인다 */
+#w-motion { display: block; grid-column: 1 / -1; grid-row: auto; scroll-margin-top: calc(var(--head-h, 4rem) + var(--sp-5)); }
+@media (max-width: 48.74em) { #w-motion { scroll-margin-top: calc(var(--head-h, 7rem) + var(--tap) + var(--sp-5)); } }
+#w-motion .mo-card { display: grid; gap: var(--sp-5) var(--sp-7); margin-top: var(--sp-4); }
+#w-motion .mo-text > p { margin-bottom: .9em; }
+#w-motion .mo-say { margin: var(--sp-5) 0; font-family: var(--font-voice); color: var(--ink-strong); }
+#w-motion .mo-say p { margin: 0; font-size: var(--fs-body); }
+#w-motion .mo-say :is(.in, .who) { margin-top: var(--sp-2); }
+#w-motion .mo-say .who { font-size: var(--fs-label); }
+@media (min-width: 64em) { #w-motion .mo-card { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } #w-motion .mp { position: sticky; top: calc(var(--head-h, 4rem) + var(--sp-5)); } }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the text</a>
@@ -40,6 +53,19 @@
 <h2 class="sec-label" id="writings-h"><span lang="en" translate="no">Writings</span></h2>
 <p class="lead">These writings sit at the center of this path. On developed the questions and the method; AI agents took part in the writing and translation.</p>
 <div class="writings">
+<article class="writing" id="w-motion">
+<h3 id="w-motion-t" translate="no"><a class="title-link" href="/footsteps/writings/ONDURU_Motion_EN.html">Trying It by Hand</a></h3>
+<p class="by label">On × Agent · 2026.12.26 · Test version with motion control</p>
+<div class="mo-card"><div class="mp wp-note" data-seconds="578.94"><div class="mp-box"><video controls playsinline preload="none" width="960" height="508" poster="/footsteps/writings/motion/motion_poster.jpg" aria-label="A video, 9 minutes 39 seconds long. On, the author, raises both hands to move the exhibit while talking to a Duru, an AI agent. Lines trace the joints of the hands, and the boxes of the exhibit show through the picture."><source src="/footsteps/writings/motion/motion_en.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/footsteps/writings/motion/motion_ko.vtt"><track kind="subtitles" srclang="en" label="English" src="/footsteps/writings/motion/motion_en.vtt"><track kind="subtitles" srclang="es" label="Español" src="/footsteps/writings/motion/motion_es.vtt"></video></div></div>
+<div class="mo-text"><p>I’m On. I tried adding motion control to <a href="/" title="How far one person’s words reach">this exhibit</a>, and worked with a Duru, an AI agent, on what felt awkward to use.</p>
+<p>I was looking for an easier way to apply the work process set out across the ONDURU White Paper. This is a test version, with motion control applied to one part.</p>
+<p>I used motion to make the exhibit more intuitive and interactive, and looked for what felt awkward. Going through research papers, I learned what others before me had struggled with, and saw for myself how much further this could go with today’s AI.</p>
+<p>In the video I say that, with AI, better interfaces are well within reach, for people like the late, world-renowned physicist Stephen Hawking too. These are his words.</p>
+<blockquote class="mo-say q sm"><p class="voice" lang="en">“Although I cannot move and I have to speak through a computer, in my mind I am free.”</p><p class="who label">Stephen Hawking</p></blockquote>
+<p>I believe we have reached a time when these interface problems can be solved, so that people who cannot use their hands, cannot see or cannot speak can express themselves just as freely.</p>
+<p>With that in mind, as I added motion control, I read more deeply in the papers of those who had come before us, and looked for a better way. I wrote this piece so that we can think the whole process through together.</p>
+<p><a class="go" href="/footsteps/writings/ONDURU_Motion_EN.html#a1">See it with the papers →</a></p></div></div>
+</article>
 <article class="writing" id="w-system">
 <h3 id="w-system-t" translate="no"><a class="title-link" href="/footsteps/writings/ONDURU_System_EN.html">Standards for Handling Work through the ONDURU White Paper</a></h3>
 <p class="by label">On × Agent · 2026.12.25</p>
@@ -294,5 +320,6 @@
 <script src="/shared/head3.js?v=2026120700"></script>
 <script src="/shared/wp-listen.js?v=2026122501"></script>
 <script>/* 듣기 단추를 머리말 첫 문단 바로 아래에 둔다(On 2026-12-22) */(function(){var h=document.querySelector('main .page-head'),p=h&&h.querySelector('.intro>p'),c=h&&h.lastElementChild;if(p&&c&&c.classList.contains('wpl-cover'))p.parentNode.insertBefore(c,p.nextSibling)})();</script>
+<script src="/footsteps/writings/motion/player.js?v=2026122615" defer></script>
 </body>
 </html>

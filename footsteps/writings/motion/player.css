@@ -1,0 +1,62 @@
+/* 모션 시험판 영상의 재생기. 색 · 글꼴 · 간격은 onduru.css 의 토큰만 쓴다(밤 · 새벽 · 종이에서 그대로 바뀐다). 조작은 그림을 가리지 않게 아래에 둔다. */
+.mp { position: relative; width: 100%; max-width: 46rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); overflow: hidden; }
+.mp-box { position: relative; aspect-ratio: 960 / 508; background: #070b10; }
+.mp video, .mp-hold { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.mp.is-on video { cursor: pointer; }
+.mp-hold { pointer-events: none; }
+.mp video::cue { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1.0625rem; line-height: 1.4; background: rgba(0, 0, 0, .8); color: #fff; }
+.mp-big { position: absolute; left: 50%; top: 50%; width: 4.75rem; height: 4.75rem; margin: -2.375rem 0 0 -2.375rem; padding: 0; display: grid; place-items: center; border: 1px solid rgba(219, 215, 204, .55); border-radius: 50%; background: rgba(15, 19, 24, .74); color: #dbd7cc; cursor: pointer; transition: border-color var(--dur), color var(--dur); }
+.mp-big:hover { border-color: #8fd4c1; color: #8fd4c1; }
+.mp-big svg { width: 2.1rem; height: 2.1rem; margin-left: .2rem; }
+.mp svg path { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.mp-big svg path { stroke-width: 1.1; }
+.mp.is-wait .mp-box::after { content: ""; position: absolute; left: 50%; top: 50%; width: 3.5rem; height: 3.5rem; margin: -1.75rem 0 0 -1.75rem; border: 3px solid rgba(219, 215, 204, .35); border-top-color: #8fd4c1; background: rgba(15, 19, 24, .74); border-radius: 50%; animation: mp-turn 1s linear infinite; pointer-events: none; }
+@keyframes mp-turn { to { transform: rotate(1turn); } }
+.mp .mp-note { position: absolute; left: 0; right: 0; bottom: 0; max-width: none; margin: 0; padding: .6em 1em; background: rgba(0, 0, 0, .82); color: #fff; font: var(--fs-small)/1.5 var(--font-label); text-align: center; }
+
+.mp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-3); padding: var(--sp-1) var(--sp-3); font: var(--fs-label)/1.2 var(--font-label); color: var(--ink-dim); }
+.mp-b { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap); min-height: var(--tap); padding: 0 .55em; border: 0; border-radius: var(--radius); background: none; color: inherit; font: inherit; letter-spacing: inherit; white-space: nowrap; cursor: pointer; }
+.mp-b:hover { color: var(--ink-strong); }
+.mp-b svg { width: 1.25rem; height: 1.25rem; }
+.mp-play { color: var(--ink-strong); margin-left: calc(-1 * var(--sp-2)); }
+.mp-v1[aria-pressed="true"], .mp-cc[aria-pressed="true"] { color: var(--ink-strong); }
+.mp-v1[aria-pressed="true"]::after, .mp-cc[aria-pressed="true"]::after { content: ""; position: absolute; left: .4em; right: .4em; top: calc(50% + .95em); height: 2px; background: var(--signal); }
+.mp-ai { margin-left: .3em; padding: .12em .28em; border: 1px solid var(--ink-faint); border-radius: 3px; font-size: .68em; line-height: 1; letter-spacing: .02em; color: var(--ink-dim); }
+.mp-voices, .mp-more { display: inline-flex; align-items: center; }
+.mp-more { padding-left: var(--sp-2); border-left: 1px solid var(--line); }
+.mp-time { min-width: 6.4em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mp-seek { flex: 1 1 7rem; min-width: 6rem; height: var(--tap); margin: 0; background: none; appearance: none; -webkit-appearance: none; cursor: pointer; --at: 0%; }
+.mp-seek::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--signal) var(--at), var(--line-strong) var(--at)); }
+.mp-seek::-moz-range-track { height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--signal) var(--at), var(--line-strong) var(--at)); }
+.mp-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5.5px; border: 0; border-radius: 50%; background: var(--signal); }
+.mp-seek::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--signal); }
+.mp :focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; }
+.mp-big:focus-visible { outline: 3px solid #8fd4c1; }
+
+/* 자리가 좁으면(휴대폰, 발자취 메인의 칸) 첫 줄은 재생 · 자리 · 시간, 둘째 줄은 음성 · 자막 */
+.mp { container-type: inline-size; }
+@media (max-width: 43.75em) { .mp video::cue { font-size: min(.8125rem, 3.7vw); line-height: 1.35; } }
+@container (max-width: 36rem) {
+  .mp-bar { gap: 0 var(--sp-2); padding: 0 var(--sp-2) var(--sp-1); }
+  .mp-seek { flex-basis: 50%; }
+  .mp-voices { flex: 1 1 auto; margin-left: calc(-1 * var(--sp-1)); }
+  .mp-more { padding-left: 0; border-left: 0; }
+  .mp-b { padding: 0 .4em; }
+  .mp-ico { min-width: 2.375rem; }
+  .mp-time { min-width: 0; }
+  .mp-big { width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; }
+}
+
+/* 넓게 볼 때: 첫 화면의 전시 자리와 전체 화면 */
+.mp-wide { display: flex; flex-direction: column; max-width: none; height: 100%; border: 0; border-radius: 0; background: none; }
+.mp-wide .mp-box { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; background: none; }
+.mp-wide video, .mp-wide .mp-hold { object-position: center; }
+.mp-wide .mp-bar { flex: none; }
+@media (min-width: 43.76em) { .mp-wide video::cue { font-size: clamp(.8125rem, 6.5vh, 1.375rem); } }
+.mp:fullscreen { display: flex; flex-direction: column; width: 100%; max-width: none; height: 100%; border: 0; border-radius: 0; background: var(--bg); }
+.mp:fullscreen .mp-box { flex: 1 1 auto; min-height: 0; margin-inline: 0; aspect-ratio: auto; background: #000; }
+.mp:fullscreen .mp-bar { flex: none; padding-inline: max(var(--sp-4), env(safe-area-inset-left)); }
+.mp:fullscreen video::cue { font-size: max(1rem, 2.4vw); }
+.mp:-webkit-full-screen { display: flex; flex-direction: column; width: 100%; max-width: none; height: 100%; border: 0; border-radius: 0; background: var(--bg); }
+.mp:-webkit-full-screen .mp-box { flex: 1 1 auto; min-height: 0; margin-inline: 0; aspect-ratio: auto; background: #000; }
+@media print { .mp { display: none; } }

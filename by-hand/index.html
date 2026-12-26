@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko" data-theme="night" data-type="myeongjo">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var H=history,L=location;if(self!==top){document.documentElement.classList.add('in-frame');document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||(a.protocol!=='http:'&&a.protocol!=='https:'))return;if(a.origin===L.origin&&a.pathname===L.pathname)return;e.preventDefault();var w=null;try{w=top.OnduruWorks;}catch(x){}if(a.origin===L.origin&&w&&w.go(a.pathname))return;top.location.href=a.href;});return;}if(L.pathname==='/'||!H.replaceState)return;var at=L.pathname+L.search+L.hash;window.ONDURU_AT=at;var go=function(){H.replaceState({onduruPath:at},'','/');};if(L.hash)addEventListener('load',function(){setTimeout(go,0);});else go();addEventListener('hashchange',function(){if(!L.hash)return;at=at.split('#')[0]+L.hash;window.ONDURU_AT=at;go();});document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a&&a.origin===L.origin&&a.pathname==='/'&&!a.hash)H.replaceState(null,'','/');},true);}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>손으로 움직여 본 날 · ONDURU</title>
+<meta name="description" content="손을 쓰지 못하거나, 앞을 못 보거나, 말을 하지 못하는 이들도 자유롭게 쓸 수 있는 화면을 생각하며, 전시를 모션으로 움직여 본 기록입니다. / Trying motion control on an exhibit, and thinking about interfaces that people who cannot use their hands, cannot see or cannot speak could use just as freely. / Registro de una prueba para manejar una exposición con gestos, pensando en interfaces que puedan usar con libertad quienes no pueden usar las manos, no ven o no pueden hablar.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ONDURU — 손으로 움직여 본 날 / Trying It by Hand / Probarlo con las manos">
+<meta property="og:description" content="손을 쓰지 못하거나, 앞을 못 보거나, 말을 하지 못하는 이들도 자유롭게 쓸 수 있는 화면을 생각하며, 전시를 모션으로 움직여 본 기록입니다. / Trying motion control on an exhibit, and thinking about interfaces that people who cannot use their hands, cannot see or cannot speak could use just as freely. / Registro de una prueba para manejar una exposición con gestos, pensando en interfaces que puedan usar con libertad quienes no pueden usar las manos, no ven o no pueden hablar.">
+<meta property="og:url" content="https://onduru.com/by-hand/">
+<meta property="og:image" content="https://onduru.com/footsteps/writings/motion/motion_og.jpg">
+<link rel="canonical" href="https://onduru.com/by-hand/">
+<script>/* 바탕 · 글꼴 · 글자 크기는 첫 화면과 늘 같게 따라간다. 언어는 ?lang= → 고른 언어 → 브라우저의 언어 */
+(function () {
+  var r = document.documentElement, up = null, keys = ['data-theme', 'data-type', 'data-size'], m = /[?&]lang=(ko|en|es)/.exec(window.ONDURU_AT || location.search), saved = null;
+  try { if (self !== top) up = parent.document.documentElement; } catch (e) {}
+  function paint() { keys.forEach(function (k) { var v = null; try { v = up ? up.getAttribute(k) : localStorage.getItem('onduru-' + k.slice(5)); } catch (e) {} if (v) r.setAttribute(k, v); else if (up) r.removeAttribute(k); }); }
+  paint();
+  if (up) new MutationObserver(paint).observe(up, {attributes: true, attributeFilter: keys});
+  try { saved = localStorage.getItem('onduru-lang'); } catch (e) {}
+  r.lang = m ? m[1] : /^(ko|en|es)$/.test(saved || '') ? saved : (/\b(ko|en|es)\b/i.exec([].concat(navigator.languages || navigator.language || 'en').map(function (x) { return String(x).slice(0, 2); }).join(' ')) || ['', 'en'])[1].toLowerCase();
+  if (m && !up) try { localStorage.setItem('onduru-lang', m[1]); } catch (e) {}
+})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=IBM+Plex+Sans+KR:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="/shared/onduru.css?v=2026111400">
+<link rel="stylesheet" href="/footsteps/writings/motion/player.css?v=2026122615">
+<style>
+html, body { height: 100%; margin: 0; overflow: hidden; }
+/* 글자 크기(A+)도 첫 화면을 따른다. 작은 화면에서 영상이 눌리지 않게 높이로 위를 막는다 */
+html[data-size="l"] { font-size: max(100%, min(calc(clamp(100%, 0.75rem + 0.3125vw, 125%) * 1.25), 5vh)); }
+html[data-size="xl"] { font-size: max(100%, min(calc(clamp(100%, 0.75rem + 0.3125vw, 125%) * 1.5), 5vh)); }
+html[data-size] body { --gutter: clamp(20px, 9.6px + 3vw, 64px); }
+html[data-size] .bh-head { --fs-label: clamp(13px, 12.6px + 0.11vw, 15px); --tap: 44px; }
+body { display: flex; flex-direction: column; min-height: 0; }
+.bh-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutter); border-bottom: 1px solid var(--line); }
+.in-frame .bh-head { display: none; }
+.bh { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: var(--sp-2) var(--gutter) 0; }
+.bh-line { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+.bh-line h1 { font: 500 var(--fs-small)/1.5 var(--font-label); letter-spacing: 0; color: var(--ink-strong); }
+.bh-line a { display: inline-flex; align-items: center; min-height: var(--tap); font: var(--fs-small)/1.5 var(--font-label); color: var(--signal); white-space: nowrap; }
+.bh .mp { flex: 1 1 auto; min-height: 0; height: auto; overflow: visible; justify-content: center; }
+.bh .mp-box { flex: 0 1 auto; aspect-ratio: 960 / 508; margin-inline: calc(-1 * var(--gutter)); }
+.bh .mp-bar { padding-inline: 0; }
+.lng { display: none; }
+/* 휴대폰을 옆으로 눕히면 이름 줄을 그림 옆의 빈 자리로 올려 그림을 키운다 */
+@media (min-width: 40em) and (max-height: 22em) { .bh { position: relative; padding-top: 0; } .bh-line { position: absolute; left: var(--gutter); right: var(--gutter); top: 0; z-index: 1; pointer-events: none; } .bh-line h1 { max-width: 8.5rem; line-height: 1.35; } .bh-line a { pointer-events: auto; } .bh .mp-seek { flex-basis: 4rem; min-width: 4rem; } }
+</style>
+</head>
+<body>
+<header class="bh-head"><a class="mark" href="/" translate="no" aria-label="ONDURU"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" transform="rotate(-70 50 50)"/></svg><span>ONDURU</span></a><nav class="langs" translate="no"><a href="/by-hand/?lang=ko" hreflang="ko" lang="ko">한국어</a><a href="/by-hand/?lang=en" hreflang="en" lang="en">English</a><a href="/by-hand/?lang=es" hreflang="es" lang="es">Español</a></nav></header>
+<button type="button" class="lng" aria-hidden="true" tabindex="-1"></button>
+<main class="bh"><div class="bh-line"><h1 translate="no">손으로 움직여 본 날</h1><a href="/footsteps/writings/ONDURU_Motion_KO.html">글 읽기 →</a></div>
+<div class="mp mp-wide wp-note" data-seconds="578.94"><div class="mp-box"><video controls playsinline preload="none" width="960" height="508" poster="/footsteps/writings/motion/motion_poster.jpg" aria-label="9분 39초 영상. 글쓴이 On이 두 손을 들어 전시를 움직이며 AI 에이전트인 두루에게 말한다. 손의 관절을 따라 선이 그려지고, 그 위에 전시의 상자들이 비친다."><source src="/footsteps/writings/motion/motion_ko.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/footsteps/writings/motion/motion_ko.vtt"><track kind="subtitles" srclang="en" label="English" src="/footsteps/writings/motion/motion_en.vtt"><track kind="subtitles" srclang="es" label="Español" src="/footsteps/writings/motion/motion_es.vtt"></video></div></div></main>
+<script>(function () {
+  var WORDS = {"ko": {"title": "손으로 움직여 본 날", "read": "글 읽기 →", "href": "/footsteps/writings/ONDURU_Motion_KO.html", "alt": "9분 39초 영상. 글쓴이 On이 두 손을 들어 전시를 움직이며 AI 에이전트인 두루에게 말한다. 손의 관절을 따라 선이 그려지고, 그 위에 전시의 상자들이 비친다."}, "en": {"title": "Trying It by Hand", "read": "Read the piece →", "href": "/footsteps/writings/ONDURU_Motion_EN.html", "alt": "A video, 9 minutes 39 seconds long. On, the author, raises both hands to move the exhibit while talking to a Duru, an AI agent. Lines trace the joints of the hands, and the boxes of the exhibit show through the picture."}, "es": {"title": "Probarlo con las manos", "read": "Leer el texto →", "href": "/footsteps/writings/ONDURU_Motion_ES.html", "alt": "Vídeo de 9 minutos y 39 segundos. On, que firma este texto, levanta las dos manos para mover la exposición mientras habla con un Duru, un agente de IA. Unas líneas siguen las articulaciones de las manos, y las cajas de la exposición se transparentan sobre la imagen."}}, ORDER = ['ko', 'en', 'es'], r = document.documentElement, q = function (s) { return document.querySelector(s); };
+  function show() { var w = WORDS[r.lang]; q('h1').textContent = w.title; q('.bh-line a').textContent = w.read; q('.bh-line a').href = w.href; q('video').setAttribute('aria-label', w.alt); document.title = w.title + ' · ONDURU';
+    [].forEach.call(document.querySelectorAll('.langs a'), function (a) { if (a.lang === r.lang) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); document.dispatchEvent(new Event('onduru:lang')); }
+  q('.lng').addEventListener('click', function () { r.lang = ORDER[(ORDER.indexOf(r.lang) + 1) % 3]; show(); });
+  show();
+})();</script>
+<script src="/footsteps/writings/motion/player.js?v=2026122615" defer></script>
+</body>
+</html>

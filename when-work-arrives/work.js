@@ -11,11 +11,11 @@
   const languages = ['ko', 'en', 'es'];
   const words = {
     ko: {title: '온두루, 일이 닿으면', skip: '전시로 건너뛰기', home: 'ONDURU — 첫 화면', pages: '이 자리의 글', language: '언어', works: '작품', play: '재생', pause: '일시정지',
-      list: ['온두루, 일이 닿으면', '당신이 상상할 수 있는 모든 것', '지운 자리의 노래', '같은 바람']},
+      byhand: "모션 적용 시험판 보기", list: ["손으로 움직여 본 날", '온두루, 일이 닿으면', '당신이 상상할 수 있는 모든 것', '지운 자리의 노래', '같은 바람']},
     en: {title: 'Onduru, When Work Arrives', skip: 'Skip to the exhibition', home: 'ONDURU — Home', pages: 'Pages', language: 'Language', works: 'Works', play: 'Play', pause: 'Pause',
-      list: ['Onduru, When Work Arrives', 'Everything you can imagine', 'Where It Was Struck Out', 'The Same Wind']},
+      byhand: "Watch the motion test", list: ["Trying It by Hand", 'Onduru, When Work Arrives', 'Everything you can imagine', 'Where It Was Struck Out', 'The Same Wind']},
     es: {title: 'Onduru, cuando llega un encargo', skip: 'Saltar a la exposición', home: 'ONDURU — Inicio', pages: 'Páginas', language: 'Idioma', works: 'Obras', play: 'Reproducir', pause: 'Pausar',
-      list: ['Onduru, cuando llega un encargo', 'Todo lo que puedes imaginar', 'La canción del lugar tachado', 'El mismo viento']}
+      byhand: "Ver la prueba con gestos", list: ["Probarlo con las manos", 'Onduru, cuando llega un encargo', 'Todo lo que puedes imaginar', 'La canción del lugar tachado', 'El mismo viento']}
   };
   // Site rule: keep the language chosen anywhere on the site; otherwise Korean for Korean browsers, English for others.
   function firstLocale() {
@@ -27,7 +27,7 @@
     return /^ko\b/i.test(browser) ? 'ko' : 'en';
   }
   let locale = firstLocale();
-  const stage = $('#main'), transport = $('#transport'), worksBtn = $('#works'), worksList = $('#works-list');
+  const stage = $('#main'), transport = $('#transport'), worksBtn = $('#works'), worksList = $('#works-list'), byhand = $('#byhand');
   const gallery = window.OnduruPlates && $('#connected-plates');
   // 새 전시를 먼저 세워 본다. 서지 못하면 목록에 넣지 않고 기존 작품으로 연다. 첫 화면이 비지 않게 하려는 것이다.
   let plates = null;
@@ -97,6 +97,8 @@
   function sync() {
     const copy = words[locale], playing = current === 'plates' ? plates.isPlaying() : work.isPlaying(), label = playing ? copy.pause : copy.play;
     transport.hidden = current !== 'now' && current !== 'plates';
+    byhand.hidden = current !== 'plates';  // 전시를 보는 동안에만, 모션 시험판으로 가는 입구
+    byhand.querySelector('span').textContent = copy.byhand;
     transport.setAttribute('aria-pressed', String(playing));
     transport.setAttribute('aria-label', label); transport.title = label;
   }
@@ -159,6 +161,7 @@
       work.hide();
       frame = d.createElement('iframe');
       frame.className = 'archive';
+      frame.allow = 'fullscreen';
       frame.src = '/' + name + '/?lang=' + locale;
       frame.addEventListener('load', frameLocale);
       stage.append(frame);
@@ -166,6 +169,11 @@
     localize();
     return true;
   }
+  // 자판으로 열면 초점이 영상의 재생 단추로 간다
+  byhand.addEventListener('click', event => {
+    openList(false); open('by-hand');
+    if (!event.detail && frame) frame.addEventListener('load', () => { try { frame.contentDocument.querySelector('.mp-big').focus(); } catch {} }, {once: true});
+  });
   workLinks.forEach(a => a.addEventListener('click', event => {
     if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

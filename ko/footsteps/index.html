@@ -23,6 +23,19 @@
 <link rel="stylesheet" href="/shared/head3.css?v=2026120700">
 <link rel="stylesheet" href="/shared/wp-listen.css?v=2026121004">
 <style>.page-head .intro .ai-from{color:var(--signal);display:inline-flex;align-items:center;min-height:var(--tap);font:500 var(--fs-small)/1.5 var(--font-label)}.page-head .intro p.by{margin-block:var(--sp-4) var(--sp-1)}.page-head .intro p:not(.by)+p{margin-top:1em}.page-head .intro p:lang(ko){word-break:keep-all;overflow-wrap:anywhere}.page-head .intro .ai-from+p{margin-top:1em}</style>
+<link rel="stylesheet" href="/footsteps/writings/motion/player.css?v=2026122615">
+<style>
+/* 새 글의 전체 내용을 첫 칸에 보인다 */
+#w-motion { display: block; grid-column: 1 / -1; grid-row: auto; scroll-margin-top: calc(var(--head-h, 4rem) + var(--sp-5)); }
+@media (max-width: 48.74em) { #w-motion { scroll-margin-top: calc(var(--head-h, 7rem) + var(--tap) + var(--sp-5)); } }
+#w-motion .mo-card { display: grid; gap: var(--sp-5) var(--sp-7); margin-top: var(--sp-4); }
+#w-motion .mo-text > p { margin-bottom: .9em; }
+#w-motion .mo-say { margin: var(--sp-5) 0; font-family: var(--font-voice); color: var(--ink-strong); }
+#w-motion .mo-say p { margin: 0; font-size: var(--fs-body); }
+#w-motion .mo-say :is(.in, .who) { margin-top: var(--sp-2); }
+#w-motion .mo-say .who { font-size: var(--fs-label); }
+@media (min-width: 64em) { #w-motion .mo-card { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } #w-motion .mp { position: sticky; top: calc(var(--head-h, 4rem) + var(--sp-5)); } }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -40,6 +53,19 @@
 <h2 class="sec-label" id="writings-h"><span lang="en" translate="no">Writings</span></h2>
 <p class="lead">이 길의 가운데에 놓인 글입니다. 질문과 방법을 구상한 사람은 On이고, 집필과 번역에는 AI 에이전트들이 함께했습니다.</p>
 <div class="writings">
+<article class="writing" id="w-motion">
+<h3 id="w-motion-t" translate="no"><a class="title-link" href="/footsteps/writings/ONDURU_Motion_KO.html">손으로 움직여 본 날</a></h3>
+<p class="by label">On × Agent · 2026.12.26 · 모션 적용 시험판</p>
+<div class="mo-card"><div class="mp wp-note" data-seconds="578.94"><div class="mp-box"><video controls playsinline preload="none" width="960" height="508" poster="/footsteps/writings/motion/motion_poster.jpg" aria-label="9분 39초 영상. 글쓴이 On이 두 손을 들어 전시를 움직이며 AI 에이전트인 두루에게 말한다. 손의 관절을 따라 선이 그려지고, 그 위에 전시의 상자들이 비친다."><source src="/footsteps/writings/motion/motion_ko.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/footsteps/writings/motion/motion_ko.vtt"><track kind="subtitles" srclang="en" label="English" src="/footsteps/writings/motion/motion_en.vtt"><track kind="subtitles" srclang="es" label="Español" src="/footsteps/writings/motion/motion_es.vtt"></video></div></div>
+<div class="mo-text"><p>On이 <a href="/" title="한 사람의 말이 닿는 곳">이 전시</a>를 모션으로 움직이는 적용을 해 보고, 불편한 것에 대해 두루하고 같이 작업을 진행했다.</p>
+<p>전체 메인 백서의 업무에 대한 공정을 더 쉽게 적용하기 위한 것을 모색하다. 모션 적용을 한 부분에 대해 시험판으로 적용한 것이다.</p>
+<p>모션을 활용해 직관적인 인터랙티브를 적용하면서 불편한 것을 찾고, 논문들을 검토하며 앞선 이들의 어려움과 지금의 AI를 통해 더욱더 발전할 수 있는 가능성을 체험하게 되었다.</p>
+<p>영상에서 나는 이런 말을 했다. 작고한 세계적인 물리학자 스티븐 호킹과 같은 이들에게도 AI를 활용해 더 좋은 인터페이스를 충분히 만들어 줄 수 있다고. 그의 말을 옮긴다.</p>
+<blockquote class="mo-say q sm"><p class="voice" lang="en">“Although I cannot move and I have to speak through a computer, in my mind I am free.”</p><p class="in">비록 내가 움직일 수도 없고, 컴퓨터를 통해야만 말할 수 있다고 해도, 나의 마음속에서 나는 자유롭다.</p><p class="who label">스티븐 호킹</p></blockquote>
+<p>손을 사용하지 못하거나, 앞을 못 보거나, 말을 하지 못하는 이들도 그렇게 자유롭게 표현할 수 있도록, 인터페이스의 문제를 충분히 해결할 수 있는 시대가 열렸다.</p>
+<p>그런 맥락으로 모션을 적용하면서, 더 깊게 선지자들의 논문을 읽고 좀 더 나은 방법을 모색하고자 했다. 그 일련의 작업 과정을 여러분과 같이 고민하기 위해 이 글을 작성했다.</p>
+<p><a class="go" href="/footsteps/writings/ONDURU_Motion_KO.html#a1">논문과 함께 보기 →</a></p></div></div>
+</article>
 <article class="writing" id="w-system">
 <h3 id="w-system-t" translate="no"><a class="title-link" href="/footsteps/writings/ONDURU_System_KO.html">ONDURU 백서를 통한 업무 처리 기준</a></h3>
 <p class="by label">On × Agent · 2026.12.25</p>
@@ -294,5 +320,6 @@
 <script src="/shared/head3.js?v=2026120700"></script>
 <script src="/shared/wp-listen.js?v=2026122501"></script>
 <script>/* 듣기 단추를 머리말 첫 문단 바로 아래에 둔다(On 2026-12-22) */(function(){var h=document.querySelector('main .page-head'),p=h&&h.querySelector('.intro>p'),c=h&&h.lastElementChild;if(p&&c&&c.classList.contains('wpl-cover'))p.parentNode.insertBefore(c,p.nextSibling)})();</script>
+<script src="/footsteps/writings/motion/player.js?v=2026122615" defer></script>
 </body>
 </html>
